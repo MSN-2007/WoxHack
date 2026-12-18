@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CASE CLOSED | The Midnight Disappearance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="hero">
+
+    <div class="ambient-glow"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">
+            CASE <span>CLOSED.</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#">HOME</a>
+            <a href="#case">CASE FILE</a>
+            <a href="#briefing">INVESTIGATION</a>
+        </div>
+
+        <div class="file-tag">
+            CONFIDENTIAL · 001
+        </div>
+
+    </nav>
+
+
+    <!-- HOMEPAGE -->
+    <section class="main-content" id="home">
+
+        <div class="left-content">
+
+            <p class="eyebrow">
+                <span></span>
+                A MYSTERY WAITING TO BE SOLVED
+            </p>
+
+            <h1>
+                CASE<br>
+                <span>CLOSED.</span>
+            </h1>
+
+            <div class="red-mark"></div>
+
+            <h2>THE MIDNIGHT DISAPPEARANCE</h2>
+
+            <p class="description">
+                Three suspects. One missing person.
+                Countless secrets.
+
+                Can you uncover the truth before
+                the evidence disappears?
+            </p>
+
+            <button id="startButton">
+                START INVESTIGATION <span>→</span>
+            </button>
+
+            <div class="bottom-note">
+                EVERY CLUE MATTERS. EVERY SECRET COUNTS.
+            </div>
+
+        </div>
+
+
+        <!-- CASE FILE CARD -->
+        <aside class="case-card" id="case">
+
+            <div class="stamp">CONFIDENTIAL</div>
+
+            <p class="card-label">
+                OFFICIAL INVESTIGATION
+            </p>
+
+            <h3>CASE FILE #001</h3>
+
+            <div class="card-line"></div>
+
+            <p><span>CASE:</span> The Midnight Disappearance</p>
+
+            <p><span>STATUS:</span> <b>UNSOLVED</b></p>
+
+            <p><span>SUSPECTS:</span> 03</p>
+
+            <p><span>OBJECTIVE:</span> Find the truth</p>
+
+            <div class="card-footer">
+                <span>RAVENWOOD ESTATE</span>
+                <span>12:00 AM</span>
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- CASE BRIEFING -->
+    <section class="briefing hidden" id="briefing">
+
+        <div class="briefing-header">
+
+            <p class="eyebrow">
+                CONFIDENTIAL INVESTIGATION
+            </p>
+
+            <h2>
+                CASE FILE <span>#001</span>
+            </h2>
+
+            <div class="divider"></div>
+
+        </div>
+
+
+        <div class="briefing-content">
+
+            <div class="briefing-text">
+
+                <p class="section-label">THE INCIDENT</p>
+
+                <h3>The Midnight Disappearance</h3>
+
+                <p>
+                    At exactly midnight, renowned businessman
+                    Alexander Ravenwood mysteriously disappeared
+                    from his mansion during a private dinner party.
+                </p>
+
+                <p>
+                    Three guests were present that evening.
+                    All three claim they know nothing about
+                    his disappearance.
+                </p>
+
+                <p>
+                    But something doesn't add up.
+                    A broken watch, a missing photograph and
+                    a suspicious message have been discovered.
+                </p>
+
+            </div>
+
+
+            <div class="briefing-details">
+
+                <h3>INVESTIGATION DETAILS</h3>
+
+                <p><span>VICTIM</span> Alexander Ravenwood</p>
+
+                <p><span>LOCATION</span> Ravenwood Mansion</p>
+
+                <p><span>TIME</span> 12:00 AM</p>
+
+                <p><span>SUSPECTS</span> 03</p>
+
+                <p><span>STATUS</span> Unsolved</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="mission-box">
+
+            <p class="section-label">YOUR MISSION</p>
+
+            <h3>Find the truth.</h3>
+
+            <p>
+                Examine the evidence, question the suspects
+                and uncover what really happened that night.
+            </p>
+
+            <button id="enterCrimeScene">
+                ENTER CRIME SCENE →
+            </button>
+
+        </div>
+
+    </section>
+
+<!-- CRIME SCENE INVESTIGATION -->
+
+
+<!-- CRIME SCENE INVESTIGATION -->
+
+<section class="crime-scene hidden" id="crimeScene">
+
+    <div class="scene-heading">
+        <p class="eyebrow">RAVENWOOD MANSION · 12:00 AM</p>
+        <h2>THE CRIME SCENE</h2>
+        <p>Something happened here. Find out what.</p>
+    </div>
+
+    <div class="scene-layout">
+
+        <div class="clue-area">
+
+            <div class="scene-label">
+                <span>AVAILABLE EVIDENCE</span>
+                <span id="clueCount">0 / 3 COLLECTED</span>
+            </div>
+
+            <div class="clue-grid">
+
+                <button class="clue-card" data-clue="watch">
+                    <div class="clue-icon">⌚</div>
+                    <span class="clue-number">EVIDENCE 01</span>
+                    <h3>The Broken Watch</h3>
+                    <p>Found near the fireplace</p>
+                    <span class="inspect-text">INSPECT CLUE →</span>
+                </button>
+
+                <button class="clue-card" data-clue="photo">
+                    <div class="clue-icon">▧</div>
+                    <span class="clue-number">EVIDENCE 02</span>
+                    <h3>The Torn Photograph</h3>
+                    <p>Found beneath the desk</p>
+                    <span class="inspect-text">INSPECT CLUE →</span>
+                </button>
+
+                <button class="clue-card" data-clue="letter">
+                    <div class="clue-icon">✉</div>
+                    <span class="clue-number">EVIDENCE 03</span>
+                    <h3>The Secret Letter</h3>
+                    <p>Found inside a drawer</p>
+                    <span class="inspect-text">INSPECT CLUE →</span>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="evidence-panel">
+
+            <p class="section-label">INVESTIGATION NOTES</p>
+
+            <div class="evidence-placeholder" id="evidencePlaceholder">
+                <div class="magnifier">⌕</div>
+                <h3>No evidence selected</h3>
+                <p>
+                    Select an evidence card to examine
+                    the details and add it to your case file.
+                </p>
+            </div>
+
+            <div class="evidence-details hidden" id="evidenceDetails">
+
+                <span class="evidence-tag">EVIDENCE DISCOVERED</span>
+
+                <h3 id="evidenceTitle"></h3>
+
+                <p id="evidenceDescription"></p>
+
+                <button id="collectClue">
+                    COLLECT EVIDENCE +
+                </button>
+
+            </div>
+
+            <div class="collection-status">
+                <p>YOUR CASE PROGRESS</p>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <span id="progressText">0 of 3 clues collected</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="scene-footer">
+        <span>CASE FILE #001</span>
+        <span>EVERY DETAIL MATTERS.</span>
+    </div>
+
+    <button id="continueSuspects" class="hidden">
+        QUESTION THE SUSPECTS →
+    </button>
+
+</section>
+
+
+<!-- SUSPECT INVESTIGATION SCREEN -->
+
+<section class="suspects-screen hidden" id="suspectsScreen">
+
+    <div class="suspects-heading">
+
+        <p class="eyebrow">
+            CONFIDENTIAL · SUSPECT DOSSIERS
+        </p>
+
+        <h2>THE SUSPECTS</h2>
+
+        <p>Three people. Three stories. Someone is lying.</p>
+
+    </div>
+
+
+    <div class="suspect-grid">
+
+        <!-- SUSPECT 1 -->
+
+        <article class="suspect-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+                alt="Victoria Ravenwood"
+            >
+
+            <div class="suspect-info">
+
+                <span>SUSPECT 01</span>
+
+                <h3>Victoria Ravenwood</h3>
+
+                <p>Wife of the missing businessman</p>
+
+                <button class="interrogate-btn" data-suspect="victoria">
+                    INTERROGATE →
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- SUSPECT 2 -->
+
+        <article class="suspect-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"
+                alt="Sebastian Cole"
+            >
+
+            <div class="suspect-info">
+
+                <span>SUSPECT 02</span>
+
+                <h3>Sebastian Cole</h3>
+
+                <p>Business partner</p>
+
+                <button class="interrogate-btn" data-suspect="sebastian">
+                    INTERROGATE →
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- SUSPECT 3 -->
+
+        <article class="suspect-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600"
+                alt="Ethan Blake"
+            >
+
+            <div class="suspect-info">
+
+                <span>SUSPECT 03</span>
+
+                <h3>Ethan Blake</h3>
+
+                <p>Personal assistant</p>
+
+                <button class="interrogate-btn" data-suspect="ethan">
+                    INTERROGATE →
+                </button>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- INTERROGATION PANEL -->
+
+    <div class="interrogation-panel hidden" id="interrogationPanel">
+
+        <div class="interrogation-header">
+
+            <p class="section-label">INTERROGATION ROOM</p>
+
+            <h3 id="suspectName">Suspect Name</h3>
+
+            <p id="suspectRole"></p>
+
+        </div>
+
+
+        <div class="statement-box">
+
+            <span>INITIAL STATEMENT</span>
+
+            <p id="suspectStatement"></p>
+
+        </div>
+
+
+        <div class="question-area">
+
+            <p class="section-label">CHOOSE YOUR QUESTION</p>
+
+            <button class="question-btn" data-question="where">
+                Where were you at midnight?
+            </button>
+
+            <button class="question-btn" data-question="victim">
+                What was your relationship with Alexander?
+            </button>
+
+            <button class="question-btn" data-question="evidence">
+                Can you explain the evidence we discovered?
+            </button>
+
+        </div>
+
+
+        <div class="response-box hidden" id="responseBox">
+
+            <span>SUSPECT'S RESPONSE</span>
+
+            <p id="suspectResponse"></p>
+
+        </div>
+
+
+        <div class="interrogation-footer">
+
+            <button id="closeInterrogation">
+                BACK TO SUSPECTS
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="suspect-progress">
+
+        <span>INVESTIGATION PROGRESS</span>
+
+        <span id="interviewCount">0 / 3 INTERVIEWED</span>
+
+    </div>
+    <button id="continueEvidence" class="hidden">
+    OPEN FINAL EVIDENCE BOARD →
+</button>
+
+</section>
+
+<!-- EVIDENCE BOARD -->
+
+<section class="evidence-board hidden" id="evidenceBoard">
+
+    <div class="board-heading">
+        <p class="eyebrow">FINAL INVESTIGATION · CASE 001</p>
+        <h2>CONNECT THE CLUES</h2>
+        <p>Review the evidence. Compare the statements. Find the truth.</p>
+    </div>
+
+    <div class="deduction-grid">
+
+        <div class="deduction-card">
+            <span class="section-label">EVIDENCE 01</span>
+            <div class="board-icon">⌚</div>
+            <h3>The Broken Watch</h3>
+            <p>Stopped at midnight, near the fireplace.</p>
+            <div class="clue-insight">
+                <strong>DETECTIVE'S NOTE</strong>
+                <p>The timeline of events is important. Ethan reported hearing footsteps near the study at 11:50 PM.</p>
+            </div>
+        </div>
+
+        <div class="deduction-card">
+            <span class="section-label">EVIDENCE 02</span>
+            <div class="board-icon">▧</div>
+            <h3>The Torn Photograph</h3>
+            <p>A photograph from a private business dinner.</p>
+            <div class="clue-insight">
+                <strong>DETECTIVE'S NOTE</strong>
+                <p>Sebastian was present at the dinner. The photograph may reveal more about their business relationship.</p>
+            </div>
+        </div>
+
+        <div class="deduction-card">
+            <span class="section-label">EVIDENCE 03</span>
+            <div class="board-icon">✉</div>
+            <h3>The Secret Letter</h3>
+            <p>A mysterious message found inside a locked drawer.</p>
+            <div class="clue-insight">
+                <strong>DETECTIVE'S NOTE</strong>
+                <p>The message suggests someone wanted to keep an important secret hidden that night.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="contradiction-box">
+
+        <p class="section-label">CRITICAL CONTRADICTION</p>
+
+        <h3>Someone's story doesn't add up.</h3>
+
+        <div class="statement-comparison">
+
+            <div>
+                <span>SEBASTIAN'S CLAIM</span>
+                <p>"I left the mansion around 11:30 PM."</p>
+            </div>
+
+            <div class="versus">VS</div>
+
+            <div>
+                <span>ETHAN'S STATEMENT</span>
+                <p>"I saw Mr. Cole near the study around 11:50 PM."</p>
+            </div>
+
+        </div>
+
+        <p class="contradiction-note">
+            Both statements cannot be true if Sebastian had already left.
+            This makes his alibi questionable.
+        </p>
+
+    </div>
+
+    <div class="accusation-area">
+
+        <p class="section-label">FINAL DECISION</p>
+
+        <h2>WHO IS RESPONSIBLE?</h2>
+
+        <p>
+            You've examined the evidence and questioned all three suspects.
+            It's time to make your accusation.
+        </p>
+
+        <div class="accusation-options">
+
+            <button class="accuse-btn" data-accuse="victoria">
+                VICTORIA RAVENWOOD
+            </button>
+
+            <button class="accuse-btn" data-accuse="sebastian">
+                SEBASTIAN COLE
+            </button>
+
+            <button class="accuse-btn" data-accuse="ethan">
+                ETHAN BLAKE
+            </button>
+
+        </div>
+
+        <div id="accusationResult" class="accusation-result hidden">
+
+            <p id="resultLabel"></p>
+
+            <h3 id="resultTitle"></h3>
+
+            <p id="resultDescription"></p>
+
+            <button id="restartGame">
+                REPLAY CASE →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <span>AN INTERACTIVE DETECTIVE EXPERIENCE</span>
+
+        <span>EST. 2026 · CASE 001</span>
+
+    </footer>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

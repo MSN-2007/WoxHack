@@ -1,0 +1,1 @@
+</main><footer>ConsentChain · Basic MVP demonstration · Financial data shown here is fictional demo data.</footer></body></html>

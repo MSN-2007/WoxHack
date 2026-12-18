@@ -1,0 +1,1 @@
+An open-source local-first CRM desktop app using SQLite CRDT sync over peer-to-peer WebRTC without any central coordination server, targeting remote sales teams of 5-25 people with $29/user/month hosted backup and conflict-audit add-ons.

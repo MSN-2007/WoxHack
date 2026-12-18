@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHOS | Evidence, Not Just Labels</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">◈ ETHOS</div>
+        <p class="side-label">WORKSPACE</p>
+
+        <button class="nav active" data-target="dashboard">▦ Dashboard</button>
+        <button class="nav" data-target="detection">◉ Multi-layer Detection</button>
+        <button class="nav" data-target="evidence">⌕ AI Evidence Explanation</button>
+        <button class="nav" data-target="authentication">✓ Original Authentication</button>
+        <button class="nav" data-target="metadata">▤ Metadata & Provenance</button>
+        <button class="nav" data-target="video">▣ Video Analysis</button>
+        <button class="nav" data-target="audio">♫ Audio Detection</button>
+        <button class="nav" data-target="awareness">♡ Awareness Centre</button>
+        <button class="nav" data-target="reports">▧ Forensic Reports</button>
+
+        <div class="sidebar-bottom">
+            <p>ETHOS</p>
+            <small>Evidence, Not Just Labels.</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <span class="status-dot"></span>
+                FORENSIC WORKSPACE
+            </div>
+            <div class="top-right">AI MEDIA VERIFICATION</div>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section class="view active" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">ETHOS · DIGITAL FORENSICS PLATFORM</p>
+                    <h1>Evidence, <span>Not Just Labels.</span></h1>
+                    <p class="muted">
+                        AI-powered media verification backed by forensic evidence,
+                        transparency and digital integrity.
+                    </p>
+                </div>
+
+                <div class="case-box">
+                    <small>WORKSPACE STATUS</small>
+                    <h3><span class="status-dot"></span> Ready for analysis</h3>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <small>ANALYSIS ENGINE</small>
+                    <h2>Not connected</h2>
+                    <p>AI integration pending</p>
+                </div>
+
+                <div class="stat">
+                    <small>MEDIA FILE</small>
+                    <h2 id="fileStatus">No file</h2>
+                    <p>Awaiting upload</p>
+                </div>
+
+                <div class="stat">
+                    <small>CASE STATUS</small>
+                    <h2 id="caseStatus">New case</h2>
+                    <p>Ready to begin</p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">START INVESTIGATION</p>
+                    <h2>Upload Digital Media</h2>
+                </div>
+                <span class="tag">IMAGE ANALYSIS</span>
+            </div>
+
+            <div class="upload-panel">
+                <div class="upload-symbol">⇧</div>
+
+                <h2>Upload image for forensic analysis</h2>
+
+                <p class="muted">
+                    Select a JPG, JPEG or PNG image from your device.
+                </p>
+
+                <label class="upload-button" for="mediaInput">
+                    Choose Image File
+                </label>
+
+                <input
+                    type="file"
+                    id="mediaInput"
+                    accept="image/png,image/jpeg"
+                >
+
+                <p id="fileName" class="file-name">
+                    No file selected
+                </p>
+
+                <div id="preview" class="preview"></div>
+
+                <button id="startButton" class="primary-button" disabled>
+                    Prepare Analysis →
+                </button>
+
+                <p class="notice">
+                    ETHOS will extract available image metadata
+                    and generate a SHA-256 file fingerprint.
+                </p>
+            </div>
+
+            <div id="analysisResults" class="results-panel" aria-live="polite"></div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FORENSIC TOOLKIT</p>
+                    <h2>Investigation Modules</h2>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+
+                <button class="feature" data-target="detection">
+                    <span>◉</span>
+                    <h3>Multi-layer AI Detection</h3>
+                    <p>Inspect media through multiple forensic signals.</p>
+                </button>
+
+                <button class="feature" data-target="evidence">
+                    <span>⌕</span>
+                    <h3>Evidence Explanation</h3>
+                    <p>Understand suspicious patterns and findings.</p>
+                </button>
+
+                <button class="feature" data-target="authentication">
+                    <span>✓</span>
+                    <h3>Original Authentication</h3>
+                    <p>Verify files against registered originals.</p>
+                </button>
+
+                <button class="feature" data-target="metadata">
+                    <span>▤</span>
+                    <h3>Metadata & Provenance</h3>
+                    <p>Inspect file properties and available history.</p>
+                </button>
+
+                <button class="feature" data-target="video">
+                    <span>▣</span>
+                    <h3>Video Analysis</h3>
+                    <p>Inspect frames and audio-video consistency.</p>
+                </button>
+
+                <button class="feature" data-target="audio">
+                    <span>♫</span>
+                    <h3>Audio Detection</h3>
+                    <p>Inspect audio for possible synthetic speech.</p>
+                </button>
+
+                <button class="feature" data-target="awareness">
+                    <span>♡</span>
+                    <h3>Awareness & Protection</h3>
+                    <p>Learn how to recognise and respond to deepfakes.</p>
+                </button>
+
+                <button class="feature" data-target="reports">
+                    <span>▧</span>
+                    <h3>Digital Forensics Report</h3>
+                    <p>Prepare a report of analysis and evidence.</p>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- MODULE 01 -->
+
+        <section class="view" id="detection">
+            <p class="eyebrow">FORENSIC MODULE 01</p>
+            <h1>Multi-layer AI Detection</h1>
+            <p class="muted">
+                Analyse multiple signals rather than relying on one detection result.
+            </p>
+
+            <div class="analysis-grid">
+                <div class="panel">
+                    <h3>Visual consistency</h3>
+                    <p>Face, lighting and image artefact analysis.</p>
+                    <span class="pending">AI model not connected</span>
+                </div>
+
+                <div class="panel">
+                    <h3>Frequency analysis</h3>
+                    <p>Inspect image-frequency patterns for anomalies.</p>
+                    <span class="pending">Analysis pending</span>
+                </div>
+
+                <div class="panel">
+                    <h3>Model comparison</h3>
+                    <p>Compare outputs from independently evaluated detectors.</p>
+                    <span class="pending">Models not connected</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 02 -->
+
+        <section class="view" id="evidence">
+            <p class="eyebrow">FORENSIC MODULE 02</p>
+            <h1>AI Evidence Explanation</h1>
+            <p class="muted">
+                Findings should explain what was detected, where it was detected
+                and how reliable the evidence is.
+            </p>
+
+            <div class="panel">
+                <h3>Evidence workspace</h3>
+                <p>Evidence explanations will appear here after an analysis model is connected.</p>
+                <span class="pending">Awaiting analysis</span>
+            </div>
+        </section>
+
+        <!-- MODULE 03: ORIGINAL AUTHENTICATION -->
+
+        <section class="view" id="authentication">
+
+            <p class="eyebrow">FORENSIC MODULE 03</p>
+            <h1>Original Media Authentication</h1>
+
+            <p class="muted">
+                Register original images and compare uploaded files
+                using their SHA-256 fingerprints.
+            </p>
+
+            <div class="analysis-grid">
+
+                <div class="panel">
+                    <h3>Register Original Image</h3>
+
+                    <p>
+                        Upload an original image to save its unique
+                        SHA-256 fingerprint in the ETHOS database.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="registerInput"
+                        accept="image/png,image/jpeg"
+                    >
+
+                    <button
+                        class="primary-button"
+                        id="registerButton"
+                        type="button"
+                    >
+                        Register Original
+                    </button>
+
+                    <p
+                        id="registerResult"
+                        class="auth-result"
+                        aria-live="polite"
+                    ></p>
+                </div>
+
+                <div class="panel">
+                    <h3>Compare With Original</h3>
+
+                    <p>
+                        Upload another image to check whether its
+                        fingerprint exactly matches a registered original.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="compareInput"
+                        accept="image/png,image/jpeg"
+                    >
+
+                    <button
+                        class="primary-button"
+                        id="compareButton"
+                        type="button"
+                    >
+                        Compare Image
+                    </button>
+
+                    <p
+                        id="compareResult"
+                        class="auth-result"
+                        aria-live="polite"
+                    ></p>
+                </div>
+
+            </div>
+
+            <div class="panel" style="margin-top: 20px;">
+                <h3>How authentication works</h3>
+
+                <p>
+                    ETHOS calculates a SHA-256 fingerprint for each uploaded
+                    image and compares it with fingerprints stored in its database.
+                </p>
+
+                <p style="margin-top: 12px;">
+                    An exact match means the files are byte-for-byte identical.
+                    A mismatch does not by itself mean that an image is fake.
+                    Editing or re-saving an image can change its fingerprint.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- MODULE 04 -->
+
+        <section class="view" id="metadata">
+            <p class="eyebrow">FORENSIC MODULE 04</p>
+            <h1>Metadata & Provenance Scanner</h1>
+            <p class="muted">
+                Inspect file properties and available provenance information.
+            </p>
+
+            <div class="analysis-grid">
+                <div class="panel">
+                    <h3>File metadata</h3>
+                    <p>Format, size, timestamps and image properties.</p>
+                </div>
+
+                <div class="panel">
+                    <h3>Content credentials</h3>
+                    <p>Check for available signed provenance information.</p>
+                    <span class="pending">Not yet connected</span>
+                </div>
+
+                <div class="panel">
+                    <h3>File history</h3>
+                    <p>Review available and verifiable origin records.</p>
+                    <span class="pending">Not yet connected</span>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-top: 20px;">
+                <h3>How to view your scan</h3>
+                <p>
+                    Upload an image from the Dashboard and select
+                    Prepare Analysis to view its metadata results.
+                </p>
+            </div>
+        </section>
+
+        <!-- MODULE 05 -->
+
+        <section class="view" id="video">
+            <p class="eyebrow">FORENSIC MODULE 05</p>
+            <h1>Video Deepfake Analysis</h1>
+            <p class="muted">
+                Inspect video frames, face consistency and audio-video synchronisation.
+            </p>
+
+            <div class="panel">
+                <h3>Video investigation workspace</h3>
+                <p>Frame extraction and video detection will be integrated here.</p>
+                <span class="pending">Video model not connected</span>
+            </div>
+        </section>
+
+        <!-- MODULE 06 -->
+
+        <section class="view" id="audio">
+            <p class="eyebrow">FORENSIC MODULE 06</p>
+            <h1>Audio Deepfake Detection</h1>
+            <p class="muted">
+                Inspect audio signals and possible synthetic speech indicators.
+            </p>
+
+            <div class="panel">
+                <h3>Audio investigation workspace</h3>
+                <p>Audio feature extraction and model analysis will be integrated here.</p>
+                <span class="pending">Audio model not connected</span>
+            </div>
+        </section>
+
+        <!-- MODULE 07 -->
+
+        <section class="view" id="awareness">
+            <p class="eyebrow">FORENSIC MODULE 07</p>
+            <h1>Deepfake Awareness & Protection Centre</h1>
+
+            <div class="analysis-grid">
+                <div class="panel">
+                    <h3>Spot suspicious media</h3>
+                    <p>Check unusual facial movements, lighting inconsistencies and unnatural speech.</p>
+                </div>
+
+                <div class="panel">
+                    <h3>Verify before sharing</h3>
+                    <p>Look for trusted sources and independent confirmation.</p>
+                </div>
+
+                <div class="panel">
+                    <h3>Protect yourself</h3>
+                    <p>Don't share sensitive information or send money based on an unverified voice or video.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 08 -->
+
+        <section class="view" id="reports">
+            <p class="eyebrow">FORENSIC MODULE 08</p>
+            <h1>Automated Digital Forensics Report</h1>
+            <p class="muted">
+                Collect analysis findings, file details and evidence limitations into a structured report.
+            </p>
+
+            <div class="panel">
+                <h3>Report workspace</h3>
+                <p>A downloadable report will be generated after the analysis modules are connected.</p>
+                <span class="pending">Report generator not connected</span>
+            </div>
+        </section>
+
+        <footer>
+            ETHOS · EVIDENCE, NOT JUST LABELS.
+            DIGITAL FORENSICS & MEDIA INTEGRITY
+        </footer>
+
+    </main>
+</div>
+
+<script>
+
+    // --------------------------------
+    // NAVIGATION
+    // --------------------------------
+
+    const navItems = document.querySelectorAll("[data-target]");
+    const views = document.querySelectorAll(".view");
+
+    function openView(target) {
+
+        views.forEach(view => view.classList.remove("active"));
+        navItems.forEach(item => item.classList.remove("active"));
+
+        const selectedView = document.getElementById(target);
+
+        if (selectedView) {
+            selectedView.classList.add("active");
+        }
+
+        document.querySelectorAll(
+            '.nav[data-target="' + target + '"]'
+        ).forEach(item => item.classList.add("active"));
+    }
+
+    navItems.forEach(item => {
+        item.addEventListener("click", () => {
+            openView(item.dataset.target);
+        });
+    });
+
+
+    // --------------------------------
+    // DASHBOARD IMAGE UPLOAD
+    // --------------------------------
+
+    const mediaInput = document.getElementById("mediaInput");
+    const fileName = document.getElementById("fileName");
+    const preview = document.getElementById("preview");
+    const fileStatus = document.getElementById("fileStatus");
+    const caseStatus = document.getElementById("caseStatus");
+    const startButton = document.getElementById("startButton");
+    const analysisResults = document.getElementById("analysisResults");
+
+    let previewUrl = null;
+
+    mediaInput.addEventListener("change", function () {
+
+        const file = mediaInput.files[0];
+
+        preview.innerHTML = "";
+        analysisResults.innerHTML = "";
+        startButton.disabled = true;
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        if (!file) {
+            fileName.textContent = "No file selected";
+            fileStatus.textContent = "No file";
+            return;
+        }
+
+        const allowedTypes = ["image/jpeg", "image/png"];
+
+        if (!allowedTypes.includes(file.type)) {
+            fileName.textContent = "Unsupported file type";
+            fileStatus.textContent = "Invalid file";
+            alert("Please select a JPG, JPEG or PNG image.");
+            mediaInput.value = "";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            fileName.textContent = "File exceeds 10 MB";
+            fileStatus.textContent = "File too large";
+            alert("Please select an image smaller than 10 MB.");
+            mediaInput.value = "";
+            return;
+        }
+
+        fileName.textContent = file.name;
+        fileStatus.textContent = "Selected";
+        caseStatus.textContent = "Ready";
+
+        previewUrl = URL.createObjectURL(file);
+
+        const image = document.createElement("img");
+        image.src = previewUrl;
+        image.className = "media-preview";
+        image.alt = "Selected image preview";
+
+        preview.appendChild(image);
+
+        startButton.disabled = false;
+    });
+
+
+    // --------------------------------
+    // DISPLAY METADATA RESULTS
+    // --------------------------------
+
+    function displayResults(result) {
+
+        analysisResults.innerHTML = "";
+
+        const heading = document.createElement("h2");
+        heading.textContent = "ETHOS Metadata Analysis";
+        analysisResults.appendChild(heading);
+
+        const message = document.createElement("p");
+        message.textContent = result.message;
+        message.className = "success-message";
+        analysisResults.appendChild(message);
+
+        const table = document.createElement("table");
+
+        Object.entries(result.metadata).forEach(([key, value]) => {
+
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = key;
+
+            const valueCell = document.createElement("td");
+            valueCell.textContent = value;
+
+            row.appendChild(nameCell);
+            row.appendChild(valueCell);
+            table.appendChild(row);
+        });
+
+        analysisResults.appendChild(table);
+
+        const hashHeading = document.createElement("h3");
+        hashHeading.textContent = "SHA-256 Fingerprint";
+        analysisResults.appendChild(hashHeading);
+
+        const hashText = document.createElement("p");
+        hashText.className = "hash-text";
+        hashText.textContent = result.sha256;
+        analysisResults.appendChild(hashText);
+
+        const note = document.createElement("p");
+        note.className = "notice";
+        note.textContent =
+            "A SHA-256 fingerprint identifies this exact file. " +
+            "It does not independently prove that the image is authentic.";
+
+        analysisResults.appendChild(note);
+    }
+
+
+    // --------------------------------
+    // METADATA ANALYSIS REQUEST
+    // --------------------------------
+
+    startButton.addEventListener("click", async function () {
+
+        const file = mediaInput.files[0];
+
+        if (!file) {
+            alert("Please select an image first.");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", file);
+
+        startButton.disabled = true;
+        startButton.textContent = "Analysing...";
+        caseStatus.textContent = "Scanning";
+
+        analysisResults.innerHTML = "";
+
+        const loading = document.createElement("p");
+        loading.textContent = "ETHOS is scanning your image...";
+        analysisResults.appendChild(loading);
+
+        try {
+
+            const response = await fetch("/analyze", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Analysis failed.");
+            }
+
+            displayResults(result);
+
+            caseStatus.textContent = "Scan completed";
+
+            analysisResults.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        } catch (error) {
+
+            analysisResults.innerHTML = "";
+
+            const errorMessage = document.createElement("p");
+            errorMessage.className = "error-message";
+            errorMessage.textContent = "Analysis error: " + error.message;
+
+            analysisResults.appendChild(errorMessage);
+            caseStatus.textContent = "Scan failed";
+
+        } finally {
+
+            startButton.disabled = false;
+            startButton.textContent = "Prepare Analysis →";
+        }
+    });
+
+
+    // --------------------------------
+    // ORIGINAL MEDIA AUTHENTICATION
+    // --------------------------------
+
+    async function sendAuthenticationRequest(
+        inputId,
+        buttonId,
+        resultId,
+        endpoint
+    ) {
+
+        const input = document.getElementById(inputId);
+        const button = document.getElementById(buttonId);
+        const result = document.getElementById(resultId);
+
+        const file = input.files[0];
+
+        result.textContent = "";
+
+        if (!file) {
+            result.textContent = "Please select an image first.";
+            return;
+        }
+
+        if (!["image/jpeg", "image/png"].includes(file.type)) {
+            result.textContent = "Please select a JPG or PNG image.";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            result.textContent = "Image must be smaller than 10 MB.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", file);
+
+        button.disabled = true;
+        button.textContent = "Processing...";
+
+        result.textContent = "ETHOS is processing your image...";
+
+        try {
+
+            const response = await fetch(endpoint, {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Request failed.");
+            }
+
+            if (endpoint === "/register-original") {
+
+                result.textContent =
+                    "✓ " + data.message +
+                    " SHA-256: " + data.sha256;
+
+            } else if (data.match) {
+
+                result.textContent =
+                    "✓ " + data.message +
+                    " Registered original: " + data.original_filename;
+
+            } else {
+
+                result.textContent =
+                    "No exact match found. " + data.message;
+            }
+
+        } catch (error) {
+
+            result.textContent = "Error: " + error.message;
+
+        } finally {
+
+            button.disabled = false;
+
+            if (endpoint === "/register-original") {
+                button.textContent = "Register Original";
+            } else {
+                button.textContent = "Compare Image";
+            }
+        }
+    }
+
+
+    // REGISTER ORIGINAL BUTTON
+
+    document.getElementById("registerButton").addEventListener(
+        "click",
+        function () {
+
+            sendAuthenticationRequest(
+                "registerInput",
+                "registerButton",
+                "registerResult",
+                "/register-original"
+            );
+
+        }
+    );
+
+
+    // COMPARE IMAGE BUTTON
+
+    document.getElementById("compareButton").addEventListener(
+        "click",
+        function () {
+
+            sendAuthenticationRequest(
+                "compareInput",
+                "compareButton",
+                "compareResult",
+                "/compare-original"
+            );
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

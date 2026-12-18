@@ -1,0 +1,66 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,url}
+\usepackage[hidelinks]{hyperref}
+\input{numbers}
+\input{a3numbers}
+
+\begin{document}
+\title{Heat-Bath Screening Already Captures the Saving:\\ A Pre-Registered Test of Learned Configuration Selection in Sample-Based Quantum Diagonalization}
+
+\author{\IEEEauthorblockN{AdarshJ173}
+\IEEEauthorblockA{Independent research\\
+Code and data: \url{https://github.com/AdarshJ173/ritzrl-sqd}}}
+
+\maketitle
+
+\begin{abstract}
+Sample-based quantum diagonalization (SQD) diagonalizes the Hamiltonian classically in a subspace of electron configurations seeded by quantum samples, so its accuracy depends on which configurations it keeps. Learned selectors trained by reinforcement learning on the subspace energy are now being proposed for this choice. We ran three pre-registered tests of such selectors on N$_2$/cc-pVDZ bond breaking in a CAS(10e,12o) active space (627{,}264 determinants), against exact FCI at every geometry, with simulated LUCJ samples, readout noise up to 5\%, five seeds and five held-out bond lengths. All three failed, each in its own way. A frozen generator lost to plain SQD. A frozen GRPO selector reproduced Epstein--Nesbet (PT2) acquisition almost string for string. \NumAbstractResult{} A PT2-free proposer trained by multi-round GRPO beat equal-cost heat-bath CI on only \NumTThreeBeat{} of 5 held-out bonds (mean \NumTThreeRl{} vs \NumTThreeHb{}\,mHa), with its largest loss past the training range. An exact-FCI oracle check shows why accuracy cannot be the target at this size: even oracle selections land within about 0.3\,mHa of PT2. The cost result belongs to a classical rule: heat-bath CI screens a few percent as many determinants as PT2 and stays within 1--2\,mHa of it. We release code, raw results, weights and the pre-registration so the negative results can be checked.
+\end{abstract}
+
+\begin{IEEEkeywords}
+sample-based quantum diagonalization, selected configuration interaction, reinforcement learning, benchmarking, nitrogen dissociation
+\end{IEEEkeywords}
+
+\section{Introduction}
+In SQD a shallow circuit, typically a local unitary cluster Jastrow (LUCJ) ansatz~\cite{motta2023lucj}, is sampled, the noisy bitstrings are repaired by configuration recovery, and the Hamiltonian is diagonalized in the span of the kept configurations~\cite{kanno2026qsci,robledo2025sqd}. The energy is variational whatever the noise, so noise only costs accuracy through the choice of subspace. That choice is a selection problem, and selected configuration interaction has solved it classically for fifty years~\cite{huron1973cipsi,holmes2016hci}.
+
+Whether the quantum sampler beats classical selection at matched subspace size is contested. Reinholdt \emph{et al.}~\cite{reinholdt2025critical} identified critical limitations of quantum-selected CI, and a 2026 review~\cite{bonilla2026review} found no reproducible same-active-space molecular result where the sampler, or a machine-learning augmentation of it, beats classical selected CI. Learned selectors keep appearing: IBM trains a per-molecule policy with GRPO on subspace energy (SERL) across 760 molecules~\cite{born2026serl}, and TGen-SQD trains a transferable generator by likelihood and freezes it for new geometries~\cite{mishu2026tgen}. We do not claim either idea.
+
+Our contribution is a pre-registered empirical study of where a learned model could add value inside SQD, with the boundary stated as precisely as the data allow. We isolate the \emph{start} of the subspace (quantum samples versus classical guesses), the \emph{growth rule} (perturbative acquisition versus a learned policy) and the \emph{classical cost} of that growth rule. Every comparison is at a matched number of strings, against exact FCI, over seeds and a dissociation curve, with each test written down before the method it tests was evaluated, and each failure reported with its numbers. The three tests were:
+\begin{enumerate}
+\item a frozen generator against plain SQD and simple heuristics (failed: it lost to plain SQD);
+\item a frozen GRPO selector against PT2 acquisition and classical selected CI (failed: it matched PT2, Section~\ref{sec:results});
+\item a PT2-free proposer against heat-bath CI at equal screening cost (failed: Section~\ref{sec:a3}).
+\end{enumerate}
+
+\section{Methods}
+\subsection{Systems and references}
+N$_2$ uses cc-pVDZ with a CAS(10e,12o) active space from restricted Hartree--Fock orbitals (PySCF~\cite{sun2018pyscf}); there are 792 $\alpha$ strings and 792 $\beta$ strings. H$_2$O uses 6-31G with CAS(8e,10o) (210 strings per spin) and symmetric O--H stretches at a fixed HOH angle. Exact FCI in the active space is the reference at every geometry; we also report HF and CCSD.
+
+\subsection{Subspaces and energies}
+A subspace is a set $S$ of strings used for both spins; the determinant space is $S\otimes S$ and the energy is the lowest Rayleigh--Ritz eigenvalue in it. A budget of $k$ strings therefore means $k^2$ determinants. The default budget is 40 start strings plus 4 rounds of 10, i.e.\ 80 strings (6{,}400 determinants, 1.0\% of the N$_2$ space); the budget sweep uses 40, 120 and 160 strings.
+
+\subsection{Quantum sampler and noise}
+The LUCJ state (two repetitions, initialized from CCSD amplitudes) is simulated exactly with ffsim and sampled with 20{,}000 shots per geometry; each seed uses a different random half (10{,}000 shots). Readout noise flips each measured bit independently with probability $p\in\{\NumNoiseList\}$. This is a readout-only model: gate noise is not simulated, and because the circuit is classically simulated nothing here bears on quantum advantage. Samples with the wrong electron count are repaired by configuration recovery against the running occupation profile.
+
+\subsection{Methods compared}
+\emph{Plain SQD} adds strings by taking more recovered samples. \emph{PT2 acquisition} starts from the 40 most frequent recovered strings and, each round, adds the 10 strings with the largest Epstein--Nesbet second-order contribution summed over the current determinants. \emph{PT2, classical start} runs the same rounds from the 40 strings with the lowest closed-shell diagonal energy; \emph{PT2, random start} from 39 random strings plus Hartree--Fock. \emph{Classical selected CI} grows from the Hartree--Fock string alone by the same PT2 rule and never uses a sample. The \emph{RitzRL selector} replaces the PT2 ranking by a Plackett--Luce policy over candidate strings with ten features per candidate (standardized log PT2 score, PT2 rank, quantum sample frequency, whether the sampler saw it at all, likelihood under the subspace occupations, excitation rank from HF, diagonal energy gap, distance to the nearest subspace string, subspace size and the Hartree--Fock weight); its score is $\beta z(\log \mathrm{PT2}) + \mathrm{MLP}$ with the last layer zero at initialization, so the untrained policy equals PT2-greedy. It is trained with GRPO~\cite{shao2024grpo} (group size 8, batch 8, 150 steps) with reward equal to the energy drop in mHa, on five training bond lengths only (1.0, 1.3, 1.6, 1.9, 2.2\,\AA), then frozen.
+
+\subsection{Pre-registered test}
+Before evaluation we fixed the held-out bond lengths 1.15, 1.45, 1.75, 2.05 and 2.4\,\AA{} and the criterion: at 5\% readout noise and 80 strings, the frozen selector must have a lower mean error than both PT2 acquisition and classical selected CI on at least 4 of the 5 held-out bond lengths. 2.4\,\AA{} lies outside the training range and is an extrapolation. With five geometries even 5/5 wins gives a one-sided sign-test $p=0.031$, and 4/5 gives $p=0.19$, so passing would be suggestive, not conclusive.
+
+\subsection{Statistics}
+For every method, bond length and noise level we report the mean, standard deviation, median, interquartile range and a bootstrap 95\% interval of the mean over seeds, and the fraction of runs within chemical accuracy (1.594\,mHa). Paired comparisons match seeds; we report per-geometry win counts, a one-sided sign test over geometries, a Wilcoxon signed-rank test over all geometries and Cliff's $\delta$.
+
+\input{results}
+\input{a3}
+
+\section{Limitations}
+The quantum sampler is simulated, so the study says nothing about hardware. Noise is readout-only. The tensor-product subspace ($S\otimes S$) restricts every method in the same way; an unrestricted determinant selection would favor classical selected CI further. Classical selected CI here uses the same restricted string space and the same PT2 rule, so it is a strong but not state-of-the-art baseline. Tests 1 and 2 match budgets in strings; Test 3 also matches screening work. Screening counts are hardware-independent, but wall-clock time narrows the gap between heat-bath CI and PT2 at this size. Five held-out geometries limit statistical power. The 16-orbital and zero-shot runs use fewer seeds and geometries than the main N$_2$ study and are reported as observations, not tests. All active spaces are chosen by orbital energy windows. The quantum samples are simulated.
+
+\section{Reproducibility}
+\texttt{scripts/run\_matrix.py} runs the whole matrix on one machine with every core; \texttt{scripts/stats.py} computes every statistic; \texttt{scripts/paper\_numbers.py} writes every number in this paper. The frozen Test 2 selector is \texttt{results/selector\_n2/model.pt}; the frozen rl3 proposer is in the model repository \url{https://huggingface.co/AAJ007/ritzrl-sqd-selector}; raw results are in \url{https://huggingface.co/datasets/AAJ007/ritzrl-sqd-benchmarks}. The pre-registration with its amendments is \texttt{PREREGISTRATION.md}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

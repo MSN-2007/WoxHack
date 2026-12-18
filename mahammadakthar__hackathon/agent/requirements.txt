@@ -1,0 +1,3 @@
+livekit-agents[assemblyai,cartesia,google]~=1.3
+livekit-plugins-ai-coustics
+python-dotenv>=1.0.1

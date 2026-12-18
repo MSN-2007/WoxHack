@@ -1,0 +1,203 @@
+// ClimateSOS data model.
+//
+// SQLite is used for zero-setup demos. To stay Postgres-compatible we avoid
+// SQLite-only features: enum-like columns are plain strings validated by zod
+// (see shared/types.ts), and list columns are JSON-encoded strings. Switching
+// to Postgres only requires changing `provider` and DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String   @id @default(cuid())
+  name              String
+  phone             String   @unique
+  passwordHash      String
+  role              String // CITIZEN | VOLUNTEER | ADMIN
+  preferredLanguage String   @default("en") // en | te | hi
+  createdAt         DateTime @default(now())
+  isDemo            Boolean  @default(false) // seeded demo data; excluded from public counts
+
+  profiles         CitizenProfile[]
+  volunteerProfile VolunteerProfile?
+  requestEvents    RequestEvent[]
+  activityLogs     ActivityLog[]
+}
+
+model CitizenProfile {
+  id                    String    @id @default(cuid())
+  registeredById        String
+  registeredBy          User      @relation(fields: [registeredById], references: [id], onDelete: Cascade)
+  fullName              String
+  age                   Int
+  phone                 String?
+  address               String
+  locality              String?
+  lat                   Float
+  lng                   Float
+  livesAlone            Boolean   @default(false)
+  mobility              String    @default("INDEPENDENT") // INDEPENDENT | NEEDS_ASSISTANCE | WHEELCHAIR | BEDRIDDEN
+  visualImpairment      Boolean   @default(false)
+  hearingImpairment     Boolean   @default(false)
+  cognitiveImpairment   Boolean   @default(false)
+  medicalDependencies   String    @default("[]") // JSON array: OXYGEN | DIALYSIS | INSULIN | OTHER
+  pregnant              Boolean   @default(false)
+  pregnancyTrimester    Int?
+  childrenUnder5Count   Int       @default(0)
+  hasVehicle            Boolean   @default(false)
+  primaryLanguage       String    @default("en")
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  notes                 String?
+  vulnerabilityScore    Int       @default(0)
+  lastCheckIn           DateTime?
+  checkInStatus         String    @default("UNKNOWN") // UNKNOWN | SAFE | NEEDS_HELP | UNRESPONSIVE
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  requests      HelpRequest[]
+  alertReceipts AlertReceipt[]
+
+  @@index([registeredById])
+}
+
+model VolunteerProfile {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lat                   Float
+  lng                   Float
+  available             Boolean   @default(true)
+  hasVehicle            Boolean   @default(false)
+  vehicleType           String    @default("NONE") // BIKE | CAR | VAN | BOAT | NONE
+  skills                String    @default("[]") // JSON array of skills
+  maxCapacity           Int       @default(2)
+  activeAssignmentCount Int       @default(0)
+  completedCount        Int       @default(0)
+  locationUpdatedAt     DateTime?
+  createdAt             DateTime  @default(now())
+
+  requests HelpRequest[]
+}
+
+model HelpRequest {
+  id                   String            @id @default(cuid())
+  citizenProfileId     String
+  citizenProfile       CitizenProfile    @relation(fields: [citizenProfileId], references: [id], onDelete: Cascade)
+  source               String // SELF | SOS | AUTO_FLAGGED | ADMIN_ENTERED
+  status               String            @default("PENDING")
+  priorityScore        Int               @default(0)
+  priorityLevel        String            @default("LOW")
+  scoreBreakdown       String            @default("[]") // JSON [{label, points}]
+  assignedVolunteerId  String?
+  assignedVolunteer    VolunteerProfile? @relation(fields: [assignedVolunteerId], references: [id], onDelete: SetNull)
+  declinedVolunteerIds String            @default("[]") // JSON array, excluded from future matching
+  shelterId            String?
+  shelter              Shelter?          @relation(fields: [shelterId], references: [id], onDelete: SetNull)
+  hazardZoneId         String?
+  hazardZone           HazardZone?       @relation(fields: [hazardZoneId], references: [id], onDelete: SetNull)
+  alertId              String?
+  etaMinutes           Int?
+  assignedAt           DateTime?
+  acceptedAt           DateTime?
+  reachedAt            DateTime?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  resolvedAt           DateTime?
+
+  events RequestEvent[]
+
+  @@index([status])
+  @@index([priorityScore])
+  @@index([assignedVolunteerId])
+}
+
+model RequestEvent {
+  id        String      @id @default(cuid())
+  requestId String
+  request   HelpRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  actorId   String?
+  actor     User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  type      String
+  message   String
+  createdAt DateTime    @default(now())
+
+  @@index([requestId])
+}
+
+model HazardZone {
+  id        String   @id @default(cuid())
+  name      String
+  type      String // FLOOD | CYCLONE | FIRE | LANDSLIDE | HEATWAVE
+  severity  Int
+  polygon   String // GeoJSON Polygon
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  alerts   Alert[]
+  requests HelpRequest[]
+}
+
+model Alert {
+  id                     String     @id @default(cuid())
+  hazardZoneId           String
+  hazardZone             HazardZone @relation(fields: [hazardZoneId], references: [id], onDelete: Cascade)
+  title                  String
+  messageEn              String
+  messageTe              String
+  messageHi              String
+  severity               Int
+  sentAt                 DateTime   @default(now())
+  checkInDeadlineMinutes Float      @default(2)
+  escalatedAt            DateTime?
+  sentById               String?
+
+  receipts AlertReceipt[]
+}
+
+model AlertReceipt {
+  alertId          String
+  alert            Alert          @relation(fields: [alertId], references: [id], onDelete: Cascade)
+  citizenProfileId String
+  citizenProfile   CitizenProfile @relation(fields: [citizenProfileId], references: [id], onDelete: Cascade)
+  deliveredAt      DateTime       @default(now())
+  respondedAt      DateTime?
+  response         String         @default("NONE") // SAFE | NEED_HELP | NONE
+
+  @@id([alertId, citizenProfileId])
+}
+
+model Shelter {
+  id                String   @id @default(cuid())
+  name              String
+  address           String
+  lat               Float
+  lng               Float
+  capacity          Int
+  occupancy         Int      @default(0)
+  accessible        Boolean  @default(false)
+  hasMedicalSupport Boolean  @default(false)
+  hasPowerBackup    Boolean  @default(false)
+  createdAt         DateTime @default(now())
+
+  requests HelpRequest[]
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String?
+  details    String? // JSON
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

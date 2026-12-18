@@ -1,0 +1,213 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,amssymb,xcolor,tikz,url,multirow}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\definecolor{pt}{HTML}{0072B2}\definecolor{hb}{HTML}{E69F00}\definecolor{rl}{HTML}{CC3311}\definecolor{gr}{HTML}{777777}\definecolor{ok}{HTML}{009E73}
+\newcommand{\mha}{\,mHa}
+\begin{document}
+\title{When Do Quantum Samples Help Selected Configuration Interaction?\\ A Pre-Registered Benchmark of Learned, Perturbative and Natural-Orbital SQD}
+\author{\IEEEauthorblockN{RitzRL-SQD contributors}\IEEEauthorblockA{Code, data and model: \url{https://github.com/AdarshJ173/ritzrl-sqd}}}
+\maketitle
+
+\begin{abstract}
+Sample-based quantum diagonalization (SQD) keeps a set of electron configurations drawn from a quantum circuit and diagonalizes the Hamiltonian classically inside it. Which configurations it keeps decides how accurate it is. We ran five tests of how to choose them, each with its pass rule written down before the data existed. Three tests of learned selection on N$_2$/cc-pVDZ (a frozen GRU generator, a GRPO-trained selector and a PT2-free proposer) all failed: an exact-energy oracle sits within about 0.3\mha{} of Epstein-Nesbet PT2 at matched size, and the cost saving that exists belongs to heat-bath CI, which screens 2.5\% as many determinants as PT2. On real IBM hardware samples for N$_2$, C$_2$H$_4$ and CO$_2$, fixed-size refinement rules beat PT2 growth only at 80 strings; at 160 and 240 strings none did. Changing the orbital basis worked. Natural orbitals built from a reference grown from the samples, a fresh sample draw in that basis, then heat-bath selection with an ASCI step lowered the mean error on six new N$_2$ bond lengths with five independent draws each from 1.479 to 1.146\mha{} at 240 strings, using 22\% of PT2's lookups; it passed on 6/6, 6/6 and 5/6 bonds at 80, 160 and 240 strings. On zero-shot HF and CO it reached 0.103 against 0.221\mha. A control that repeats the whole pipeline, with the same 20{,}000 shots but no rotation, matched the canonical mean error for every selector, so the gain belongs to the basis. The method missed its wall-clock target (0.77 of PT2's wall time on average, against 0.5 required on 4 of 6 bonds), and the quantum samples beat a classical start of equal size on only 2 of 6 N$_2$ bonds. Errors are against full CI in the same active space, with simulated readout noise in the natural-orbital study. Every run, model and figure is released.
+\end{abstract}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{fig/convergence}
+\caption{\textbf{The paper in one plot.} Mean error against exact FCI over five held-out N$_2$ bond lengths and five seeds at 5\% readout noise, as the subspace grows from 80 to 240 strings. Choosing strings by an energy criterion (PT2, heat-bath CI, rl3) beats taking more quantum samples (plain SQD) at every budget. PT2 is the most accurate; heat-bath CI and our learned rl3 get close at 1/39 of its screening work, and the learned model adds nothing the classical heat-bath rule does not already give.}
+\label{fig:teaser}\end{figure}
+
+\begin{table}[!t]\centering
+\caption{Ledger of the five pre-registered tests. Each criterion was fixed before the data it judges existed.}
+\label{tab:ledger}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.05cm}p{3.45cm}p{2.9cm}@{}}\toprule
+Test & Criterion & Outcome\\\midrule
+1 GRU & Frozen generator beats plain SQD and simple heuristics & \textcolor{rl}{\textbf{Failed.}} 20.41 vs 18.64\mha{} (plain SQD)\\
+2 GRPO & Beats PT2 \emph{and} classical SCI on $\ge$4/5 bonds at 80 strings & \textcolor{rl}{\textbf{Failed.}} 0/5 vs PT2, 2/5 vs SCI\\
+3 rl3 & Beats equal-cost heat-bath CI by 0.1\mha{} and within 0.5\mha{} of PT2 on $\ge$4/5 & \textcolor{rl}{\textbf{Failed.}} 2/5 and 1/5\\
+4 Hardware & A refinement rule beats PT2 growth by 0.1\mha{} on $\ge$4/5 seeds (IBM samples) & \textcolor{rl}{\textbf{Failed at 160, 240.}} Passes at 80 only\\
+5 Natural orbitals & Beats PT2 growth by 0.1\mha{} on $\ge$4/5 draws at $\ge$4/6 new bonds & \textcolor{ok}{\textbf{Passed}} 6/6, 6/6, 5/6 at 80/160/240; wall-clock and quantum-start tests failed\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Introduction}
+Quantum chemistry is where many people expect quantum computers to matter first, from nitrogen fixation~\cite{reiher2017nitrogenase} to drug metabolism by cytochrome P450~\cite{goings2022p450}. Until fault-tolerant hardware arrives, the most practical way to put today's noisy devices to work on these problems is to let the quantum processor propose electron configurations and do the hard linear algebra classically. That is the idea behind quantum-selected CI and sample-based quantum diagonalization (SQD)~\cite{kanno2026qsci,robledo2025sqd}: sample a circuit such as LUCJ~\cite{motta2023lucj}, repair the samples, and diagonalize the Hamiltonian inside the space they span.
+
+The method's accuracy rests on one choice, which configurations to keep. Two lines of recent work try to learn that choice. IBM's SERL trains a generator with GRPO on the SQD energy~\cite{born2026serl}, and TGen-SQD generates configurations under electron-count masks~\cite{mishu2026tgen}. At the same time, Reinholdt \emph{et al.}\ showed that quantum-selected CI has serious limitations~\cite{reinholdt2025critical}, and a 2026 review found no reproducible molecular case where the sampler, with or without machine learning, beats classical selected CI in the same active space~\cite{bonilla2026review}.
+
+We wanted to know which of these pictures holds once the comparison is made fair: the same active space, the same number of kept strings, exact reference energies, controlled readout noise, and geometries the learned model never saw. Our first hope was that a frozen, energy-trained selector would transfer to new bond lengths and beat the perturbative rules. It did not, and we report that plainly. We then tested fixed-size refinement on real IBM hardware samples, which also gave no gain beyond small subspaces, and finally a change of orbital basis, which did. Natural orbitals have been used to shorten CI expansions since L\"owdin~\cite{lowdin1955}, and orbital optimization in selected CI is established~\cite{yao2021oo}; Brabec and Veis recently showed that the orbital basis can raise or erase a sampling gain for the same target state~\cite{brabec2026gains}. Our contribution is a pre-registered, cost-charged test of that lever inside SQD, with a control that separates the basis from the extra samples it needs.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item Three pre-registered tests of learned configuration selection for SQD, each with a written pass criterion, held-out geometries and full negative results (Table~\ref{tab:ledger}).
+\item An oracle headroom measurement showing that, at 12 orbitals and 80 strings, the exact-energy-optimal choice is within about 0.3\mha{} of PT2. A learned selector cannot do much better than PT2 here because nothing can.
+\item A cost frontier in screening lookups, a hardware-independent measure, showing that heat-bath CI recovers most of PT2's accuracy for 2.5\% of the work at 12 orbitals and 0.2\% at 16 orbitals.
+\item Zero-shot transfer of the frozen proposer to ethylene and formamide torsions, and an open release of 1{,}358 runs, the trained weights and every figure.
+\item Held-out tests of fixed-size refinement rules on real IBM hardware samples (N$_2$, C$_2$H$_4$, CO$_2$), with every rule charged for what it adds.
+\item A confirmatory, run-once test of natural orbitals built from the samples: it beats PT2 growth at all three budgets on new N$_2$ bonds, transfers to HF and CO, and an identity-rotation control shows the gain is the basis, not the extra shots. We report the targets it missed in full.
+\end{itemize}
+
+\section{Method}
+\begin{figure*}[!t]\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.42cm,font=\scriptsize,
+ box/.style={draw,rounded corners=2pt,align=center,minimum height=0.95cm,text width=2.05cm,fill=#1!10,draw=#1!70!black},box/.default=gray,
+ ar/.style={-{Stealth[length=2mm]},thick}]
+\node[box=pt](mol){Molecule, basis,\\active space\\(PySCF)};
+\node[box=pt,right=of mol](lucj){LUCJ circuit from\\CCSD amplitudes,\\20k shots};
+\node[box=rl,right=of lucj](noise){Readout noise\\$p\in\{0,\dots,0.05\}$\\bit flips};
+\node[box=gray,right=of noise](rec){Configuration\\recovery, 40\\start strings};
+\node[box=ok,right=of rec](sel){Selector adds 10\\strings per round\\(4 to 20 rounds)};
+\node[box=pt,right=of sel](diag){Diagonalize $H$\\in $S\otimes S$, compare\\to exact FCI};
+\foreach \a/\b in {mol/lucj,lucj/noise,noise/rec,rec/sel,sel/diag} \draw[ar](\a)--(\b);
+\draw[ar] (diag.south) to[bend left=20] node[below,align=center]{energy drop = GRPO reward (training bonds only)} (sel.south);
+\node[below=0.9cm of rec,align=left,text width=9.6cm,draw=gray!60,rounded corners=2pt,fill=gray!5,inner sep=4pt] (leg){\textbf{Selectors compared:}
+\textcolor{gr}{\textbf{plain SQD}} (more samples) $\cdot$
+\textcolor{pt}{\textbf{PT2}} (Epstein-Nesbet, full connected space) $\cdot$
+\textcolor{hb}{\textbf{heat-bath CI}} (top-8 parents, $\max_i|H_{ki}c_i|$) $\cdot$
+\textcolor{ok}{\textbf{classical SCI}} (no samples) $\cdot$
+\textcolor{rl}{\textbf{GRU / GRPO selector / rl3}} (learned)};
+\end{tikzpicture}
+\caption{Pipeline. Every method starts from the same recovered quantum strings and grows the subspace by the same number of strings per round, so methods differ only in how they rank candidates. The learned models are trained on five bond lengths and frozen before evaluation on five others.}\label{fig:pipe}\end{figure*}
+
+\subsection{Systems and references}
+The main system is N$_2$ in cc-pVDZ with a CAS(10e,12o) active space, which has 792 $\alpha$ strings and 627{,}264 determinants. We use 14 bond lengths from 0.90 to 3.00\,\AA. Training uses 1.0, 1.3, 1.6, 1.9 and 2.2\,\AA; the held-out set is 1.15, 1.45, 1.75, 2.05 and 2.4\,\AA, and 2.4\,\AA{} lies outside the training range. Every energy is compared with exact FCI in the same active space, computed with PySCF~\cite{sun2018pyscf}. For scale we repeat the key comparison in CAS(10e,16o), with 4{,}368 strings per spin and about 19 million determinants. For transfer we use the ethylene C=C torsion (6-31G, CAS(12e,12o)) and the formamide C-N torsion (6-31G, CAS(10e,12o)); their active spaces are frontier windows chosen by orbital energy.
+
+\subsection{Subspaces and noise}
+A subspace is a set $S$ of strings used for both spins, so the determinant space is $S\otimes S$ and the energy is the lowest eigenvalue in it. A run starts from the 40 most frequent recovered strings and adds 10 per round, giving 80 strings after 4 rounds and up to 240 after 20. The LUCJ state (two repetitions, CCSD initial amplitudes) is simulated exactly and sampled; each seed uses a different random half of 20{,}000 shots. Readout noise flips each measured bit independently with probability $p$. Gate noise is not modelled, and because the circuit is simulated classically, nothing here is a claim of quantum advantage. A variational guard stops any run whose energy falls more than $10^{-9}$\,Ha below FCI; it never triggered.
+
+\subsection{Selection rules}
+\emph{Plain SQD} adds strings by taking more recovered samples. \emph{PT2 acquisition} adds, each round, the 10 strings with the largest Epstein-Nesbet second-order contribution~\cite{huron1973cipsi}, scored over the whole connected space. \emph{Classical SCI} runs the same rule from the Hartree-Fock string and never uses a sample. \emph{Heat-bath CI}~\cite{holmes2016hci} only expands the eight largest-weight parent determinants and ranks candidates by $\max_i|H_{ki}c_i|$, so its screening grows with the candidate pool rather than the full connected space.
+
+\subsection{Learned models}
+\emph{Test 1} used an autoregressive GRU that generates strings, warm-started by maximum likelihood on samples and then trained on the energy. \emph{Test 2} used a Plackett-Luce selector over candidate strings with ten features per candidate (log PT2 score and rank, sample frequency, excitation rank, diagonal energy gap and others). Its score is $\beta\,z(\log\mathrm{PT2})+\mathrm{MLP}$ with the MLP's last layer set to zero, so the untrained policy is exactly PT2-greedy. It was trained with GRPO~\cite{shao2024grpo} (group 8, batch 8, 150 steps) with reward equal to the energy drop in mHa. \emph{Test 3} (rl3) removed PT2 from the inputs altogether: it rescales the heat-bath ranking with a small network on twelve cheap features, zero-initialized so that untrained it equals heat-bath CI, and is trained by multi-round GRPO on the training bonds only.
+
+\subsection{Cost and statistics}
+We count \emph{screening lookups}, the number of candidate determinants scored per run, as a hardware-independent cost. Wall-clock time is reported where it helps but is dominated at this size by diagonalization and Python overhead. Every comparison pairs seeds. We report means over 5 seeds (3 for the 16-orbital and transfer runs), win counts per geometry and one-sided sign tests. Chemical accuracy is 1.594\mha.
+
+\section{Results}
+\subsection{Test 1: a learned generator against plain sampling}
+At 5\% noise and 20 strings, averaged over 10 bond lengths and 3 seeds, the frozen GRU reached 20.41\mha{} against 18.64\mha{} for plain SQD and 20.89\mha{} for a simple frequency heuristic. Without noise the GRU was better than plain SQD (30.06 against 35.68\mha), but the criterion was set at 5\% noise and it failed there. Classical selected CI was 2 to 3 times more accurate than plain SQD, which pointed us toward selection rules rather than generators.
+
+\subsection{Test 2: a GRPO selector against PT2}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig/test2}
+\caption{Test 2 along the whole N$_2$ curve (80 strings, 5\% noise, mean of 5 seeds). The trained selector (red) lies on top of PT2 (blue) at every bond length. Classical SCI wins at the far end of the curve, where the quantum start helps least.}\label{fig:test2}\end{figure}
+Over 14 bonds, 6 noise levels and 5 seeds (1{,}358 runs, none failed) the frozen selector beat PT2 on 0 of 5 held-out bonds and classical SCI on 2 of 5. The one-sided sign tests give $p=1.000$ and $p=0.812$, and its mean gap to PT2 was $+0.06$\mha{} (Fig.~\ref{fig:test2}). Training did what the reward asked: it found PT2, because PT2 was already close to optimal.
+
+Two checks support that reading. First, an oracle that picks strings by the exact energy drop lands at 16.15 to 16.58\mha{} at 1.9\,\AA{} and 80 strings, against 16.37 and 16.18\mha{} for PT2, so the headroom is about 0.3\mha. Second, at 2.05\,\AA{} PT2's top ten strings share 9 of 10 with the exact-drop top ten (rank correlation 0.986), and pairwise interactions between new strings move the energy by less than 0.08\mha. A learned ranker at matched size has almost nothing to find.
+
+The quantum start itself does help in places. PT2 grown from the noisy quantum strings beat classical SCI at 4 of 14 bond lengths at 5\% noise and at 2 of 14 without noise, mostly in the stretched region from 1.75 to 2.05\,\AA{} where SCI from Hartree-Fock stalls.
+
+\subsection{Test 3: a PT2-free proposer against heat-bath CI}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig/perbond80}
+\caption{Test 3 per held-out bond at 80 strings (5\% noise, 5 seeds, bars show s.d.). rl3 wins at 1.45 and 2.05\,\AA{} but loses by 4.6\mha{} at 2.4\,\AA, the extrapolated geometry.}\label{fig:perbond}\end{figure}
+If matched size leaves no room, the remaining room is cost. PT2 scores every determinant connected to the subspace; heat-bath CI scores only the neighbours of eight parents. We fixed a new criterion before training rl3: at 80 strings and 5\% noise, beat heat-bath CI by at least 0.1\mha{} and stay within 0.5\mha{} of PT2 on at least 4 of 5 held-out bonds.
+
+rl3 beat heat-bath CI on 2 of 5 bonds and came within 0.5\mha{} of PT2 on 1 of 5, so the test failed. Its mean error was 14.93\mha{} against 13.87\mha{} for heat-bath CI and 12.60\mha{} for PT2 (Fig.~\ref{fig:perbond}). At 2.4\,\AA{} it was 4.6\mha{} worse than heat-bath CI on every seed. With a larger budget the picture shifts slightly: at 240 strings rl3 edges heat-bath CI on all five bonds, but by less than 0.1\mha{} on three of them (Table~\ref{tab:budget}).
+
+\begin{table}[!t]\centering\caption{Budget sweep, held-out N$_2$, 5\% noise. Mean error (mHa) over 5 bonds and 5 seeds, and determinants screened per run. Heat-bath CI and rl3 screen the same pool by construction.}\label{tab:budget}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+Strings & PT2 & HB & rl3 & Plain & HB lookups & PT2 lookups\\\midrule
+80 & \textbf{12.60} & 13.87 & 14.93 & 22.16 & 63{,}840 & 2{,}509{,}056\\
+120 & \textbf{6.78} & 8.23 & 8.22 & 14.09 & 127{,}680 & 5{,}018{,}112\\
+160 & \textbf{4.18} & 5.03 & 5.06 & 10.64 & 191{,}520 & 7{,}527{,}168\\
+240 & \textbf{1.81} & 2.70 & 2.56 & 8.14 & 319{,}200 & 12{,}545{,}280\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{The cost frontier}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig/pareto}
+\caption{Error against screening work (log scale), held-out N$_2$ at 5\% noise; labels give strings kept. Heat-bath CI and rl3 overlap. PT2 is more accurate at each budget but screens about 39 times as many determinants.}\label{fig:pareto}\end{figure}
+Fig.~\ref{fig:pareto} puts accuracy and work on one plot. At every budget heat-bath CI screens 2.5\% as many determinants as PT2 and is 0.9 to 1.5\mha{} less accurate. Put differently, heat-bath CI at 240 strings (2.70\mha, 319{,}200 lookups) is far more accurate than PT2 at 80 strings (12.60\mha, 2{,}509{,}056 lookups) while doing an eighth of the work. This saving comes from the classical heat-bath rule. The learned proposer rides along with it but does not extend it. We do not claim a wall-clock advantage at 12 orbitals: per run heat-bath CI took 4.0\,s and PT2 6.3\,s at 80 strings, because diagonalization dominates.
+
+\subsection{Scaling to 16 orbitals}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig/n2_16}
+\caption{N$_2$ in CAS(10e,16o), 80 strings, 5\% noise, 3 seeds. rl3 uses the 12-orbital weights without retraining. Legend gives screening lookups per run.}\label{fig:n16}\end{figure}
+In the larger active space the cost gap opens much wider (Fig.~\ref{fig:n16}). PT2 screened 76{,}317{,}696 determinants per run and heat-bath CI 149{,}600, about 0.2\%, and heat-bath CI ran 12 times faster (1.5 against 17.6\,s). Its error stayed within 3.2 to 8.2\mha{} of PT2 across the curve (23.3, 52.0 and 82.0 against 20.2, 47.5 and 73.8\mha{} at 1.15, 1.75 and 2.4\,\AA). rl3, transferred without retraining, was slightly better than heat-bath CI near equilibrium (22.2 and 51.3\mha) and collapsed at 2.4\,\AA{} (140.2\mha). A learned proposer that has only seen a narrow range of geometries is a liability exactly where strong correlation makes the problem hard.
+
+\subsection{Zero-shot transfer to other molecules}
+\begin{figure*}[!t]\centering\includegraphics[width=\textwidth]{fig/zeroshot}
+\caption{Frozen rl3 applied without retraining to two torsions (80 strings, 5\% noise, 3 seeds). All screened methods sit close together; plain SQD is 2 to 6 times worse and jumps to 12.8\mha{} at the 90$^\circ$ ethylene twist, where the ground state turns biradical.}\label{fig:zs}\end{figure*}
+On the ethylene torsion, heat-bath CI is never more than 0.29\mha{} behind PT2, and rl3 is within 0.3\mha{} of heat-bath CI everywhere: better by 0.21\mha{} at 75$^\circ$ and worse by 0.27\mha{} at 90$^\circ$ (2.87 against 2.60\mha). Screening cost is 2.0\% of PT2's. On formamide every screened method lies within 0.14\mha{} of the others, at 2.5\% of PT2's screening (Fig.~\ref{fig:zs}). These systems do not separate the selection rules; they do show again that any energy-based rule beats more sampling by a wide margin. On H$_2$O at 80 strings all methods reach about 0.19\mha, so it does not separate them either.
+
+\section{Test 4: refinement on real hardware samples}
+\subsection{Data and diagnostics}
+The samples in this section come from real IBM quantum processors (ibm\_fez runs) released by Chance~\cite{chance2026sqd}. We rebuilt every Hamiltonian and matched the upstream SCF energies to within $10^{-6}$\,Ha and the FCI energies to the printed precision of $10^{-4}$\mha. H$_2$O and CH$_2$ (6-31G) were development data; N$_2$/6-31G (16 orbitals, two runs), C$_2$H$_4$/STO-6G (two runs) and CO$_2$/STO-6G were held out. Seeds are random halves of one hardware draw, so they are correlated.
+
+Before touching the held-out runs we asked where the remaining error sits, on simulated N$_2$ and the development hardware data. Three findings set up the test. First, at 240 strings PT2 growth is already at the fixed point of single swaps: a swap after PT2 growth gained at most 0.06\mha{} on any of five bonds. Second, the gap between heat-bath CI and PT2 is a ranking problem, not a candidate problem: restricting PT2's ranking to heat-bath's top-8 candidate pool costs at most 0.04\mha{} up to 240 strings, Third, an ASCI step~\cite{tubman2016asci,tubman2020asci} that re-ranks the pooled strings by first-order weight and keeps the heaviest fixes much of that ranking: after heat-bath growth it beats PT2 growth at 80 strings (11.18 against 11.89\mha) at 72\% of the lookups. On the development hardware molecules, classical growth from the samples cut plain SQD's error 4 to 22 times (PT2 0.13\mha{} at 240 strings).
+
+\subsection{Held-out verdicts}
+Each refinement rule (ASCI keep-top; a swap that drops the lightest strings and adds the best outside ones ranked by PT2, by heat-bath, or by CEN2~\cite{cen2}) was applied to the set grown by PT2 or heat-bath. A rule is charged only what it adds, so its total cost is the growth plus the rule. The pre-registered criterion: a rule beats PT2 growth if it is lower by at least 0.1\mha{} on at least 4 of 5 seeds.
+
+\begin{table}[!t]\centering\caption{Held-out IBM hardware runs, mean error (mHa) over 5 seeds. ``Best rule'' is the lowest mean of any refinement rule; ``pass'' counts rules that meet the criterion, out of those run.}\label{tab:hw}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{80 strings} & \multicolumn{3}{c}{240 strings}\\
+Run & PT2 & best rule & pass & PT2 & best rule & pass\\\midrule
+N$_2$ fez & 16.69 & 16.21 & 3/6 & 3.380 & 3.378 & 0/6\\
+N$_2$ fezm & 16.91 & 16.22 & 5/6 & 3.376 & 3.375 & 0/6\\
+C$_2$H$_4$ fez & 6.31 & 5.53 & 8/10 & 1.058 & 1.042 & 0/10\\
+C$_2$H$_4$ fezm & 6.28 & 5.54 & 8/10 & 1.058 & 1.042 & 0/10\\
+CO$_2$ fez & 5.47 & 4.56 & 9/10 & 0.388 & 0.388 & 0/10\\\bottomrule
+\end{tabular}\end{table}
+
+Table~\ref{tab:hw} gives the outcome. At 80 strings several rules pass on every run. At 160 and 240 strings no rule passes on any run, and the largest mean gain at 240 is 0.016\mha. The 80-string wins also cost more: most add more lookups than PT2 growth itself (on N$_2$, a PT2 swap adds 114.5M lookups to PT2's 76.3M). One add-on is cheap, a heat-bath-ranked swap after PT2 growth (about 240k extra lookups, 0.3\%), which gains 0.37 and 0.58\mha{} on the two N$_2$ runs and 0.34\mha{} on CO$_2$, but loses to ASCI keep-top on CO$_2$. The N$_2$ runs used only the rules the criterion needs (CEN2 and a cold-start swap were dropped before any output to fit the compute budget). Inside a fixed orbital basis, at the subspace sizes that matter, there was nothing left to select.
+
+\section{Test 5: a basis built from the samples}
+\subsection{Method and pre-registration}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig/phase5_n2}
+\caption{Test 5, confirmatory N$_2$ bonds (5 independent draws each; bars show min to max). Natural orbitals lower the error at every bond for both selectors. The control (grey) repeats the whole pipeline with 20{,}000 shots and no rotation and lies on the canonical HB + ASCI curve. Dotted line: 1.6\mha{} from active-space FCI.}\label{fig:p5}\end{figure}
+The pipeline is: grow a reference subspace to 80 strings from the samples with PT2 (no FCI input); diagonalize its one-particle density matrix to get natural orbitals $U$; rotate the integrals and the LUCJ state by $U$ and draw 10{,}000 fresh shots, which on hardware is a second circuit run; then run the selector in the new basis. We tested three selectors: PT2 growth, heat-bath growth, and heat-bath growth followed by ASCI keep-top. The control runs the identical pipeline with $U=I$, so it has the same 20{,}000 shots, the same restart and the same cost. Every stage is charged: the reference build, the rotation, the simulated second draw, every solve and every lookup.
+
+Everything generated before the freeze was development data, including Track D of this phase on the five old N$_2$ bonds, where natural orbitals lowered the error on 45 of 45 (selector, bond, seed) rows and the control equalled canonical on 30 of 30. The confirmatory set was locked by hash before it existed: N$_2$/cc-pVDZ CAS(10e,12o) at 1.22, 1.52, 1.82, 2.12, 2.48 and 3.20\,\AA{} (3.20 extrapolates past every development bond), and zero-shot HF (8e,12o) at 0.917, 1.376, 1.834\,\AA{} and CO (10e,12o) at 1.128, 1.692, 2.256\,\AA, all cc-pVDZ. Each geometry has five independent draws of 10{,}000 shots with 5\% independent bit-flip noise; draws no longer share shots, unlike Tests 1 to 4. The runner was frozen at a recorded commit and run once. The targets, each judged alone: T1, lower than PT2 growth by 0.1\mha{} on at least 4 of 5 draws, on at least 4 of 6 geometries, at each budget; a stretch of at most 1.60\mha{} mean at 240 strings; T3, within 0.2\mha{} of PT2 at no more than 5\% of its lookups; T4, at most half its wall time within 0.1\mha{} on 4 of 6 geometries; T6, the same rules on HF and CO; and Q, whether the quantum start beats a classical start of equal size built from Hartree-Fock plus singles and doubles ranked by orbital-energy gap.
+
+\subsection{Confirmatory results}
+\begin{table}[!t]\centering\caption{Test 5 confirmatory run, mean error (mHa) over geometries and 5 independent draws; lookups and single-core wall seconds at 240 strings, all stages charged. ``NO'' = natural orbitals; ``ctrl'' = same pipeline, no rotation.}\label{tab:p5}
+\footnotesize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Method & 80 & 160 & 240 & lookups & wall\\\midrule
+\multicolumn{6}{@{}l}{\emph{N$_2$, 6 new bonds}}\\
+plain SQD & 20.61 & 10.14 & 7.150 & 0 & \\
+PT2 growth & 11.25 & 3.98 & 1.479 & 12.5M & 31.6\\
+heat-bath (HB) & 13.92 & 4.82 & 2.435 & 0.32M & 16.4\\
+HB + ASCI & & & 1.481 & 2.31M & 24.1\\
+ctrl + HB + ASCI & & & 1.481 & 2.37M & 23.1\\
+NO + HB & & & 1.593 & 0.38M & 18.6\\
+NO + PT2 & 9.31 & 2.91 & 1.158 & 15.1M & 35.2\\
+NO + HB + ASCI & \textbf{8.13} & \textbf{2.63} & \textbf{1.146} & 2.81M & 24.4\\\midrule
+\multicolumn{6}{@{}l}{\emph{HF and CO, 6 zero-shot geometries}}\\
+PT2 growth & 4.11 & 0.80 & 0.221 & 8.72M & 17.0\\
+NO + PT2 & 2.07 & 0.49 & \textbf{0.098} & 10.5M & 21.1\\
+NO + HB + ASCI & \textbf{1.93} & \textbf{0.40} & 0.103 & 1.64M & 12.8\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig/phase5_cost}
+\caption{Error against screening work on the confirmatory N$_2$ bonds, labels give strings kept. Natural orbitals move heat-bath selection with an ASCI step below PT2 growth at about a fifth of its lookups.}\label{fig:p5cost}\end{figure}
+
+Table~\ref{tab:p5} and Figs.~\ref{fig:p5} and~\ref{fig:p5cost} give the outcome. On N$_2$ the PT2-free path (NO + HB + ASCI) passed T1 at every budget: 6/6 bonds at 80 strings (mean paired gain $+3.12$\mha, 95\% bootstrap interval $+1.97$ to $+4.19$), 6/6 at 160 ($+1.35$) and 5/6 at 240 ($+0.333$, interval $+0.198$ to $+0.457$). At 1.22\,\AA{} it was lower on all five draws but by only 0.073\mha, under the margin. Its mean at 240 strings, 1.146\mha, meets the stretch target, with 22\% of PT2's lookups and 0.77 of its wall time. The hybrid NO + PT2 also passed T1 (6/6, 6/6, 5/6). Natural orbitals plus heat-bath alone passed T3 on N$_2$: 3.05\% of PT2's lookups, 0.114\mha{} above it. Per bond at 240 strings, NO + HB + ASCI against PT2 was 0.314/0.388, 0.556/0.907, 1.428/1.904, 2.466/2.853, 2.081/2.600 and 0.031/0.221\mha{} from 1.22 to 3.20\,\AA.
+
+The control settles attribution. With $U=I$ every method returned the canonical error (1.481 for HB + ASCI, 1.479 for PT2, 2.435 for heat-bath, 0.221 on HF/CO), so neither the second 10{,}000 shots nor the restart contributes. The rotation does, for every selector. ASCI still matters on top of it for heat-bath (1.593 against 1.146\mha).
+
+On HF and CO, never seen before the freeze, NO + HB + ASCI passed T1 at 80 strings (6/6, $+2.18$\mha) and 160 (6/6, $+0.39$) and failed at 240 (2/6): every HF geometry is already under 0.1\mha{} with PT2, so a 0.1\mha{} margin cannot be met there, and CO at 2.256\,\AA{} gained only 0.051\mha, although the mean falls from 0.221 to 0.103\mha.
+
+\subsection{What failed}
+T4 failed: natural orbitals plus heat-bath ran at 0.40 to 0.80 of PT2's wall time on N$_2$ and passed on one bond of six (0 of 6 on HF/CO); the reference build, the extra solves, the rotation and the resampling are all charged. T3 failed on HF/CO (3.97\% of lookups but 0.220\mha{} worse). A hybrid ``attain'' rule that targets PT2's error at lower cost passed T1 only at 80 strings and matched PT2 at 240 (1.487\mha) at twice the lookups. Most important for the question in our title, Q failed: rerun from a classical start of the same size, the natural-orbital method was beaten by the quantum start by the pre-registered margin only at 1.82 and 2.48\,\AA{} (2 of 6 N$_2$ bonds) and on none of the 6 HF/CO geometries; at 1.52 and 2.12\,\AA{} the classical start gave the lower mean (0.549 against 0.556 and 2.366 against 2.466\mha). The confirmatory gain at 240 strings ($+0.333$\mha) was also smaller than on the development bonds ($+0.497$).
+
+\section{Discussion}
+\textbf{Why learning did not help.} At matched subspace size the energy-optimal choice of strings is close to the PT2 choice, so a learner rewarded by the energy converges on PT2. This is not a failure of the optimizer; the oracle bound says the prize was about 0.3\mha. Claims that a learned selector beats PT2 should come with an oracle bound of this kind. The hardware runs say the same about hand-built refinement rules: once 160 strings are kept, nothing inside a fixed basis moves PT2 by 0.1\mha.
+
+\textbf{Where the leverage is.} There are two levers, and both are classical ideas. Heat-bath CI takes most of PT2's accuracy for a few percent of the screening work. A change of basis to natural orbitals, built from a subspace grown from the samples, then lowers the error below PT2 growth at the same string count, and with an ASCI step it does so at a fifth of PT2's lookups. Any future learned proposer should be judged against both, at equal lookups and with the basis held equal.
+
+\textbf{What quantum samples add.} Little that a classical start cannot give at this scale. Starting from noisy quantum strings helped PT2 in the stretched N$_2$ region in Test 2, and in Test 5 the quantum start beat an equal-size classical start on 2 of 6 bonds. Taking more samples without selection was the worst method in every test. The natural-orbital gain needs a reference to build the orbitals from; the samples are one way to get it, not a necessary one. This agrees with Brabec and Veis~\cite{brabec2026gains}: a gain is a property of the whole calculation, and each step needs its own control.
+
+\textbf{Limitations.} In Tests 1 to 3 and 5 the circuits are simulated and only readout noise is modelled; Test 4 uses real hardware samples but correlated seeds. Nothing here bears on quantum advantage. Errors are against full CI in the same active space, not experiment, so ``1.6\mha'' means agreement with active-space FCI only. Active spaces have at most 16 orbitals. The natural-orbital path doubles the shots, and its wall-clock advantage is small. Several candidates were judged on one confirmatory set; we report each target separately with no best-of selection, but did not pre-register a multiple-comparison correction. Wall-clock times come from a single-core Python implementation and should not be read as a performance claim.
+
+\section{Conclusion}
+We asked whether a reinforcement-learned configuration selector makes SQD better and wrote down, three times, what ``better'' had to mean. Each time the answer was no, and fixed-size refinement on real hardware samples did no better beyond 80 strings. What worked was a change of basis. Natural orbitals built from the samples, a fresh draw in that basis and heat-bath selection with an ASCI step beat PT2 growth on new N$_2$ bonds at 80, 160 and 240 strings (1.146 against 1.479\mha{} at 240, with 22\% of the lookups) and transferred to HF and CO, and a no-rotation control shows the basis carries the gain. It did not halve the wall time, and it did not need quantum samples to work. The next useful test is the same pipeline on hardware samples in active spaces too large for exact FCI, with the classical start run beside it.
+
+\section*{Reproducibility}
+Code, all result files, the pre-registrations and the paper sources are at \url{https://github.com/AdarshJ173/ritzrl-sqd}. The trained selector is at \url{https://huggingface.co/AAJ007/ritzrl-sqd-selector}, the benchmark runs at \url{https://huggingface.co/datasets/AAJ007/ritzrl-sqd-benchmarks}, and an interactive results page at \url{https://adarshj173.github.io/ritzrl-sqd/}. The pre-registrations for Tests 4 and 5 are PREREGISTRATION\_V4.md and PREREGISTRATION\_V5.md in the repository; Test 4 and 5 numbers are in results/v4/metrics and results/v5/metrics. Every number in this paper is read from those files.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

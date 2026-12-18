@@ -1,0 +1,13 @@
+.obsidian/workspace*.json
+.obsidian/cache/
+.trash/
+graphify-out/
+**/__pycache__/
+**/.env
+**/.env.*
+**/node_modules/
+**/.venv/
+Project/runs/
+Project/private/
+
+Global/my_test/

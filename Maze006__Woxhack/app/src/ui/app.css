@@ -1,0 +1,408 @@
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 10;
+  background: var(--ss-accent);
+  color: var(--ss-accent-fg);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--ss-radius);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--ss-border);
+}
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.tagline {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ss-muted);
+  margin-left: 0.5rem;
+}
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.app-main {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.input-panel {
+  background: var(--ss-panel);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  padding: 1rem 1.25rem;
+}
+.input-panel h2,
+.explore-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.input-row select {
+  font: inherit;
+}
+.input-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.input-panel textarea {
+  width: 100%;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.95rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  background: var(--ss-bg);
+  color: var(--ss-fg);
+  resize: vertical;
+}
+.input-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.ss-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.samples h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+.sample-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.sample-group-name {
+  min-width: 7.5rem;
+  font-weight: 600;
+  color: var(--ss-muted);
+}
+.ss-button.sample {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+.app-error {
+  background: var(--ss-warn-bg);
+  color: var(--ss-warn-fg);
+  border: 2px solid currentColor;
+  border-radius: var(--ss-radius);
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+}
+
+.explore-section:focus {
+  outline: none;
+}
+
+.app-info {
+  background: var(--ss-focus-bg);
+  border: 2px solid var(--ss-accent);
+  border-radius: var(--ss-radius);
+  padding: 0.6rem 0.9rem;
+}
+
+.input-image {
+  margin: 0.5rem 0 0;
+}
+.input-image img {
+  max-width: 100%;
+  max-height: 8rem;
+  background: #fff;
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  padding: 0.25rem;
+}
+.input-image figcaption {
+  font-size: 0.85em;
+  color: var(--ss-muted);
+}
+
+.ss-button.is-listening {
+  background: var(--ss-focus);
+  border-color: var(--ss-focus);
+  color: var(--ss-bg);
+}
+.export-bar {
+  margin-top: 1rem;
+}
+.export-bar h3 {
+  font-size: 1rem;
+  margin: 0 0 0.4rem;
+}
+
+/* Simple "what do you want to open" picker for the visual profiles. */
+.input-panel.is-simple {
+  padding: 1.5rem;
+}
+.input-panel.is-simple h2 {
+  font-size: 1.7rem;
+}
+.pick-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.pick-card {
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  padding: 1rem 1.2rem;
+  min-height: 6rem;
+  border: 3px solid var(--ss-accent);
+  border-radius: 12px;
+  background: var(--ss-bg);
+  color: var(--ss-fg);
+  cursor: pointer;
+}
+.pick-card:hover {
+  background: var(--ss-focus-bg);
+}
+.pick-card strong {
+  display: block;
+  font-size: 1.3rem;
+}
+.input-panel details {
+  margin-top: 0.75rem;
+}
+.input-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.4rem 0;
+}
+
+.voice-bar {
+  background: var(--ss-focus-bg);
+  border: 3px solid var(--ss-focus);
+  border-radius: var(--ss-radius);
+  padding: 0.7rem 1rem;
+  font-size: 1.15rem;
+}
+
+/* ---------- Integrated Workspace Tabs & Built-in OCR Tool ---------- */
+.workspace-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.workspace-header-row h2 {
+  margin: 0;
+}
+.workspace-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.workspace-tab {
+  font-weight: 600;
+}
+.workspace-editor-form {
+  margin-top: 1rem;
+}
+
+.ocr-tool {
+  border: 2px solid var(--ss-border);
+  border-radius: 10px;
+  padding: 1rem;
+  background: var(--ss-bg);
+  display: grid;
+  gap: 0.85rem;
+}
+.ocr-tool.is-drop-active {
+  border-color: var(--ss-focus);
+  background: var(--ss-focus-bg);
+}
+.ocr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.ocr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 2px solid var(--ss-border);
+  background: var(--ss-panel);
+}
+.ocr-badge.is-ready {
+  border-color: var(--ss-v2);
+  color: var(--ss-v2);
+}
+.ocr-badge.is-warming,
+.ocr-badge.is-checking {
+  border-color: var(--ss-v1);
+  color: var(--ss-v1);
+}
+.ocr-badge.is-offline {
+  border-color: var(--ss-v5);
+  color: var(--ss-v5);
+}
+.ocr-auto-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ocr-dropzone {
+  border: 2px dashed var(--ss-accent);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  background: var(--ss-panel);
+}
+.ocr-drop-lead {
+  margin: 0 0 0.6rem;
+}
+.ocr-drop-lead kbd {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  background: var(--ss-bg);
+  border: 1px solid var(--ss-border);
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+}
+.ocr-stage-container {
+  display: grid;
+  gap: 0.65rem;
+}
+.ocr-canvas-wrap canvas {
+  max-width: 100%;
+  height: auto;
+}
+.ocr-region-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Extension side panel quick workspace & OCR tools */
+.ext-workspace-box {
+  background: var(--ss-panel);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  padding: 0.85rem;
+  display: grid;
+  gap: 0.65rem;
+}
+.ext-workspace-box h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.ext-workspace-box textarea {
+  width: 100%;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.92rem;
+  padding: 0.45rem;
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  background: var(--ss-bg);
+  color: var(--ss-fg);
+  resize: vertical;
+}
+.ext-snip-wrap {
+  max-height: 45vh;
+  overflow: auto;
+  border: 1px solid var(--ss-border);
+  background: #fff;
+}
+.ext-snip-wrap canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Audio overview (Blind / Listen Mode) & Text Pop-up (Visual Modes) ---------- */
+.audio-overview-panel {
+  background: var(--ss-panel);
+  border: 2px solid var(--ss-accent);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+.audio-overview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.audio-overview-header h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+}
+.audio-overview-tag {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ss-accent);
+}
+.audio-overview-headline {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-left: 4px solid var(--ss-accent);
+  padding-left: 0.7rem;
+}
+.audio-overview-list {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.overview-popup {
+  max-width: min(38rem, 92vw);
+}
+.overview-popup-lead {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.4rem 0 0.8rem;
+}
+.overview-popup-list {
+  margin: 0 0 0.5rem;
+  padding-left: 1.35rem;
+  display: grid;
+  gap: 0.5rem;
+}

@@ -1,0 +1,1 @@
+A multi-region real-time ML feature store built on a single primary PostgreSQL instance with synchronous cross-region read replicas, ingesting 15,000 events/sec at 4 KB per event, serving feature vectors at <25ms p99 latency for 500,000 daily active users on a $600/month cloud infrastructure budget.

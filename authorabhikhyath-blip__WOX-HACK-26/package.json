@@ -1,0 +1,38 @@
+{
+  "name": "wox-hack-26-the-severance",
+  "private": true,
+  "version": "0.1.0",
+  "description": "THE SEVERANCE: FORWARD ONLY. A Limbo-style monochrome puzzle-platformer where every NPC is an AI mind (WoxHack PS 9.11 Beyond Scripted NPCs).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite/config.dev.mjs --host",
+    "build": "tsc --noEmit && vite build --config vite/config.prod.mjs",
+    "preview": "vite preview --config vite/config.prod.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run validate && npm run test:sim && npm run test:npc",
+    "test:sim": "tsx tests/sim.test.ts && tsx tests/combat.test.ts",
+    "test:npc": "tsx tests/npc-eval.test.ts",
+    "e2e": "node tools/e2e.cjs",
+    "capture": "node tools/capture.cjs",
+    "validate": "node tools/validate-content.mjs",
+    "features": "node tools/features.cjs",
+    "capture:extras": "node tools/capture-extras.cjs",
+    "sync:main": "node tools/sync-main.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
+    "pixi-filters": "^6.1.5",
+    "pixi.js": "^8.23.0",
+    "planck": "^1.4.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "terser": "^5.39.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.7.2",
+    "vite": "^6.3.1"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "run_id": "m_20261217_162010",
+  "run_at": "2026-12-17T10:54:05+00:00",
+  "planted": 13,
+  "found": 13,
+  "false_alarms": 0,
+  "reproduced_twice": 13,
+  "missed": [],
+  "matches": [
+    {
+      "planted": "B01",
+      "bug": "BUG-2",
+      "title": "Negative quantity gives a negative total"
+    },
+    {
+      "planted": "B02",
+      "bug": "BUG-8",
+      "title": "API crashes for a product that doesn't exist"
+    },
+    {
+      "planted": "B03",
+      "bug": "BUG-10",
+      "title": "Today's Deals link leads to a missing page"
+    },
+    {
+      "planted": "B04",
+      "bug": "BUG-7",
+      "title": "Double-clicking Place order creates two orders"
+    },
+    {
+      "planted": "B05",
+      "bug": "BUG-1",
+      "title": "The same coupon can be applied again and again"
+    },
+    {
+      "planted": "B06",
+      "bug": "BUG-12",
+      "title": "Sign-up accepts an empty form"
+    },
+    {
+      "planted": "B07",
+      "bug": "BUG-6",
+      "title": "A very long review crashes the product page"
+    },
+    {
+      "planted": "B08",
+      "bug": "BUG-11",
+      "title": "A huge quantity shows NaN in the cart"
+    },
+    {
+      "planted": "B09",
+      "bug": "BUG-4",
+      "title": "Checkout with an empty cart throws a JavaScript error"
+    },
+    {
+      "planted": "B10",
+      "bug": "BUG-9",
+      "title": "API crashes when quantity is text"
+    },
+    {
+      "planted": "B11",
+      "bug": "BUG-3",
+      "title": "API trusts a price sent by the client"
+    },
+    {
+      "planted": "B12",
+      "bug": "BUG-13",
+      "title": "A product image is missing"
+    },
+    {
+      "planted": "B13",
+      "bug": "BUG-5",
+      "title": "The banner promises free delivery above ₹999, but delivery is charged until ₹1,499"
+    }
+  ],
+  "false_alarm_list": []
+}

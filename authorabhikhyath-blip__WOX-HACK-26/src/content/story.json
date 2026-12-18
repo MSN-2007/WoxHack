@@ -1,0 +1,41 @@
+{
+  "_readme": "STORY CONTENT. Edit freely: no code changes needed. NPC personalities live in npcs.json; level layout in src/game/levels/severance.ts.",
+  "title": { "name": "THE SEVERANCE", "tag": "FORWARD ONLY", "blurb": "Beyond Scripted NPCs. Every soul down here is a mind, not a script." },
+  "prologue": [
+    { "who": "", "line": "Rain falls against a pitch-black sky.\nA thousand white lanterns rise.", "ms": 4200, "bell": true },
+    { "who": "THE WARDENS", "line": "Below, masked citizens stand silent around a humming tear in the world:\nthe Severance.", "ms": 4800 },
+    { "who": "SHE", "line": "\"Don't touch him! Look at me. Don't you dare look away!\"", "ms": 4200 },
+    { "who": "SHE", "line": "She ties a torn strip of RED RIBBON around his wrist.\n\"Hold onto it! I swear I'm not forgetting you!\"", "ms": 5200 },
+    { "who": "THE LEAD WARDEN", "line": "\"You always thought the locked doors were to keep the city out.\"", "ms": 4200 },
+    { "who": "THE LEAD WARDEN", "line": "\"One flaw for this Festival. The other for the next.\"", "ms": 4200 },
+    { "who": "", "line": "He falls. The rift closes.", "ms": 2600, "bell": true },
+    { "who": "", "line": "THE SEVERANCE\nFORWARD ONLY", "ms": 3400 }
+  ],
+  "endings": {
+    "A": { "title": "THE UNBROKEN OATH", "text": "You land between her and the Lead Warden, the red ribbon snapping in the wind, white eyes burning through the rain. The masked crowd murmurs for the first time in centuries. You raise the chipped blade: \"You missed one.\"" },
+    "B": { "title": "THE PRICE OF SPEED", "text": "You make it back in time and cut her free, tearing through the Wardens alone. But your eyes have turned cold. You survived the Afterworld by becoming as merciless as the people who threw you in." },
+    "C": { "title": "ONE BELL TOO LATE", "text": "The seal shatters and you break through, but the bell has already tolled. She is falling into the rift, and without a second of hesitation, you dive straight back in after her." }
+  },
+  "whispers": {
+    "first": ["Again. The lantern remembers you.", "The static took you. It does not keep you."],
+    "retry": ["Forward.", "You were closer than you think.", "Breathe. Then forward.", "It is only ground. Learn it."],
+    "further": ["Further than before.", "You have never come this far."],
+    "wall": ["Do not stop. The static is patient, you are faster.", "Keep moving. It cannot catch what does not rest."],
+    "fall": ["The dark below is not for you.", "Jump a little later, and hold it longer."],
+    "bell": ["After the chime. Dash through the sweep.", "The bell is patient. Be more so."],
+    "stalker": ["Strike as it lunges. The blow turns aside.", "It dies in two cuts."],
+    "rubble": ["The ceiling is failing. Listen to the dust.", "Watch the white line on the floor."],
+    "erasure": ["The Erasure shockwave: jump it.", "Stay calm. Jump when it arrives."]
+  },
+  "echoes": [
+    { "id": "e1", "title": "The first lantern", "text": "Somebody lit a lantern for every child they threw away. They never counted them." },
+    { "id": "e2", "title": "Borrowed words", "text": "Vane once carried a child to the rift and told himself it was the rule. He has been quoting rules ever since." },
+    { "id": "e3", "title": "Cracked stone", "text": "The ground here remembers whoever stood on it. That is why it crumbles." },
+    { "id": "e4", "title": "A name", "text": "A discard scratched a name into the wall. The wall forgot it by morning. The scratch stayed." },
+    { "id": "e5", "title": "Bells", "text": "The bells ring for the Festival that happened. They have been ringing since before the Festival began." },
+    { "id": "e6", "title": "Wind", "text": "The Erasure Winds do not push you toward the static. They push you toward forgetting. It feels like rest." },
+    { "id": "e7", "title": "The scholar's runes", "text": "Sera reads the runes by touch. Forty cycles. She says they are getting warmer." },
+    { "id": "e8", "title": "The Discard", "text": "It is not one ghost. It is everyone who was ever thrown. It remembers every one of them. Can you?" }
+  ],
+  "codexLabels": { "endings": "Endings seen", "echoes": "Echoes found" }
+}

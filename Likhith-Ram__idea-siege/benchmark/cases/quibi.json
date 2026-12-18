@@ -1,0 +1,14 @@
+{
+  "id": "quibi-2020",
+  "name": "Quibi (Short-form mobile-only streaming)",
+  "idea_type": "startup",
+  "idea_text": "A subscription mobile-only streaming platform ($4.99/mo with ads, $7.99/mo ad-free) producing Hollywood-grade 10-minute episodic shows exclusively for smartphones during daily commutes, spending $1B+ upfront on content licensing before launch.",
+  "known_fatal_assumptions": [
+    "Users will pay for mobile-only short-form video when YouTube and TikTok are free.",
+    "Disable screenshot/sharing and TV casting removes organic social virality.",
+    "Massive upfront content spend creates insurmountable CAC payback risk during demand shifts."
+  ],
+  "postmortem_sources": [
+    "https://en.wikipedia.org/wiki/Quibi"
+  ]
+}

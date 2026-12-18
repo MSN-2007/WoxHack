@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+ecopulse.db
+uploads/*
+!uploads/.gitkeep
+.env
+*.db
+app_before_frontend.py

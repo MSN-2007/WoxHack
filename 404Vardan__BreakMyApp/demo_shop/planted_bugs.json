@@ -1,0 +1,93 @@
+[
+  {
+    "id": "B01",
+    "title": "Negative quantity gives a negative total",
+    "rule": "NEG_MONEY",
+    "location": "/cart",
+    "severity": "critical"
+  },
+  {
+    "id": "B02",
+    "title": "API crashes for a product that doesn't exist",
+    "rule": "API_SERVER_ERROR",
+    "location": "GET /api/products/{pid}",
+    "severity": "high"
+  },
+  {
+    "id": "B03",
+    "title": "Today's Deals link leads to a missing page",
+    "rule": "DEAD_LINK",
+    "location": "/deals",
+    "severity": "medium"
+  },
+  {
+    "id": "B04",
+    "title": "Double-clicking Place order creates two orders",
+    "rule": "DUPLICATE_RECORD",
+    "location": "/checkout",
+    "severity": "high"
+  },
+  {
+    "id": "B05",
+    "title": "The same coupon can be applied again and again",
+    "rule": "DISCOUNT_EXCEEDS_SUBTOTAL",
+    "location": "/cart",
+    "severity": "critical"
+  },
+  {
+    "id": "B06",
+    "title": "Sign-up accepts an empty form",
+    "rule": "EMPTY_FORM_ACCEPTED",
+    "location": "/signup",
+    "severity": "medium"
+  },
+  {
+    "id": "B07",
+    "title": "A very long review crashes the product page",
+    "rule": "SERVER_ERROR",
+    "location": "/products/{id}",
+    "severity": "high"
+  },
+  {
+    "id": "B08",
+    "title": "A huge quantity shows NaN in the cart",
+    "rule": "BROKEN_VALUE",
+    "location": "/cart",
+    "severity": "medium"
+  },
+  {
+    "id": "B09",
+    "title": "Checkout with an empty cart throws a JavaScript error",
+    "rule": "JS_ERROR",
+    "location": "/checkout",
+    "severity": "high"
+  },
+  {
+    "id": "B10",
+    "title": "API crashes when quantity is text",
+    "rule": "API_SERVER_ERROR",
+    "location": "POST /api/cart",
+    "severity": "medium"
+  },
+  {
+    "id": "B11",
+    "title": "API trusts a price sent by the client",
+    "rule": "TOTAL_MISMATCH",
+    "location": "POST /api/cart",
+    "severity": "critical"
+  },
+  {
+    "id": "B12",
+    "title": "A product image is missing",
+    "rule": "BROKEN_ASSET",
+    "location": "/products/{id}",
+    "severity": "low"
+  },
+  {
+    "id": "B13",
+    "title": "The banner promises free delivery above ₹999, but delivery is charged until ₹1,499",
+    "rule": "PROMISE_BROKEN",
+    "location": "/cart",
+    "severity": "high"
+  }
+]

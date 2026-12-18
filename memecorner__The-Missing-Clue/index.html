@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Clue - Detective Adventures</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d0b;color:#f8e8c5;font-family:Georgia,serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #80613b}
+h1,h2{color:#e9bd72}
+button{background:#a87537;color:white;border:0;padding:13px 22px;border-radius:8px;cursor:pointer;font-size:16px;margin:6px}
+button:hover{background:#d39a51}
+.secondary{background:#38302a}
+main{max-width:1050px;margin:35px auto;padding:20px}
+.screen{display:none}
+.screen.active{display:block}
+.hero{min-height:420px;border-radius:16px;background:linear-gradient(#0005,#000b),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.hero h1{font-size:52px}
+.case-grid,.suspects,.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#211a15;border:1px solid #725333;border-radius:12px;padding:18px}
+.scene{width:100%;height:340px;object-fit:cover;border-radius:12px}
+.clue{padding:16px;background:#2a2119;border:1px solid #8c693e;border-radius:9px}
+.clue.found{border-color:#76b77b}
+.progress{color:#e8bc73;margin:12px 0}
+.dialogue{background:#2b2119;padding:20px;border-left:4px solid #c4934d;margin:18px 0;border-radius:6px}
+input{padding:12px;background:#211a15;color:white;border:1px solid #80613b;border-radius:8px}
+footer{text-align:center;color:#a99a82;padding:25px}
+@media(max-width:600px){.hero h1{font-size:36px}.scene{height:230px}}
+</style>
+</head>
+<body>
+<header>
+<strong>🔎 THE LAST CLUE</strong>
+<span>DETECTIVE ADVENTURES</span>
+</header>
+<main>
+
+<section id="home" class="screen active">
+<div class="hero">
+<h1>THE LAST CLUE</h1>
+<p>Every mystery has an answer. Every detail matters.</p>
+<button onclick="show('cases')">START INVESTIGATION</button>
+</div>
+</section>
+
+<section id="cases" class="screen">
+<h1>Choose Your Case</h1>
+<div class="case-grid">
+<div class="card"><h2>💎 The Diamond Theft</h2><p>A priceless diamond has vanished from a mansion. Find the thief.</p><button onclick="startCase(0)">Investigate</button></div>
+<div class="card"><h2>🩸 Murder at Blackwood Manor</h2><p>A wealthy man is found dead. Discover who is responsible.</p><button onclick="startCase(1)">Investigate</button></div>
+<div class="card"><h2>🔍 The Missing Person</h2><pA person has disappeared without a trace. Follow the clues.</p><button onclick="startCase(2)">Investigate</button></div>
+</div>
+</section>
+
+<section id="intro" class="screen">
+<h1 id="caseTitle"></h1>
+<div class="dialogue" id="story"></div>
+<button onclick="show('investigate')">ENTER CRIME SCENE →</button>
+</section>
+
+<section id="investigate" class="screen">
+<h1>Crime Scene Investigation</h1>
+<p>Look carefully. Select each object to examine it.</p>
+<img class="scene" id="sceneImage" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85" alt="Mysterious investigation scene">
+<div class="progress" id="clueProgress">Evidence collected: 0/3</div>
+<div class="clues" id="clueList"></div>
+<button onclick="show('suspects')">QUESTION THE SUSPECTS →</button>
+</section>
+
+<section id="suspects" class="screen">
+<h1>Question the Suspects</h1>
+<p>Choose a suspect and examine their story.</p>
+<div class="suspects" id="suspectList"></div>
+<div class="dialogue" id="interview">Select a suspect to begin questioning.</div>
+<button onclick="show('evidence')">VIEW EVIDENCE BOARD →</button>
+</section>
+
+<section id="evidence" class="screen">
+<h1>Your Evidence Board</h1>
+<p>Review everything you discovered before making a decision.</p>
+<div class="clues" id="evidenceList"></div>
+<button onclick="show('accuse')">MAKE YOUR ACCUSATION →</button>
+</section>
+
+<section id="accuse" class="screen">
+<h1>Who Is Responsible?</h1>
+<p>Think carefully. Choose the person you believe is responsible.</p>
+<div id="accusationList"></div>
+<div id="result"></div>
+</section>
+
+</main>
+<footer>THE LAST CLUE · Trust the evidence, not appearances.</footer>
+
+<script>
+const cases=[
+{
+title:"The Diamond Theft",
+story:"A priceless diamond has disappeared during a private party at the Sterling Mansion. Three guests were near the display. Your task is to discover who took it.",
+clues:["A broken display lock","A muddy shoeprint","A torn piece of blue fabric"],
+suspects:["The Butler","The Heiress","The Guest"],
+details:["I was arranging the dining room. I never entered the gallery.","I was admiring the diamond earlier, but I left before it vanished.","I came in through the garden. I didn't touch the display."],
+answer:1
+},
+{
+title:"Murder at Blackwood Manor",
+story:"Mr. Blackwood has been found dead in his study. A shattered glass, a mysterious letter and a missing key may reveal the truth. Everyone in the manor has something to hide.",
+clues:["A shattered glass near the desk","A sealed letter addressed to the victim","A missing study key"],
+suspects:["The Butler","Lady Evelyn","The Nephew"],
+details:["I heard an argument, but I was downstairs preparing dinner.","Mr. Blackwood and I argued about his will. I left the study afterward.","I wanted to borrow money. I was nowhere near the study."],
+answer:1
+},
+{
+title:"The Missing Person",
+story:"A young explorer has vanished from a country house. The room is undisturbed, but strange footprints and a hidden note suggest the disappearance was planned.",
+clues:["Footprints near the garden gate","A hidden handwritten note","A train ticket"],
+suspects:["The Friend","The Caretaker","The Brother"],
+details:["We planned to meet, but they never arrived.","I locked the house at night. I noticed the gate was open.","We argued, but I don't know where they went."],
+answer:0
+}
+];
+let current=0,found=[],selected=-1;
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function startCase(n){
+current=n;found=[];selected=-1;
+let c=cases[n];
+document.getElementById('caseTitle').textContent=c.title;
+document.getElementById('story').textContent=c.story;
+document.getElementById('clueProgress').textContent='Evidence collected: 0/3';
+document.getElementById('clueList').innerHTML=c.clues.map((x,i)=>`<button class="clue" id="clue${i}" onclick="collect(${i})">🔎 Examine ${x}</button>`).join('');
+document.getElementById('suspectList').innerHTML=c.suspects.map((x,i)=>`<div class="card"><h2>🕵️ ${x}</h2><button onclick="interview(${i})">Question</button></div>`).join('');
+document.getElementById('interview').textContent='Select a suspect to begin questioning.';
+document.getElementById('evidenceList').innerHTML='';
+document.getElementById('result').innerHTML='';
+document.getElementById('accusationList').innerHTML=c.suspects.map((x,i)=>`<button onclick="accuse(${i})">${x}</button>`).join('');
+show('intro');
+}
+function collect(i){
+if(found.includes(i))return;
+found.push(i);
+document.getElementById('clue'+i).classList.add('found');
+document.getElementById('clue'+i).textContent='✓ '+cases[current].clues[i]+' — Collected';
+document.getElementById('clueProgress').textContent=`Evidence collected: ${found.length}/3`;
+}
+function interview(i){
+selected=i;
+document.getElementById('interview').innerHTML='<strong>'+cases[current].suspects[i]+'</strong><p>'+cases[current].details[i]+'</p><p>Does their explanation seem believable? Compare it with your evidence.</p>';
+}
+function accuse(i){
+let c=cases[current];
+let result=document.getElementById('result');
+if(i===c.answer){
+result.innerHTML='<div class="dialogue"><h2>🎉 CASE SOLVED!</h2><p>You identified the correct person. Your attention to detail helped uncover the truth!</p><button onclick="show(\'cases\')">CHOOSE ANOTHER CASE</button></div>';
+}else{
+result.innerHTML='<div class="dialogue"><h2>Not quite!</h2><p>The evidence does not support this accusation. Review the clues and try again.</p><button onclick="show(\'evidence\')">REVIEW EVIDENCE</button></div>';
+}
+}
+</script>
+</body>
+</html>

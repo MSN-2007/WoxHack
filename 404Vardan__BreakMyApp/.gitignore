@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+runs/
+demo_shop/fixes.json
+artifacts/
+.env
+*.db
+node_modules/
+.next/
+.claude/settings.local.json

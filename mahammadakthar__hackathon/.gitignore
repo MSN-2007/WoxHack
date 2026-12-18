@@ -1,0 +1,28 @@
+# Environment secrets
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Python
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.sqlite
+*.db
+.local_preppulse.db
+
+# Node / Next.js
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+npm-debug.log*
+
+# OS
+.DS_Store

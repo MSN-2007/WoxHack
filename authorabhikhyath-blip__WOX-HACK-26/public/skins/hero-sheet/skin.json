@@ -1,0 +1,75 @@
+{
+ "id": "hero-sheet",
+ "name": "Hero sheet (artist)",
+ "author": "creative dev",
+ "mode": "frames",
+ "eyes": false,
+ "ribbon": false,
+ "note": "Sliced from art/source/hero_sheet.png by tools/make-skin-from-sheet.py",
+ "frames": {
+  "fps": 11,
+  "height": 1.628,
+  "anchor": [
+   0.5,
+   1.0
+  ],
+  "states": {
+   "idle": [
+    "f30.png",
+    "f35.png"
+   ],
+   "idle_armed": [
+    "f20.png"
+   ],
+   "run": [
+    "f00.png",
+    "f01.png",
+    "f02.png",
+    "f03.png",
+    "f04.png",
+    "f05.png"
+   ],
+   "sprint": [
+    "f10.png",
+    "f11.png",
+    "f12.png",
+    "f13.png",
+    "f14.png",
+    "f15.png"
+   ],
+   "jump": [
+    "f41.png"
+   ],
+   "fall": [
+    "f43.png"
+   ],
+   "crouch": [
+    "f44.png"
+   ],
+   "hurt": [
+    "f40.png"
+   ],
+   "dash": [
+    "f11.png"
+   ],
+   "slash": [
+    "f20.png",
+    "f23.png",
+    "f22.png"
+   ],
+   "heavy": [
+    "f20.png",
+    "f25.png",
+    "f25.png"
+   ],
+   "sprintSlash": [
+    "f11.png",
+    "f22.png",
+    "f22.png"
+   ],
+   "plunge": [
+    "f43.png"
+   ]
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-17T07:48:32.681046+00:00",
+  "dataset_name": "Synthetic/Hybrid Hyderabad Demonstration Dataset (v2)",
+  "dataset_version": "2.0.0-starter-hybrid",
+  "data_status": "synthetic_hybrid_scenario_input",
+  "confidence": "low_prototype_scenario",
+  "source_note": "Synthetic/Hybrid Hyderabad Demonstration Dataset (v2) with locality coordinates for WoxHack Problem Statement 8.3. Not verified ward-level sensor measurements, official utility outage records, or satellite LST. Note: upstream starter README wording ('Verified 14-zone dataset') was corrected in documentation to prevent misrepresenting synthetic inputs as verified.",
+  "temperature_disclaimer": "temp_c is a hypothetical scenario reference temperature in Celsius, not observed IMD air temperature, satellite land surface temperature (LST), or Urban Heat Island (UHI) intensity.",
+  "coordinate_disclaimer": "Supplied lat/lng coordinates are locality map anchors for point/heatmap rendering, not surveyed administrative ward or zone polygon boundaries.",
+  "documentation_corrections": [
+    "Upstream raw README.md describes the dataset as 'Verified 14-zone dataset'; HeatAfter documentation corrects this to 'Synthetic/Hybrid Hyderabad Demonstration Dataset'."
+  ],
+  "record_count": 14,
+  "json_csv_parity": "exact_match",
+  "parity_issues": [],
+  "coordinate_summary": {
+    "lat_min": 17.240283,
+    "lat_max": 17.528609,
+    "lng_min": 78.267425,
+    "lng_max": 78.560495,
+    "geometry_type": "locality_anchor_point_only"
+  },
+  "formula_observations": {
+    "risk_direct_formula": "(power_stress + water_stress + transport_stress + hospital_stress) / 4",
+    "risk_score_formula": "risk_direct + (0.1 * cascade_strength)",
+    "rounding_convention": "Starter values match full-precision calculation followed by round-half-up to 2 decimals (Charminar / Old City and LB Nagar at 0.625 -> 0.63; Uppal unrounded 0.6335 -> 0.63).",
+    "notable_rounding_differences": [
+      {
+        "zone": "Uppal",
+        "rank": 4,
+        "stored_risk_direct": 0.63,
+        "exact_risk_direct": 0.6275,
+        "stored_risk_score": 0.63,
+        "exact_risk_score_from_unrounded": 0.6335,
+        "exact_risk_score_from_stored_direct": 0.636,
+        "note": "Canonical values reflect half-up 2-decimal rounding from full-precision intermediate risk_direct."
+      }
+    ],
+    "tied_risk_scores": {
+      "0.63": [
+        "Charminar / Old City",
+        "LB Nagar",
+        "Uppal"
+      ],
+      "0.54": [
+        "Mehdipatnam",
+        "Patancheru (industrial)"
+      ]
+    },
+    "zones_with_zero_baseline_cascade": [
+      "Charminar / Old City",
+      "LB Nagar",
+      "Mehdipatnam",
+      "Secunderabad",
+      "Kukatpally",
+      "Begumpet",
+      "Kondapur / Madhapur",
+      "Gachibowli",
+      "Shamshabad (airport)",
+      "Jubilee Hills"
+    ],
+    "temp_c_note": "Baseline risk_direct in the starter dataset does not include temp_c directly; dynamic what-if scenario modeling introduces explicit sector temperature sensitivities."
+  }
+}

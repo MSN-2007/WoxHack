@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix SyllabusBridge",
+  "description": "Analyze your university syllabus against real industry job data to identify skill gaps, missing tools, and curriculum lag.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

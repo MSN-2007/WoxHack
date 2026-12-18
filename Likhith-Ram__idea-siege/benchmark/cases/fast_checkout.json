@@ -1,0 +1,13 @@
+{
+  "id": "fast-checkout-2022",
+  "name": "Fast (One-click universal e-commerce checkout)",
+  "idea_type": "startup",
+  "idea_text": "A one-click universal checkout button embedded across independent e-commerce storefronts, charging merchants ~2.9% + $0.30 processing/platform margin while subsidizing high sales & engineering burn (~$10M/mo) to win merchant adoption against Shop Pay and Apple Pay.",
+  "known_fatal_assumptions": [
+    "Gross take-rate minus payment processing fees cannot cover customer acquisition and engineering burn.",
+    "Bundled incumbents (Shopify Shop Pay, Apple Pay, Stripe Link) already own checkout distribution."
+  ],
+  "postmortem_sources": [
+    "https://en.wikipedia.org/wiki/Fast_(company)"
+  ]
+}

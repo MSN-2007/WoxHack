@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #f7f6f0;
+    color: #202622;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.cl-surface {
+  background-color: #ffffff;
+  border: 1px solid #e3e1d8;
+  border-radius: 10px;
+}
+
+.cl-btn-primary {
+  background-color: #173f35;
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.cl-btn-primary:hover {
+  background-color: #102e27;
+}
+
+.cl-btn-secondary {
+  background-color: #ffffff;
+  color: #202622;
+  border: 1px solid #d5d2c7;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.cl-btn-secondary:hover {
+  border-color: #173f35;
+  background-color: #f7f6f0;
+}
+
+.cargoloop-leaflet-canvas {
+  background: #f7f6f0 !important;
+}
+
+.cl-city-tooltip {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #e3e1d8 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  color: #202622 !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  padding: 1px 5px !important;
+}
+
+.cl-city-tooltip::before {
+  display: none !important;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.cl-animated-route {
+  animation: dashFlow 1.4s linear infinite;
+}
+
+@keyframes craneDrop {
+  0% {
+    transform: translateY(-270px) rotate(-1.8deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  68% {
+    transform: translateY(16px) rotate(0.9deg);
+    opacity: 1;
+  }
+  82% {
+    transform: translateY(-5px) rotate(-0.35deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(4px) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes craneCableLift {
+  0%, 72% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18px);
+    opacity: 0.72;
+  }
+}
+
+@keyframes shadowSettle {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.05;
+  }
+  68% {
+    transform: scale(1.12);
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0.22;
+  }
+}
+
+.cl-crane-drop {
+  transform-origin: 50% 0%;
+  animation: craneDrop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cl-crane-cables {
+  animation: craneCableLift 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cl-crane-shadow {
+  transform-origin: center;
+  animation: shadowSettle 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes truckDriveAcross {
+  0% {
+    transform: translateX(-65vw);
+  }
+  45% {
+    transform: translateX(0vw);
+  }
+  100% {
+    transform: translateX(75vw);
+  }
+}
+
+@keyframes truckSuspension {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes wheelSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes roadDashScroll {
+  to {
+    transform: translateX(-96px);
+  }
+}
+
+.cl-truck-drive {
+  animation: truckDriveAcross 1.05s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.cl-truck-body-bounce {
+  animation: truckSuspension 0.28s ease-in-out infinite;
+}
+
+.cl-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelSpin 0.35s linear infinite;
+}
+
+.cl-road-scroll {
+  animation: roadDashScroll 0.35s linear infinite;
+}
+
+.cl-dark-grid {
+  background-color: #0d1412;
+  background-image:
+    linear-gradient(to right, rgba(183, 201, 168, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 201, 168, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.cl-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.cl-marquee:hover {
+  animation-play-state: paused;
+}

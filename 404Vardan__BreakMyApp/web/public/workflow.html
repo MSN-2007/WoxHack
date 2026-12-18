@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How BreakMyApp works</title>
+<style>
+  :root { --bg:#06070a; --ink:#f2f0e6; --dim:#7d7b74; --y:#ffd400; --r:#ff2e2e; --g:#3ddc84; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:var(--bg); color:var(--ink); overflow:hidden;
+    font-family:"Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  header { position:fixed; left:40px; top:30px; pointer-events:none; }
+  header h1 { font-size:30px; font-weight:800; letter-spacing:-.5px; }
+  header h1 b { color:var(--y); }
+  header p { color:var(--dim); font-size:15px; margin-top:6px; }
+  .stats { position:fixed; right:40px; top:34px; display:flex; gap:28px; pointer-events:none; }
+  .stat { text-align:right; }
+  .stat .n { font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .stat .l { font-size:13px; color:var(--dim); }
+  .stat.red .n { color:var(--r); } .stat.green .n { color:var(--g); } .stat.yel .n { color:var(--y); }
+  #log { position:fixed; left:40px; right:40px; bottom:26px; height:132px; overflow:hidden;
+    font-family:Consolas, "SF Mono", ui-monospace, monospace; font-size:14px; line-height:22px;
+    border-top:1px solid #1c1d22; padding-top:12px;
+    mask-image:linear-gradient(to top, #000 70%, transparent); -webkit-mask-image:linear-gradient(to top, #000 70%, transparent); }
+  #log div { display:flex; gap:14px; animation:in .35s ease-out; white-space:nowrap; }
+  #log .t { color:#4a4944; min-width:52px; }
+  #log .who { min-width:150px; font-weight:700; }
+  @keyframes in { from { opacity:0; transform:translateY(8px); } }
+  .hint { position:fixed; right:40px; bottom:168px; color:#3d3c38; font-size:12px; pointer-events:none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header><h1>How <b>BreakMyApp</b> works</h1><p>One link in. Proven bugs and fixes out. Watch the agent pass work along.</p></header>
+<div class="stats">
+  <div class="stat yel"><div class="n" id="sThreads">0</div><div class="l">threads active</div></div>
+  <div class="stat red"><div class="n" id="sBugs">0</div><div class="l">bugs proven</div></div>
+  <div class="stat green"><div class="n" id="sFixed">0</div><div class="l">fixed</div></div>
+</div>
+<div class="hint">Space: pause · R: restart</div>
+<div id="log"></div>
+<script>
+(() => {
+const Y = "#ffd400", R = "#ff2e2e", G = "#3ddc84", W = "#f2f0e6";
+const TESTER = { hacker: "#b794f6", impatient: "#5cc8ff", grandma: "#ff7ac6", backdoor: "#8fa2ff" };
+
+// ---------- the graph ----------
+const COLS = [
+  { title: "Input", nodes: [["link", "Your app's link", "demokart.app"]] },
+  { title: "Explore", nodes: [["explorer", "Explorer", "real Chrome"]] },
+  { title: "AI testers", nodes: [["hacker", "The Hacker", "weird values"], ["impatient", "Impatient User", "double-clicks"],
+                                 ["grandma", "Confused Grandparent", "wrong fields"], ["backdoor", "Back-door Tester", "calls the API"]] },
+  { title: "Your app", nodes: [["p_product", "/product", "page"], ["p_cart", "/cart", "page"], ["p_checkout", "/checkout", "page"],
+                               ["p_signup", "/signup", "form"], ["p_deals", "/deals", "link"], ["a_cart", "POST /api/cart", "API"],
+                               ["a_prod", "GET /api/products/{id}", "API"], ["a_orders", "POST /api/orders", "API"]] },
+  { title: "Rule book", nodes: [["r_money", "Money is never negative", "rule"], ["r_once", "1 click = 1 record", "rule"],
+                                ["r_req", "Required fields", "rule"], ["r_crash", "No crashes", "rule"], ["r_leak", "No leaked errors", "rule"]] },
+  { title: "Prove it twice", nodes: [["b1", "Fresh browser 1", "replay"], ["b2", "Fresh browser 2", "replay"]] },
+  { title: "Report", nodes: [["card", "Bug card", "screenshot · steps"], ["impact", "₹ impact", "what it costs"], ["prompt", "Fix prompt", "for your AI"]] },
+  { title: "Fix", nodes: [["ai", "Your AI tool", "Cursor · Lovable · Bolt"]] },
+];
+const nodes = {}, colOf = {};
+COLS.forEach((c, ci) => c.nodes.forEach(([id, label, sub], ri) => { nodes[id] = { id, label, sub, ci, ri, state: "idle", t: 0 }; colOf[id] = ci; }));
+
+const edges = {};
+function edge(a, b, faint = true) { const k = a + ">" + b; if (!edges[k]) edges[k] = { a, b, lit: 0, color: W, back: colOf[b] < colOf[a] }; return edges[k]; }
+// every node is threaded to every node in the next column: the background web
+for (let ci = 0; ci < COLS.length - 1; ci++) for (const [a] of COLS[ci].nodes) for (const [b] of COLS[ci + 1].nodes) edge(a, b);
+for (const [b] of COLS[3].nodes) edge("explorer", b);
+for (const [b] of COLS[3].nodes) edge("ai", b);
+edge("prompt", "ai"); edge("ai", "b1");
+
+// ---------- the story ----------
+const EV = [];
+let T = 0;
+const at = (dt) => (T += dt);
+const send = (a, b, label, color, dur = 0.9) => EV.push({ t: T, kind: "send", a, b, label, color, dur });
+const state = (id, s, dt = 0) => EV.push({ t: T + dt, kind: "state", id, s });
+const log = (who, text, color = W) => EV.push({ t: T, kind: "log", who, text, color });
+
+at(0.6); log("You", "Paste one link: https://demokart.app", Y); send("link", "explorer", "URL", Y); state("link", "on");
+at(1.0); state("explorer", "on"); log("Explorer", "Opens a real Chrome and starts mapping the app", Y);
+COLS[3].nodes.forEach(([id], i) => { at(0.16); send("explorer", id, i < 5 ? "found page" : "found API", Y, 0.7); state(id, "seen", 0.7); });
+at(0.9); log("Explorer", "Mapped 9 pages · 6 forms · 12 API endpoints", Y);
+at(0.5); log("Explorer", "Hands the app map to 4 AI testers", Y);
+for (const id of ["hacker", "impatient", "grandma", "backdoor"]) { send("explorer", id, "app map", Y, 0.8); state(id, "on", 0.8); at(0.12); }
+
+at(1.0);
+const attacks = [
+  ["hacker", "p_cart", "quantity = -5", "The Hacker", "Types quantity -5 into the cart"],
+  ["hacker", "p_product", "10,000 characters", "The Hacker", "Posts a 10,000-character review"],
+  ["backdoor", "a_prod", "id = 999999", "Back-door Tester", "Asks the API for a product that doesn't exist"],
+  ["impatient", "p_checkout", "double-click", "Impatient User", "Double-clicks “Place order”"],
+  ["grandma", "p_signup", "empty form", "Grandparent", "Submits the sign-up form completely empty"],
+  ["backdoor", "a_cart", "price = 1", "Back-door Tester", "Sends its own price to the cart API"],
+  ["hacker", "p_checkout", "coupon ×5", "The Hacker", "Applies the same coupon five times"],
+  ["grandma", "p_deals", "click link", "Grandparent", "Clicks “Today's Deals”"],
+  ["backdoor", "a_orders", "qty = \"abc\"", "Back-door Tester", "Sends text where a number should be"],
+];
+for (const [a, b, label, who, text] of attacks) { send(a, b, label, TESTER[a], 1.0); log(who, text, TESTER[a]); state(b, "hit", 1.0); at(0.42); }
+
+at(0.8);
+const checks = [
+  ["p_cart", "r_money", "total ₹-7,495", true, "Money is never negative", "Broken: the total is ₹-7,495"],
+  ["p_checkout", "r_once", "2 orders", true, "1 click = 1 record", "Broken: one click created 2 orders"],
+  ["p_signup", "r_req", "account created", true, "Required fields", "Broken: an empty form was accepted"],
+  ["a_prod", "r_crash", "HTTP 500", true, "No crashes", "Broken: the API crashed with HTTP 500"],
+  ["a_orders", "r_leak", "plain error", false, "No leaked errors", "Passed: the error shows no code details"],
+];
+for (const [a, b, label, bad, who, text] of checks) {
+  send(a, b, label, bad ? R : G, 0.9); log("Rule: " + who, text, bad ? R : G); state(b, bad ? "bug" : "ok", 0.9); if (bad) state(a, "bug", 0.9); at(0.5);
+}
+at(0.7); log("Rule book", "4 suspects. Not reported yet. First they must be proven.", Y);
+for (const r of ["r_money", "r_once", "r_req", "r_crash"]) { send(r, "b1", "replay", Y, 0.8); at(0.12); }
+at(0.9); state("b1", "on"); log("Double-check", "Fresh browser 1 repeats the exact steps … broke again ✓", Y);
+for (const r of ["r_money", "r_once", "r_req", "r_crash"]) { send(r, "b2", "replay", Y, 0.8); at(0.12); }
+at(0.9); state("b2", "on"); log("Double-check", "Fresh browser 2 repeats the exact steps … broke again ✓", Y);
+at(0.4); log("PROVEN", "4 bugs broke 2 out of 2 times. Now they get reported.", R); EV.push({ t: T, kind: "count", bugs: 4 });
+for (const id of ["card", "impact", "prompt"]) { send("b2", id, id === "impact" ? "₹-7,495" : "proof", R, 0.8); state(id, "bug", 0.8); at(0.2); }
+at(0.9); log("Report", "Screenshot · exact steps · ₹ impact · a fix prompt", R);
+at(0.8); send("prompt", "ai", "paste prompt", W, 1.0); log("You", "Paste the fix prompt into your AI coding tool", W);
+at(1.1); state("ai", "on"); log("Your AI", "Rewrites the broken code", W);
+for (const id of ["p_cart", "p_checkout", "p_signup", "a_prod"]) { send("ai", id, "fixed code", G, 1.2); at(0.15); }
+at(1.3); log("Re-check", "One click: replay every bug in fresh browsers", G);
+send("ai", "b1", "re-check", G, 1.0);
+at(1.1);
+for (const [p, r] of [["p_cart", "r_money"], ["p_checkout", "r_once"], ["p_signup", "r_req"], ["a_prod", "r_crash"]]) {
+  send(p, r, "0 of 2 broke", G, 0.7); state(p, "ok", 0.7); state(r, "ok", 0.7); at(0.3);
+}
+at(0.5); for (const id of ["b1", "b2", "card", "impact", "prompt"]) state(id, "ok");
+log("FIXED", "All 4 bugs fixed and proven fixed. Safe to ship.", G); EV.push({ t: T, kind: "count", fixed: 4 });
+at(5.0);
+const LOOP = T;
+
+// ---------- layout ----------
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let Wd, Ht, dpr, NW, NH;
+function layout() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  Wd = innerWidth; Ht = innerHeight; cv.width = Wd * dpr; cv.height = Ht * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const left = 60, right = Wd - 60, top = 150, bottom = Ht - 200;
+  const gap = (right - left) / COLS.length;
+  NW = Math.min(170, gap * 0.78); NH = Math.max(40, Math.min(50, (bottom - top) / 10));
+  COLS.forEach((c, ci) => {
+    const n = c.nodes.length, x = left + gap * ci + gap / 2;
+    const step = Math.min(NH * 1.55, (bottom - top) / n);
+    const y0 = (top + bottom) / 2 - (step * (n - 1)) / 2;
+    c.x = x; c.nodes.forEach(([id], ri) => { nodes[id].x = x; nodes[id].y = y0 + ri * step; });
+  });
+  COLS.top = top; COLS.bottom = bottom;
+}
+addEventListener("resize", layout); layout();
+
+function curve(e) {
+  const A = nodes[e.a], B = nodes[e.b];
+  if (e.back) {
+    const y = COLS.bottom + 40;
+    return [A.x, A.y + NH / 2, A.x, y + 30, B.x, y + 30, B.x, B.y + NH / 2];
+  }
+  const x1 = A.x + NW / 2, x2 = B.x - NW / 2, d = (x2 - x1) * 0.5;
+  return [x1, A.y, x1 + d, A.y, x2 - d, B.y, x2, B.y];
+}
+function pt(c, t) {
+  const u = 1 - t;
+  return [u*u*u*c[0] + 3*u*u*t*c[2] + 3*u*t*t*c[4] + t*t*t*c[6], u*u*u*c[1] + 3*u*u*t*c[3] + 3*u*t*t*c[5] + t*t*t*c[7]];
+}
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+
+// ---------- runtime ----------
+let packets = [], idx = 0, start = performance.now(), paused = false, pauseAt = 0, bugs = 0, fixed = 0, last = 0;
+const logEl = document.getElementById("log");
+const ambient = Object.values(edges).filter(e => !e.back).map(e => ({ e, t: Math.random(), s: 0.08 + Math.random() * 0.12 }));
+
+function reset() {
+  for (const n of Object.values(nodes)) { n.state = "idle"; n.t = 0; n.wasBug = false; }
+  for (const e of Object.values(edges)) e.lit = 0;
+  packets = []; idx = 0; bugs = 0; fixed = 0; logEl.innerHTML = "";
+}
+function fire(ev, now) {
+  if (ev.kind === "send") { const e = edge(ev.a, ev.b); packets.push({ e, c: curve(e), t0: now, dur: ev.dur, label: ev.label, color: ev.color }); }
+  else if (ev.kind === "state") { const n = nodes[ev.id]; if (ev.s === "bug") n.wasBug = true; n.state = ev.s; n.t = now; }
+  else if (ev.kind === "count") { if (ev.bugs) bugs = ev.bugs; if (ev.fixed) fixed = ev.fixed; }
+  else if (ev.kind === "log") {
+    const d = document.createElement("div");
+    const s = Math.floor(now), ts = `0:${String(s).padStart(2, "0")}`;
+    d.innerHTML = `<span class="t">${ts}</span><span class="who" style="color:${ev.color}">${ev.who}</span><span>${ev.text}</span>`;
+    logEl.appendChild(d); while (logEl.children.length > 6) logEl.removeChild(logEl.firstChild);
+  }
+}
+
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+function draw(now) {
+  ctx.clearRect(0, 0, Wd, Ht);
+  // column titles
+  ctx.font = "600 13px Segoe UI, Arial, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#5a5953";
+  COLS.forEach((c, i) => ctx.fillText(`${i + 1}. ${c.title}`, c.x, COLS.top - 40));
+
+  // threads
+  for (const e of Object.values(edges)) {
+    const c = curve(e);
+    ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]);
+    if (e.lit > 0.01) {
+      ctx.strokeStyle = rgba(e.color, 0.12 + 0.55 * e.lit); ctx.lineWidth = 1 + 1.6 * e.lit;
+      ctx.shadowColor = e.color; ctx.shadowBlur = 12 * e.lit; ctx.stroke(); ctx.shadowBlur = 0;
+      e.lit = Math.max(0.28, e.lit - 0.004);
+    } else { ctx.strokeStyle = e.back ? "rgba(255,255,255,0.025)" : "rgba(255,255,255,0.05)"; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  // ambient sparks: the web is always alive
+  for (const a of ambient) {
+    a.t += a.s * 0.016; if (a.t > 1) { a.t = 0; }
+    const [x, y] = pt(curve(a.e), a.t);
+    ctx.fillStyle = a.e.lit > 0.2 ? rgba(a.e.color, 0.7) : "rgba(255,255,255,0.14)";
+    ctx.fillRect(x - 1, y - 1, 2, 2);
+  }
+
+  // packets
+  let active = 0;
+  packets = packets.filter(p => {
+    const k = (now - p.t0) / p.dur;
+    if (k >= 1) { p.e.lit = 1; p.e.color = p.color; return false; }
+    active++;
+    const t = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    ctx.lineCap = "round";
+    for (let i = 0; i < 14; i++) {
+      const tt = Math.max(0, t - i * 0.018), [x, y] = pt(p.c, tt), [x2, y2] = pt(p.c, Math.max(0, tt - 0.018));
+      ctx.strokeStyle = rgba(p.color, 0.9 * (1 - i / 14)); ctx.lineWidth = 3.2 * (1 - i / 14) + 0.5;
+      ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x, y); ctx.stroke();
+    }
+    const [hx, hy] = pt(p.c, t);
+    ctx.shadowColor = p.color; ctx.shadowBlur = 18; ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(hx, hy, 3.6, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    if (p.label) {
+      ctx.font = "600 12px Consolas, monospace"; ctx.textAlign = "center";
+      const w = ctx.measureText(p.label).width + 14;
+      ctx.fillStyle = "rgba(6,7,10,0.88)"; roundRect(hx - w / 2, hy - 30, w, 20, 4); ctx.fill();
+      ctx.strokeStyle = rgba(p.color, 0.8); ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = p.color; ctx.fillText(p.label, hx, hy - 16);
+    }
+    return true;
+  });
+
+  // nodes
+  for (const n of Object.values(nodes)) {
+    const col = { idle: null, on: Y, seen: "#8a7a2a", hit: TESTER.hacker, bug: R, ok: G }[n.state];
+    const age = now - n.t, pulse = n.state === "idle" ? 0 : Math.max(0, 1 - age * 1.5);
+    const x = n.x - NW / 2, y = n.y - NH / 2;
+    if (col && pulse > 0) { ctx.strokeStyle = rgba(col, pulse * 0.8); ctx.lineWidth = 2; roundRect(x - 6 * (1 - pulse) - 2, y - 6 * (1 - pulse) - 2, NW + 12 * (1 - pulse) + 4, NH + 12 * (1 - pulse) + 4, 9); ctx.stroke(); }
+    ctx.fillStyle = col ? rgba(col, 0.1) : "#0d0e12"; roundRect(x, y, NW, NH, 7); ctx.fill();
+    ctx.fillStyle = "#0b0c10"; roundRect(x + 1, y + 1, NW - 2, NH - 2, 6); ctx.fill();
+    if (col) { ctx.fillStyle = rgba(col, 0.12); roundRect(x + 1, y + 1, NW - 2, NH - 2, 6); ctx.fill(); }
+    ctx.strokeStyle = col ? rgba(col, 0.95) : "#24252b"; ctx.lineWidth = col ? 1.5 : 1;
+    if (col) { ctx.shadowColor = col; ctx.shadowBlur = 14; }
+    roundRect(x, y, NW, NH, 7); ctx.stroke(); ctx.shadowBlur = 0;
+    // status dot
+    if (col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + 12, n.y, 3.5, 0, 7); ctx.fill(); }
+    ctx.textAlign = "left"; const tx = x + (col ? 22 : 12), maxW = NW - (col ? 28 : 18);
+    ctx.fillStyle = col ? "#fff" : "#b9b7ae"; ctx.font = "600 13px Segoe UI, Arial, sans-serif";
+    ctx.fillText(fit(n.label, maxW), tx, n.y - 2);
+    ctx.fillStyle = col ? rgba(col, 0.9) : "#55544f"; ctx.font = "11px Segoe UI, Arial, sans-serif";
+    const sub = n.state === "bug" ? "broken" : n.state === "ok" && n.ci >= 3 ? (n.wasBug ? "fixed ✓" : "passed ✓") : n.sub;
+    ctx.fillText(fit(sub, maxW), tx, n.y + 13);
+  }
+  document.getElementById("sThreads").textContent = active + Object.values(edges).filter(e => e.lit > 0.5).length;
+  document.getElementById("sBugs").textContent = bugs;
+  document.getElementById("sFixed").textContent = fixed;
+}
+function fit(s, w) { if (ctx.measureText(s).width <= w) return s; while (s.length > 1 && ctx.measureText(s + "…").width > w) s = s.slice(0, -1); return s + "…"; }
+
+function frame(ms) {
+  if (!paused) {
+    let now = (ms - start) / 1000;
+    if (now > LOOP) { start = ms; now = 0; reset(); }
+    while (idx < EV.length && EV[idx].t <= now) fire(EV[idx++], now);
+    draw(now); last = now;
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener("keydown", (e) => {
+  if (e.code === "Space") { paused = !paused; if (paused) pauseAt = performance.now(); else start += performance.now() - pauseAt; }
+  if (e.key === "r" || e.key === "R") { reset(); start = performance.now(); }
+});
+reset(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

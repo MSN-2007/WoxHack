@@ -1,0 +1,342 @@
+# RitzRL-SQD
+
+> Open benchmark of sample-based quantum diagonalization (SQD) on N2/cc-pVDZ CAS(10e,12o) bond breaking, 627,264 determinants, exact FCI at every geometry, readout noise 0-5%. Three pre-registered tests of learned configuration selectors failed. A PT2-free proposer trained by GRPO beat equal-cost heat-bath CI on 2 of 5 held-out N2 bonds (mean 14.93 vs 13.87 mHa). Heat-bath CI screens 2.5% as many determinants as PT2 and is 0.85-1.45 mHa less accurate at 80-240 strings. Frozen weights transferred zero-shot to ethylene and formamide torsions, where heat-bath CI is already within 0.3 mHa of PT2. On real IBM hardware samples (ibm_fez) for N2, C2H4 and CO2, fixed-size refinement beat PT2 growth only at 80 strings, never at 160 or 240. Natural orbitals built from the samples, a fresh draw in that basis and heat-bath selection with an ASCI step beat PT2 growth on six new N2 bonds (1.146 vs 1.479 mHa at 240 strings, 22% of its lookups; passing on 6/6, 6/6, 5/6 bonds at 80/160/240 strings) and on zero-shot HF and CO (0.103 vs 0.221 mHa). A no-rotation control with the same shots matched the canonical result. It missed the wall-clock target, and the quantum samples beat an equal-size classical start on only 2/6 N2 bonds.
+
+By AdarshJ173. A pre-registered empirical study: every number comes from scripts in the repository run on deposited raw results, and every failed test is reported.
+
+## Main pages
+- [Explorer](https://adarshj173.github.io/ritzrl-sqd/): 3D N2 molecule with its correlation density, error vs exact FCI along the bond-breaking curve
+- [Benchmarks](https://adarshj173.github.io/ritzrl-sqd/benchmarks/): error against classical screening work (heat-bath CI, learned rl3, PT2), per-bond results, zero-shot molecules, real IBM hardware runs (Test 4), natural orbitals (Test 5)
+- [Impact](https://adarshj173.github.io/ritzrl-sqd/impact/): why configuration selection matters, with cited sources
+- [Paper](https://adarshj173.github.io/ritzrl-sqd/paper/): IEEE two-column paper, PDF and BibTeX
+- [Full text for language models](https://adarshj173.github.io/ritzrl-sqd/llms-full.txt)
+
+## Code and data
+- [Source code](https://github.com/AdarshJ173/ritzrl-sqd)
+- [Benchmark dataset](https://huggingface.co/datasets/AAJ007/ritzrl-sqd-benchmarks)
+- [Frozen selector and rl3 weights](https://huggingface.co/AAJ007/ritzrl-sqd-selector)
+- [Pre-registration, Tests 1-3](https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION.md), [Test 4](https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION_V4.md), [Test 5](https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION_V5.md)
+
+## Prior work this builds on (not our contributions)
+- SERL, GRPO on SQD subspace energy (arXiv:2612.18880)
+- TGen-SQD, transferable configuration generator (arXiv:2611.16080)
+- Review of ML for SQD (arXiv:2608.05314)
+- Heat-bath configuration interaction (Holmes, Tubman, Umrigar 2016, arXiv:1606.07453)
+- Adaptive sampling CI, ASCI (Tubman et al., arXiv:1603.02686)
+- IBM hardware SQD bitstrings: AlainChance/SQD_Alain (GitHub, Zenodo 10.5281/zenodo.25308584)
+
+
+## Results (generated)
+
+
+### Results
+
+
+
+### N_2 dissociation at 5% readout noise
+
+
+Table  gives the mean final error over 5 seeds at 80 strings for every bond length; held-out geometries are marked  (held out). Fig.  shows the same errors along the curve for the noiseless and the noisiest sampler. 1358 of 1358 runs completed.
+
+[t]
+N_2 error (mHa) vs.\ exact FCI at 80 strings, 5% readout noise: mean (s.d.) over 5 seeds. Bold: lowest mean in the row.
+
+
+
+
+r (Å) | Plain SQD | PT2, quantum start | PT2, classical start | PT2, random start | Classical SCI | RitzRL selector
+
+
+0.90 | 7.83 (0.63) | 1.60 (0.01) | 1.70 (0.00) | 5.83 (0.14) | 1.59 (0.00) | 1.61 (0.02)
+
+
+1.00 | 9.35 (0.41) | 2.10 (0.02) | 2.17 (0.00) | 7.29 (0.26) | 2.07 (0.00) | 2.09 (0.03)
+
+
+1.15 (held out) | 10.47 (0.30) | 3.57 (0.04) | 3.60 (0.00) | 10.67 (0.58) | 3.53 (0.00) | 3.57 (0.04)
+
+
+1.30 | 10.04 (0.37) | 4.68 (0.00) | 4.88 (0.00) | 13.84 (1.35) | 4.60 (0.00) | 4.68 (0.00)
+
+
+1.45 (held out) | 11.58 (0.25) | 7.23 (0.00) | 7.59 (0.00) | 18.01 (1.37) | 7.09 (0.00) | 7.23 (0.00)
+
+
+1.60 | 14.13 (0.27) | 10.80 (0.20) | 10.56 (0.00) | 23.61 (1.23) | 10.81 (0.00) | 10.85 (0.15)
+
+
+1.75 (held out) | 18.28 (0.37) | 13.41 (0.10) | 13.91 (0.00) | 27.86 (0.74) | 14.42 (0.00) | 13.43 (0.09)
+
+
+1.90 | 21.52 (0.85) | 15.85 (0.14) | 16.32 (0.00) | 30.86 (0.53) | 21.57 (0.00) | 15.73 (0.36)
+
+
+2.05 (held out) | 28.83 (0.42) | 18.40 (0.13) | 18.86 (0.00) | 33.62 (0.54) | 22.44 (0.00) | 18.41 (0.16)
+
+
+2.20 | 29.05 (0.68) | 18.47 (0.15) | 19.08 (0.00) | 29.80 (1.55) | 18.25 (0.00) | 18.34 (0.19)
+
+
+2.40 (held out) | 41.63 (15.25) | 20.37 (0.35) | 18.79 (0.00) | 27.07 (2.37) | 15.66 (0.00) | 20.65 (0.53)
+
+
+2.60 | 25.71 (2.31) | 17.67 (0.71) | 16.09 (0.00) | 22.64 (3.41) | 12.70 (0.00) | 17.64 (0.62)
+
+
+2.80 | 29.57 (1.85) | 14.07 (0.11) | 14.25 (0.00) | 19.61 (2.39) | 9.65 (0.00) | 13.98 (0.16)
+
+
+3.00 | 49.00 (17.62) | 13.59 (0.10) | 10.09 (0.00) | 19.12 (4.82) | 6.80 (0.00) | 13.61 (0.13)
+
+
+
+
+
+
+
+### Pre-registered test
+
+
+Table  gives the test. The selector had a lower mean error than PT2 acquisition on 0 of 5 held-out bond lengths (one-sided sign test p=1.000) and than classical selected CI on 2 of 5 (p=0.812). The test failed.
+
+[t]
+Pre-registered test at 5% noise, 80 strings: mean error (mHa) over 5 seeds.
+
+
+ r (Å) | Selector | PT2 | SCI | lower than both
+
+
+1.15 | 3.57 | 3.57 | 3.53 | no
+
+
+1.45 | 7.23 | 7.23 | 7.09 | no
+
+
+1.75 | 13.43 | 13.41 | 14.42 | no
+
+
+2.05 | 18.41 | 18.40 | 22.44 | no
+
+
+2.40 | 20.65 | 20.37 | 15.66 | no
+
+
+
+
+
+### Does the quantum start help?
+
+
+Fig.  maps the error of classical selected CI minus that of PT2 acquisition from the quantum start; blue means the quantum start was better. Bond lengths where the quantum start was better, by noise level: 0%: 2/14; 0.5%: 4/14; 1%: 5/14; 2%: 4/14; 3%: 4/14; 5%: 4/14.
+
+Against the same PT2 rounds from a classical start (the 40 lowest-diagonal-energy closed-shell strings), the quantum start was better at: 0%: 6/14 (mean difference +0.33 mHa); 0.5%: 9/14 (mean difference -0.23 mHa); 1%: 10/14 (mean difference +0.04 mHa); 2%: 9/14 (mean difference +0.12 mHa); 3%: 10/14 (mean difference +0.25 mHa); 5%: 10/14 (mean difference +0.28 mHa).
+
+
+
+
+### H_2O
+
+
+Table  repeats the protocol for H_2O/6-31G CAS(8e,10o), where 80 strings keep 15% of the 44,100-determinant space. The selector was trained on N_2 only.
+
+[t]
+H_2O error (mHa), 80 strings, 5% noise, mean over seeds.
+
+
+\resizebox\columnwidth! r | Plain SQD | PT2 quantum start | PT2 classical start | PT2 random start | Classical SCI | RitzRL selector
+
+
+0.80 | 0.74 | 0.09 | 0.12 | 0.27 | 0.08 | 0.09
+
+
+0.96 | 1.18 | 0.18 | 0.24 | 0.68 | 0.18 | 0.18
+
+
+1.20 | 1.57 | 0.31 | 0.40 | 1.16 | 0.30 | 0.31
+
+
+1.50 | 3.25 | 0.38 | 0.41 | 1.30 | 0.35 | 0.38
+
+
+1.80 | 4.24 | 0.30 | 0.31 | 1.28 | 0.30 | 0.30
+
+
+2.10 | 4.31 | 0.48 | 0.48 | 1.59 | 0.50 | 0.47
+
+
+
+
+
+# Phase 4 results: held-out IBM hardware runs (PREREGISTRATION_V4 Part 1)
+
+Written 2026-12-17 after every held-out run finished once. The criteria below were frozen at
+861b7cf before any method touched these runs. Full per-rule tables: results/v4/metrics/heldout_verdicts.md
+(made by scripts/v4_heldout_verdict.py). Raw JSON: HF dataset AAJ007/ritzrl-sqd-benchmarks, folder
+results/v4 (sha256 in results/SHA256_RAW_phase4_5.txt).
+
+## What was run
+
+- Samples: real IBM hardware bitstrings from AlainChance/SQD_Alain (ibm_fez runs). Five held-out jobs:
+  N2/6-31G (16 orbitals) from two fez runs ("fez", "fezm"), C2H4/STO-6G from the same two runs, CO2/STO-6G.
+- Seeds 0-4 are random halves of one hardware draw (correlated, not independent draws).
+- Budgets K = 80, 160, 240 strings. Errors are against active-space FCI, in mHa.
+- Rules: plain SQD, PT2 growth, heat-bath growth (top-8 parents), and from each grown set the fixed-size
+  rules keep_top (ASCI), swap_pt2, swap_hb and (C2H4, CO2 only) swap_cen2hb.
+
+## Criteria (quoted from the pre-registration)
+
+- R1: a rule beats PT2 growth if its error is lower by at least 0.1 mHa on at least 4 of 5 seeds.
+- R2: the same against ASCI keep_top from the same start.
+- R3: cost (solves, lookups, seconds). A rule that wins only at higher cost is reported as such.
+
+## Verdicts
+
+| Job | K=80 R1 | K=80 R2 | K=160 R1 | K=160 R2 | K=240 R1 | K=240 R2 |
+|---|---|---|---|---|---|---|
+| N2 fez | swap rules pass; keep_top 3/5 | swap_pt2 PASS (+0.273), hb+swap_pt2 PASS | none | none | none | none |
+| N2 fezm | swap and keep_top pass | swap_pt2 PASS (+0.273), hb+swap_pt2 PASS | none | none | none | none |
+| C2H4 fez | keep_top, swap_pt2, cen2hb pass | swap_pt2 FAIL (-0.181); hb rules +0.013 FAIL | none | hb+swap_pt2 and hb+swap_cen2hb PASS vs hb+keep_top | none | none |
+| C2H4 fezm | same as fez | same as fez | none | same as fez | none | none |
+| CO2 fez | all keep_top and swap rules pass | swap_pt2 PASS (+0.135), cen2hb PASS, swap_hb FAIL (-0.414) | none | hb+swap_pt2 and hb+swap_cen2hb PASS vs hb+keep_top | none | none |
+
+Plain reading: R1 passes only at 80 strings. At 160 and 240 strings no rule is 0.1 mHa better than
+PT2 growth on any held-out job. The R2 passes at 160 strings beat heat-bath keep_top, not PT2.
+
+## Mean errors (mHa) and cost
+
+Cost convention (scripts/v4_swapgrid.py): a rule's lookups and seconds are what the refinement adds
+on top of the growth that produced its starting set. Total cost of "pt2+rule" is the PT2 row plus
+the rule row; total cost of "hb+rule" is the heat-bath row plus the rule row.
+
+| Job | K | PT2 | heat-bath | best rule (mean) | PT2 growth lookups | added by best rule |
+|---|---|---|---|---|---|---|
+| N2 fez | 80 | 16.694 | 19.630 | hb+swap_pt2 16.208 | 76.3M | 99.2M (on 150k hb) |
+| N2 fez | 240 | 3.380 | 3.761 | pt2+swap_pt2 3.378 | 381.6M | 114.5M |
+| C2H4 fez | 80 | 6.314 | 7.567 | pt2+swap_cen2hb 5.534 | 36.1M | 46.0M |
+| C2H4 fez | 240 | 1.058 | 1.837 | pt2+swap_pt2 1.042 | 180.4M | 63.1M |
+| CO2 fez | 80 | 5.474 | 7.872 | pt2+swap_cen2hb 4.561 | 7.45M | 21.4M |
+| CO2 fez | 240 | 0.388 | 0.868 | no rule changes PT2 | 37.3M | - |
+
+R3 (cost):
+- Every R1 win at 80 strings is a refinement added after growth, so it costs more than PT2 growth
+  alone. Most add more than PT2 growth itself: N2 fez pt2+swap_pt2 adds 114.5M lookups to 76.3M.
+- One add-on is cheap: pt2+swap_hb adds about 240k lookups (0.3% of PT2 growth) and beats PT2 by
+  +0.37 and +0.58 mHa on the two N2 runs (4/5, 5/5) and by +0.34 on CO2 (5/5). It loses to
+  keep_top on CO2 (-0.414) and does nothing on C2H4 (+0.02).
+- From heat-bath growth (150k lookups on N2), hb+swap_pt2 at 80 strings reaches 16.21 mHa against
+  PT2's 16.69, but only by adding 99M lookups, more than PT2 growth itself.
+- At 160 and 240 strings every rule adds cost and none improves on PT2 growth by 0.1 mHa.
+
+## Deviations (logged before any held-out output; research/phase4_log.md 10:24 and 10:40)
+
+- The N2 6-31G held-out jobs ran only the rules the criteria use: CEN2 swap and the cold-start swap
+  were dropped to fit the compute budget. C2H4 and CO2 ran the full rule set.
+- One N2 attempt was aborted before it printed any output (results/v4/raw/hw_heldout_n2_aborted_nooutput.log)
+  and rerun once with the reduced rule set.
+- Seeds are halves of one hardware draw, so the 4/5 sign count overstates independence. Phase 5 uses
+  independent draws instead.
+
+
+# Phase 5 results: confirmatory run (PREREGISTRATION_V5)
+
+Run once, from the frozen runner scripts/v5_confirm.py (freeze commit dcff83a, config hash
+3401511e...913e), 60/60 jobs finished on 2026-12-17. Full scoreboard: results/v5/metrics/confirm.md.
+Per-geometry means, minima, maxima, lookups and wall seconds: results/v5/metrics/confirm_summary.json.
+Raw JSON and the built data: HF dataset AAJ007/ritzrl-sqd-benchmarks (results/v5, data/v5c).
+
+## What these numbers are
+
+- Errors are against full CI in the same active space (N2 and CO: 10 electrons in 12 orbitals;
+  HF: 8 electrons in 12 orbitals; cc-pVDZ). They are not errors against experiment. "Chemical accuracy"
+  (1.6 mHa) below means 1.6 mHa from active-space FCI and nothing more.
+- Samples are simulated: a LUCJ state sampled 10,000 times, then each measured qubit flipped
+  independently with probability 0.05 (readout-style noise, not a depolarising channel).
+- Draws 1000-1004 are independent (new shots, new flips). Every geometry, draw and molecule here was
+  generated after the freeze. Development numbers (Phase 5 Track D, research/phase5_log.md) are
+  labelled "dev" wherever they appear.
+- Every stage is charged: lookups, solves and single-core wall seconds include the natural-orbital
+  reference build, the rotation and the simulated second draw.
+- Natural-orbital (natorb) and identity-control rows use a second circuit run, 20,000 shots in total
+  against 10,000 for the canonical rows. The control repeats the whole pipeline with no rotation, so
+  any gain from the extra shots or the restart shows up there.
+
+## N2, 6 new bonds (1.22, 1.52, 1.82, 2.12, 2.48, 3.20 Å) x 5 draws
+
+| Method | 80 strings | 160 | 240 | lookups at 240 | wall s at 240 |
+|---|---|---|---|---|---|
+| plain SQD | 20.607 | 10.138 | 7.150 | 0 | - |
+| PT2 growth | 11.250 | 3.982 | 1.479 | 12,545,280 | 31.6 |
+| heat-bath growth | 13.921 | 4.815 | 2.435 | 319,200 | 16.4 |
+| heat-bath + ASCI | - | - | 1.481 | 2,305,536 | 24.1 |
+| attain (hybrid) | 9.880 | 3.595 | 1.487 | 24.0M | 103.5 |
+| control + PT2 (20k shots, no rotation) | - | - | 1.479 | 15,054,336 | 32.0 |
+| natorb + PT2 (hybrid) | 9.309 | 2.910 | 1.158 | 15,054,336 | 35.2 |
+| control + heat-bath | - | - | 2.435 | 383,040 | 17.3 |
+| natorb + heat-bath | - | - | 1.593 | 383,040 | 18.6 |
+| control + heat-bath + ASCI | - | - | 1.481 | 2,369,376 | 23.1 |
+| natorb + heat-bath + ASCI (PT2-free) | 8.133 | 2.631 | 1.146 | 2,808,461 | 24.4 |
+
+Mean error in mHa, averaged over 6 bonds x 5 draws. "-" means not reported at that budget.
+
+Per bond at 240 strings (mean of 5 draws, mHa):
+
+| Bond (Å) | PT2 | natorb+HB+ASCI | lookups (PT2 / natorb+HB+ASCI) | wall s (PT2 / natorb+HB+ASCI) |
+|---|---|---|---|---|
+| 1.22 | 0.388 | 0.314 | 12.5M / 2.39M | 20.1 / 18.1 |
+| 1.52 | 0.907 | 0.556 | 12.5M / 2.26M | 23.2 / 22.5 |
+| 1.82 | 1.904 | 1.428 | 12.5M / 2.77M | 31.5 / 26.5 |
+| 2.12 | 2.853 | 2.466 | 12.5M / 4.15M | 39.5 / 31.3 |
+| 2.48 | 2.600 | 2.081 | 12.5M / 3.02M | 45.0 / 25.3 |
+| 3.20 | 0.221 | 0.031 | 12.5M / 2.26M | 30.1 / 22.7 |
+
+## Scoreboard (pre-registered rules, each judged on its own)
+
+| Target | Candidate | Result | Verdict |
+|---|---|---|---|
+| T1 at 80 | natorb+HB+ASCI | 6/6 bonds, mean gain +3.116 mHa [95% CI +1.971, +4.185] | PASS |
+| T1 at 160 | natorb+HB+ASCI | 6/6, +1.351 [+0.640, +2.101] | PASS |
+| T1 at 240 | natorb+HB+ASCI | 5/6, +0.333 [+0.198, +0.457]; 1.22 Å gains only +0.073 | PASS |
+| T1 | natorb+PT2 (hybrid) | 6/6, 6/6, 5/6 at 80/160/240 | PASS |
+| T1 | attain (hybrid, Track C) | 5/6 at 80; 2/6 at 160; 0/6 at 240 (-0.008) | PASS at 80, FAIL at 160 and 240 |
+| Stretch | natorb+HB+ASCI mean at 240 <= 1.60 mHa | 1.146 | PASS |
+| T3 | natorb+HB: <= 5% of PT2 lookups, within 0.2 mHa | 3.05% of lookups, +0.114 mHa | PASS |
+| T3 | heat-bath alone | 2.54% of lookups, +0.956 mHa | FAIL |
+| T4 | natorb+HB: <= 0.5x PT2 wall, within 0.1 mHa, >= 4/6 | 1/6 (ratios 0.40x-0.80x) | FAIL |
+| T5 | natorb vs no-rotation control | control equals canonical on every job; natorb lower for every selector | reported |
+| Q | quantum start vs classical HF+singles+doubles start | natorb+HB+ASCI helps on 2/6 bonds; PT2 on 1/6 | does not show quantum value |
+
+Within a bond, natorb+HB+ASCI is lower than PT2 on 5 of 5 draws at every bond and budget; the one
+240-string bond that misses T1 (1.22 Å) misses the 0.1 mHa margin, not the sign.
+
+## HF and CO zero-shot (T6): 6 geometries x 5 draws
+
+HF 0.917, 1.376, 1.834 Å and CO 1.128, 1.692, 2.256 Å, chosen at the freeze, never seen before.
+
+| Method | 80 | 160 | 240 | lookups at 240 | wall s at 240 |
+|---|---|---|---|---|---|
+| PT2 growth | 4.112 | 0.796 | 0.221 | 8,722,890 | 17.0 |
+| heat-bath growth | - | - | 0.706 | 288,880 | 7.6 |
+| natorb + heat-bath | - | - | 0.441 | 346,656 | 10.2 |
+| natorb + PT2 | 2.071 | 0.486 | 0.098 | 10,467,468 | 21.1 |
+| natorb + HB + ASCI | 1.931 | 0.401 | 0.103 | 1,643,328 | 12.8 |
+| attain | 3.873 | 0.774 | 0.222 | - | - |
+
+- T1 (natorb+HB+ASCI): 6/6 at 80 (+2.180), 6/6 at 160 (+0.394), 2/6 at 240 (FAIL; gains
+  +0.04 to +0.35 mHa where PT2 is already at 0.05-0.55 mHa).
+- T1 (natorb+PT2): 6/6, 5/6, 2/6. attain: 2/6, 1/6, 0/6 (FAIL).
+- T3 (natorb+HB): 3.97% of lookups but +0.220 mHa (FAIL). T4: 0/6 (FAIL). Q: 0/6.
+- No-rotation controls equal canonical here too.
+
+## Reading
+
+- The gain is the basis. Natural orbitals built from the quantum samples, with no FCI input, lower
+  the error for every selector; the 20,000-shot control with no rotation changes nothing. So the
+  second circuit run is a real cost (double the shots) that buys the gain only together with the
+  rotation.
+- The PT2-free path (natorb+HB+ASCI) matches or beats exact-PT2 growth at 22% of its lookups on N2
+  (2.81M vs 12.5M) and runs 0.77x its wall time. It does not reach the pre-registered 0.5x wall bar.
+- The quantum start is not what helps: against a classical HF+singles+doubles start of the same
+  size it fails the pre-registered test (lower by 0.1 mHa on 4/5 draws) on 4 of 6 N2 bonds and on
+  all 6 HF/CO geometries. On 1.52 and 2.12 Å the classical start has the lower mean.
+- Dev numbers (Track D, 5 dev bonds x 3 correlated seeds): PT2 1.797, natorb+HB+ASCI 1.300 at 240.
+  The confirmatory gain (+0.333) is smaller than the dev gain (+0.497).

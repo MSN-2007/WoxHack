@@ -1,0 +1,36 @@
+CREATE TABLE users (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(120) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ role ENUM('customer','organization') NOT NULL,
+ organization VARCHAR(160) DEFAULT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE access_requests (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ customer_id INT NOT NULL,
+ organization_id INT NOT NULL,
+ purpose VARCHAR(500) NOT NULL,
+ fields_requested VARCHAR(500) NOT NULL,
+ status ENUM('pending','approved','rejected','revoked') NOT NULL DEFAULT 'pending',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(customer_id) REFERENCES users(id) ON DELETE CASCADE,
+ FOREIGN KEY(organization_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE consent_logs (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ request_id INT NOT NULL,
+ actor_id INT NOT NULL,
+ event VARCHAR(40) NOT NULL,
+ details TEXT NOT NULL,
+ previous_hash CHAR(64) NOT NULL,
+ entry_hash CHAR(64) NOT NULL,
+ created_at DATETIME NOT NULL,
+ INDEX(request_id),
+ FOREIGN KEY(request_id) REFERENCES access_requests(id) ON DELETE CASCADE,
+ FOREIGN KEY(actor_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

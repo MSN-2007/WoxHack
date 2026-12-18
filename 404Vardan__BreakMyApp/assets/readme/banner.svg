@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="BreakMyApp: AI built your app. Our AI breaks it before your users do.">
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#171717" stroke-width="1"/></pattern>
+  <radialGradient id="glow" cx="82%" cy="45%" r="45%"><stop offset="0" stop-color="#ffd400" stop-opacity=".16"/><stop offset="1" stop-color="#ffd400" stop-opacity="0"/></radialGradient>
+  <pattern id="tape" width="28" height="18" patternUnits="userSpaceOnUse">
+  <rect width="28" height="18" fill="#0a0a0a"/><polygon points="0,18 14,18 28,0 14,0" fill="#ffd400"/>
+  <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="28 0" dur="1.4s" repeatCount="indefinite"/>
+</pattern>
+  <clipPath id="typing"><rect x="80" y="246" height="44" width="0">
+    <animate attributeName="width" values="0;0;735;735;0" keyTimes="0;.06;.5;.92;1" dur="9s" repeatCount="indefinite"/></rect></clipPath>
+</defs>
+<rect width="1280" height="440" fill="#0a0a0a"/><rect width="1280" height="440" fill="url(#grid)"/><rect width="1280" height="440" fill="url(#glow)"/>
+<rect y="0" width="1280" height="18" fill="url(#tape)"/><rect y="422" width="1280" height="18" fill="url(#tape)"/>
+
+<text x="80" y="118" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" letter-spacing="4" fill="#ffd400">■ AUTONOMOUS QA AGENT  ·  WOXHACK 2026</text>
+<text x="76" y="214" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="92" font-weight="900" letter-spacing="-2" fill="#f2f0e6">BREAK<tspan fill="#ffd400">MY</tspan>APP</text>
+
+<g clip-path="url(#typing)"><text x="80" y="278" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" fill="#f2f0e6">AI built your app. Our AI breaks it before your users do.</text></g>
+<rect y="252" width="3" height="32" fill="#ffd400">
+  <animate attributeName="x" values="82;82;745;745;82" keyTimes="0;.06;.5;.92;1" dur="9s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+</rect>
+
+<g font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" letter-spacing="1">
+  <rect x="80" y="322" width="170" height="38" fill="none" stroke="#2a2a2a"/><text x="98" y="346" fill="#f2f0e6">PROVEN 2 / 2</text>
+  <rect x="262" y="322" width="150" height="38" fill="none" stroke="#2a2a2a"/><text x="280" y="346" fill="#f2f0e6">₹ IMPACT</text>
+  <rect x="424" y="322" width="178" height="38" fill="none" stroke="#2a2a2a"/><text x="442" y="346" fill="#f2f0e6">FIX FOR YOUR AI</text>
+  <g>
+    <rect x="614" y="322" width="176" height="38" fill="#ff2e2e"/><text x="634" y="346" fill="#000">● BUG FOUND</text>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0">
+    <rect x="614" y="322" width="176" height="38" fill="#3ddc84"/><text x="634" y="346" fill="#000">✓ FIXED</text>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+</g>
+
+<g transform="translate(1045 220)">
+  <circle r="118" fill="none" stroke="#ffd400" stroke-opacity=".5" stroke-width="2">
+    <animate attributeName="r" values="118;175" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values=".55;0" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="140" fill="none" stroke="#ffd400" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 14">
+    <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
+  </circle>
+  <g>
+    <circle r="110" fill="#ffd400"/>
+    <path d="M0 0 L0 -110 A110 110 0 0 1 110 0 Z" fill="#0a0a0a"/>
+    <path d="M0 0 L0 110 A110 110 0 0 1 -110 0 Z" fill="#0a0a0a"/>
+    <circle r="110" fill="none" stroke="#0a0a0a" stroke-width="5"/>
+    <animateTransform attributeName="transform" type="rotate" values="0;0;90;90" keyTimes="0;.7;.85;1" dur="4s" repeatCount="indefinite"/>
+  </g>
+</g>
+</svg>

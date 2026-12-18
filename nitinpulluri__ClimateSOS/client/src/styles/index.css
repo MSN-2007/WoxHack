@@ -1,0 +1,229 @@
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet-draw/dist/leaflet.draw.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (RGB triplets so Tailwind can apply opacity)          */
+/* ------------------------------------------------------------------ */
+:root {
+  --primary: 15 118 110; /* #0F766E Rescue Teal */
+  --primary-hover: 17 94 89; /* #115E59 */
+  --primary-light: 204 251 241; /* #CCFBF1 */
+  --accent: 249 115 22; /* #F97316 Signal Orange */
+  --critical: 220 38 38; /* #DC2626 */
+  --high: 234 88 12; /* #EA580C */
+  --medium: 245 158 11; /* #F59E0B */
+  --low: 22 163 74; /* #16A34A */
+  --volunteer: 37 99 235; /* #2563EB */
+  --shelter: 124 58 237; /* #7C3AED */
+  --bg: 248 250 252; /* #F8FAFC */
+  --surface: 255 255 255;
+  --elevated: 255 255 255;
+  --border: 226 232 240; /* #E2E8F0 */
+  --text: 15 23 42; /* #0F172A */
+  --muted: 100 116 139; /* #64748B */
+  color-scheme: light;
+}
+
+/* Control room: dark "command centre" theme */
+.theme-dark {
+  --bg: 11 18 32; /* #0B1220 */
+  --surface: 17 26 46; /* #111A2E */
+  --elevated: 24 35 61; /* #18233D */
+  --border: 34 48 77; /* #22304D */
+  --text: 226 232 240; /* #E2E8F0 */
+  --muted: 148 163 184;
+  --primary-light: 19 78 74;
+  color-scheme: dark;
+}
+
+/* Large-text accessibility mode scales every rem-based size. */
+html.large-text {
+  font-size: 118.75%;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  ::selection {
+    background: rgb(var(--primary) / 0.2);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-soft;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+  .glass {
+    @apply border border-white/30 bg-white/70 shadow-lift backdrop-blur-md;
+  }
+  .theme-dark .glass {
+    @apply border-white/10 bg-[#111A2E]/75;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--border)) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Map markers                                                         */
+/* ------------------------------------------------------------------ */
+.leaflet-container {
+  font-family: inherit;
+  background: #e5eef0;
+}
+.theme-dark .leaflet-container {
+  background: #0d1526;
+}
+.theme-dark .leaflet-tile-pane {
+  filter: brightness(0.62) contrast(1.15) saturate(0.7) hue-rotate(185deg) invert(0.92);
+}
+.leaflet-div-icon.sos-marker {
+  background: transparent;
+  border: none;
+}
+.marker-dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+.marker-dot.is-critical::before,
+.marker-dot.is-critical::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: rgb(var(--critical));
+  animation: ping2 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  z-index: -1;
+}
+.marker-dot.is-critical::after {
+  animation-delay: 0.9s;
+}
+.marker-dot.is-selected {
+  outline: 3px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+.marker-volunteer {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgb(var(--volunteer));
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgb(37 99 235 / 0.5);
+  font-size: 11px;
+  font-weight: 700;
+}
+.marker-volunteer.is-busy {
+  background: #1e3a8a;
+}
+.marker-volunteer.is-off {
+  background: #64748b;
+  box-shadow: none;
+}
+.marker-shelter {
+  width: 40px;
+  border-radius: 10px;
+  background: white;
+  border: 2px solid rgb(var(--shelter));
+  box-shadow: 0 2px 8px rgb(124 58 237 / 0.4);
+  overflow: hidden;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgb(var(--shelter));
+}
+.marker-shelter .bar {
+  height: 5px;
+  background: #ede9fe;
+}
+.marker-shelter .bar > span {
+  display: block;
+  height: 100%;
+}
+.marker-home {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: rgb(var(--primary));
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgb(15 118 110 / 0.5);
+}
+.marker-cluster-custom {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  color: white;
+  font-weight: 700;
+  border: 3px solid rgb(255 255 255 / 0.85);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+}
+
+@keyframes ping2 {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Flash a newly-arrived critical row */
+@keyframes flash-critical {
+  0%,
+  60% {
+    background-color: rgb(220 38 38 / 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.flash-critical {
+  animation: flash-critical 2.4s ease-out 1;
+}
+
+/* Respect reduced-motion everywhere, including CSS animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "lucia-2",
+  "productName": "Lucia 2",
+  "version": "2.0.0",
+  "description": "Luc\u00eda 2: ambient, screen-aware second-brain co-pilot for Windows combining liquid-glass UI, local Whisper + Kokoro voice, GPU OCR, and safe Composio workflows.",
+  "private": true,
+  "main": "src/main/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "smoke": "electron test/smoke.js",
+    "check": "powershell -NoProfile -ExecutionPolicy Bypass -File native/worker.ps1 -Check"
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

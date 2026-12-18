@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="18" viewBox="0 0 1280 18"><defs><pattern id="tape" width="28" height="18" patternUnits="userSpaceOnUse">
+  <rect width="28" height="18" fill="#0a0a0a"/><polygon points="0,18 14,18 28,0 14,0" fill="#ffd400"/>
+  <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="28 0" dur="1.4s" repeatCount="indefinite"/>
+</pattern></defs><rect width="1280" height="18" fill="url(#tape)"/></svg>

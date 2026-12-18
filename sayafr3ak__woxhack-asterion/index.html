@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRACTO — The Right Machinery. At the Right Time.</title>
+  <meta name="description" content="TRACTO — The Field Exchange. Agricultural machinery sharing & rental marketplace connecting equipment owners with farmers." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='3' fill='%23183C2B'/%3E%3Cpath d='M5 10V5h5M31 10V5h-5M5 26v5h5M31 26v5h-5' stroke='%23D4A45C' stroke-width='1.8' fill='none'/%3E%3Cpath d='M9 13l5-3v16l-5-3zM27 13l-5-3v16l5-3z' fill='%23F8F8F3'/%3E%3Crect x='16.5' y='9' width='3' height='18' fill='%23D4A45C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         SIDEBAR NAVIGATION (Warm White SaaS + Collapsible Rail)
+    ========================================================= -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard" title="TRACTO — The Field Exchange">
+          <!-- Custom Geometric TRACTO Mark: Tractor Tread Chevrons + Furrow Spine + Field Boundary Ticks -->
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="3" fill="#183C2B"/>
+              <!-- Surveyed field boundary corner brackets -->
+              <path d="M5 10.5V5H10.5M35 10.5V5H29.5M5 29.5V35H10.5M35 29.5V35H29.5" stroke="#D4A45C" stroke-width="1.5" stroke-linecap="square"/>
+              <!-- Interlocking tractor tread lugs & ploughed furrow spine -->
+              <path d="M10 13.5L17 10.5V15.5L10 18.5V13.5Z" fill="#F8F8F3"/>
+              <path d="M10 21.5L17 18.5V23.5L10 26.5V21.5Z" fill="#F8F8F3" opacity="0.82"/>
+              <path d="M30 16.5L23 13.5V18.5L30 21.5V16.5Z" fill="#F8F8F3"/>
+              <path d="M30 24.5L23 21.5V26.5L30 29.5V24.5Z" fill="#F8F8F3" opacity="0.82"/>
+              <!-- Center furrow axis -->
+              <rect x="19" y="9.5" width="2" height="21" fill="#D4A45C"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">TRACTO</span>
+            <span class="brand-sub">FIELD EXCHANGE</span>
+          </div>
+        </a>
+
+        <button id="collapseSidebarBtn" class="icon-btn desktop-only" title="Collapse sidebar" aria-label="Collapse navigation sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9-3 3 3 3"/></svg>
+        </button>
+
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-group-label">Marketplace</span>
+
+        <!-- LayoutDashboard -->
+        <button class="nav-item active" data-nav="dashboard" title="Dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <!-- Tractor -->
+        <button class="nav-item" data-nav="browse" title="Browse Machinery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/><path d="M16 18h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573"/><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246"/><path d="M4 11V4"/><path d="M7 15h.01"/><path d="M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></svg>
+          <span class="nav-label">Browse Machinery</span>
+          <span id="navMachineryCount" class="nav-pill">0</span>
+        </button>
+
+        <!-- PlusCircle -->
+        <button class="nav-item" data-nav="list" title="List Machinery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+          <span class="nav-label">List Machinery</span>
+        </button>
+
+        <!-- CalendarDays -->
+        <button class="nav-item" data-nav="bookings" title="My Bookings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+          <span class="nav-label">My Bookings</span>
+          <span id="navPendingCount" class="nav-pill nav-pill-amber" style="display:none;">0</span>
+        </button>
+
+        <!-- MessageSquare (TRACTO Connect) -->
+        <button class="nav-item" data-nav="messages" title="TRACTO Connect Messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-label">Messages</span>
+          <span id="navUnreadMessagesCount" class="nav-pill nav-pill-green" style="display:none;">0</span>
+        </button>
+
+        <span class="nav-group-label">Intelligence &amp; Ops</span>
+
+        <!-- CloudSun -->
+        <button class="nav-item" data-nav="pricing" title="Pricing &amp; Scheduling">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+          <span class="nav-label">Pricing &amp; Scheduling</span>
+        </button>
+
+        <!-- ChartNoAxesCombined -->
+        <button class="nav-item" data-nav="analytics" title="Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>
+          <span class="nav-label">Analytics</span>
+          <span id="navConflictBadge" class="nav-pill nav-pill-danger" style="display:none;">0</span>
+        </button>
+
+        <span class="nav-group-label">Account</span>
+
+        <!-- UserRound / Profile & Settings -->
+        <button class="nav-item" data-nav="profile" title="Profile &amp; Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          <span class="nav-label">Profile &amp; Settings</span>
+        </button>
+      </nav>
+
+      <!-- Botanical Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="demo-badge-box">
+          <div class="demo-badge-title">
+            <!-- Sprout icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+            <span class="demo-title-text">Local Demo Mode</span>
+          </div>
+          <p class="demo-badge-desc">Saved in browser LocalStorage. Restore sample fleet anytime.</p>
+          <button id="resetDemoBtn" class="btn btn-secondary btn-sm btn-full" title="Reset Demo Data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span class="reset-btn-text">Reset Demo Data</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =========================================================
+         MAIN WRAPPER
+    ========================================================= -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <div class="topbar-heading-group">
+            <h1 id="pageTitle" class="topbar-title">Dashboard</h1>
+            <p class="topbar-tagline">The Right Machinery. At the Right Time.</p>
+          </div>
+        </div>
+
+        <!-- Global Quick Search (Functional — searches & jumps to Browse) -->
+        <div class="topbar-search hide-md">
+          <svg class="topbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="globalQuickSearch" class="topbar-search-input" placeholder="Quick search tractors, harvesters, drills..." aria-label="Quick search machinery" />
+        </div>
+
+        <div class="topbar-right">
+          <div id="currentDateChip" class="date-chip hide-lg" title="Today's date"></div>
+
+          <!-- Functional Notifications Bell -->
+          <div class="notification-wrap">
+            <button id="notificationBtn" class="icon-btn notification-btn" aria-label="View notifications" aria-expanded="false" aria-haspopup="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span id="notifDot" class="notif-dot" style="display:none;">0</span>
+            </button>
+
+            <div id="notificationPopover" class="notification-popover" hidden>
+              <div class="notif-pop-header">
+                <strong>Marketplace Alerts</strong>
+                <span id="notifPopCount" class="badge badge-amber badge-no-dot">0 active</span>
+              </div>
+              <div id="notificationList" class="notif-pop-list"></div>
+              <div class="notif-pop-footer">
+                <button type="button" class="btn btn-ghost btn-xs" id="notifGoBookings">Bookings &rarr;</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="notifGoMessages">Messages &rarr;</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="notifGoAnalytics">Schedule &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-sm hide-xs" data-nav="list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            List Machinery
+          </button>
+
+          <!-- User Profile Chip & Dropdown Menu -->
+          <div class="profile-menu-wrap">
+            <button type="button" id="profileMenuBtn" class="profile-chip" aria-expanded="false" aria-haspopup="true" title="Account &amp; Profile Menu">
+              <span id="topbarProfileAvatar" class="profile-avatar" aria-hidden="true">RR</span>
+              <span class="profile-info hide-sm">
+                <strong id="topbarProfileName">Ramesh Reddy</strong>
+                <span id="topbarProfileLocation">Medchal</span>
+              </span>
+              <svg class="profile-chevron hide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <div id="profileDropdown" class="profile-dropdown" role="menu" hidden>
+              <div class="profile-dropdown-header">
+                <span id="dropdownProfileAvatar" class="profile-avatar profile-avatar-md" aria-hidden="true">RR</span>
+                <div class="profile-dropdown-meta">
+                  <strong id="dropdownProfileName">Ramesh Reddy</strong>
+                  <span id="dropdownProfileRole">Farmer &amp; Owner</span>
+                </div>
+              </div>
+              <div class="profile-dropdown-items">
+                <button type="button" class="profile-dropdown-item" data-profile-action="overview" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                  My Profile
+                </button>
+                <button type="button" class="profile-dropdown-item" data-profile-action="edit" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+                  Edit Profile
+                </button>
+                <button type="button" class="profile-dropdown-item" data-profile-action="settings" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Account Settings
+                </button>
+                <div class="profile-dropdown-divider"></div>
+                <button type="button" class="profile-dropdown-item profile-dropdown-danger" data-profile-action="logout" role="menuitem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                  Log Out (Demo)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           MAIN CONTENT VIEWS
+      ========================================================= -->
+      <main class="main-content">
+
+        <!-- =========================================================
+             VIEW 1: DASHBOARD — AGRICULTURAL OPERATIONS OVERVIEW
+        ========================================================= -->
+        <section id="view-dashboard" class="view active" aria-labelledby="dashboardHeading">
+          <!-- Asymmetric Editorial Masthead + Fleet Dispatch Ledger -->
+          <div class="editorial-masthead">
+            <div class="masthead-main">
+              <div class="masthead-eyebrow-row">
+                <span class="mono-tag">THE FIELD EXCHANGE // OPERATIONS LEDGER</span>
+                <span id="heroConflictChip" class="badge badge-success">All Schedules Clear</span>
+              </div>
+
+              <p class="masthead-welcome"><span id="dashboardWelcomeName">Welcome back, Ramesh Reddy</span></p>
+              <h2 id="dashboardHeading" class="masthead-title">The Right Machinery.<br />At the Right Time.</h2>
+              <p class="masthead-lead">
+                Discover nearby tractors, harvesters, and implements from local owners, coordinate overlap-protected field schedules, and keep idle agricultural machinery working across the belt.
+              </p>
+
+              <div class="masthead-actions">
+                <button class="btn btn-primary" data-nav="browse">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/><path d="M16 18h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573"/><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246"/><path d="M4 11V4"/><path d="M7 15h.01"/><path d="M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></svg>
+                  Browse Catalogue
+                </button>
+                <button class="btn btn-secondary" data-nav="list">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                  List Machinery
+                </button>
+                <button class="btn btn-ghost" data-nav="analytics">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>
+                  Analytics Ledger &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Asymmetric Operations Ledger Panel (Replaces generic 4 identical cards) -->
+            <aside class="masthead-ledger" aria-label="Marketplace Operations Statistics">
+              <div class="ledger-header">
+                <span class="mono-label">LIVE FLEET STATUS</span>
+                <span class="mono-coord">17.63°N · 78.48°E</span>
+              </div>
+
+              <div class="ledger-primary-stat">
+                <div>
+                  <span class="ledger-stat-kicker">Available Machinery Today</span>
+                  <strong id="statAvailableMachinery" class="ledger-big-figure">0</strong>
+                  <span id="statAvailableMachineryMeta" class="ledger-sub-note">Ready for field dispatch</span>
+                </div>
+                <div class="ledger-primary-divider"></div>
+                <div class="ledger-secondary-stack">
+                  <div class="ledger-mini-metric">
+                    <span>Active Regions</span>
+                    <strong id="heroLocationCount">4 Regions</strong>
+                  </div>
+                  <div class="ledger-mini-metric">
+                    <span>Avg. Daily Rate</span>
+                    <strong id="heroAvgPrice">₹1,117</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ledger-tri-grid">
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Total Fleet</span>
+                  <strong id="statTotalMachinery" class="ledger-cell-value">0</strong>
+                  <span id="statTotalMachineryMeta" class="ledger-cell-meta">Units listed</span>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Pending Req.</span>
+                  <strong id="statPendingBookings" class="ledger-cell-value ledger-val-gold">0</strong>
+                  <span class="ledger-cell-meta">Awaiting reply</span>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-cell-label">Confirmed</span>
+                  <strong id="statConfirmedBookings" class="ledger-cell-value ledger-val-forest">0</strong>
+                  <span class="ledger-cell-meta">Booked slots</span>
+                </div>
+              </div>
+
+              <div class="ledger-revenue-strip">
+                <div class="ledger-rev-item">
+                  <span>Est. Exchange Value</span>
+                  <strong id="dashEstValue">₹0</strong>
+                </div>
+                <div class="ledger-rev-item">
+                  <span>Completed Value</span>
+                  <strong id="dashCompletedValue">₹0</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Editorial Operations Asymmetric Body -->
+          <div class="ops-asymmetric-grid">
+            <!-- Left Main Column: Featured Equipment + Upcoming Schedule -->
+            <div class="ops-main-col">
+              <div class="section-block">
+                <div class="section-subheader ruled-header">
+                  <div>
+                    <span class="mono-kicker">01 // RECENT LISTINGS</span>
+                    <h3 class="subsection-title">Field Equipment Catalogue</h3>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" data-nav="browse">Full Catalogue &rarr;</button>
+                </div>
+                <div id="dashboardRecentMachinery" class="featured-machinery-grid"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <span class="mono-kicker">02 // UPCOMING DISPATCH</span>
+                    <h3 class="card-title">Upcoming Bookings Schedule</h3>
+                    <p class="card-subtitle">Active confirmed schedules and pending requests awaiting confirmation</p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" data-nav="bookings">All Bookings &rarr;</button>
+                </div>
+                <div id="dashboardUpcomingBookings" class="upcoming-timeline-list"></div>
+              </div>
+            </div>
+
+            <!-- Right Operations Rail: Recent Messages + Booking Activity + Quick Dispatch -->
+            <div class="ops-side-col">
+              <!-- Recent TRACTO Connect Messages -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <span class="mono-kicker">03 // TRACTO CONNECT</span>
+                    <h3 class="card-title">Recent Messages</h3>
+                    <p class="card-subtitle">Latest farmer-to-owner conversations</p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" data-nav="messages">Open Inbox &rarr;</button>
+                </div>
+                <div id="dashboardRecentMessages" class="dash-messages-list"></div>
+              </div>
+
+              <!-- Recent Booking Activity -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <span class="mono-kicker">04 // ACTIVITY LOG</span>
+                    <h3 class="card-title">Recent Booking Activity</h3>
+                    <p class="card-subtitle">Latest status updates across equipment</p>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" data-nav="bookings">Manage &rarr;</button>
+                </div>
+                <div id="dashboardRecentBookings" class="activity-feed"></div>
+              </div>
+
+              <!-- Quick Field Actions -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <span class="mono-kicker">05 // QUICK DISPATCH</span>
+                    <h3 class="card-title">Operations Shortcuts</h3>
+                  </div>
+                </div>
+                <div class="quick-actions-stack">
+                  <button class="quick-action-row" data-nav="browse">
+                    <div class="qa-icon qa-forest">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </div>
+                    <div class="qa-text">
+                      <strong>Find Nearby Machinery</strong>
+                      <span>Filter by region, rate &amp; operator</span>
+                    </div>
+                    <span class="qa-arrow">&rarr;</span>
+                  </button>
+
+                  <button class="quick-action-row" data-nav="list">
+                    <div class="qa-icon qa-leaf">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                    </div>
+                    <div class="qa-text">
+                      <strong>Register Idle Equipment</strong>
+                      <span>Set availability window &amp; daily INR rate</span>
+                    </div>
+                    <span class="qa-arrow">&rarr;</span>
+                  </button>
+
+                  <button class="quick-action-row" data-nav="pricing">
+                    <div class="qa-icon qa-amber">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+                    </div>
+                    <div class="qa-text">
+                      <strong>Pricing &amp; Weather Planner</strong>
+                      <span>Seasonal rates &amp; date comparison</span>
+                    </div>
+                    <span class="qa-arrow">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: BROWSE MACHINERY
+        ========================================================= -->
+        <section id="view-browse" class="view" aria-labelledby="browseHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="browseHeading" class="section-title">Browse Agricultural Machinery</h2>
+              <p class="section-subtitle">Explore verified local equipment, compare INR daily rates, and book with conflict protection.</p>
+            </div>
+            <button class="btn btn-primary" data-nav="list">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+              List Equipment
+            </button>
+          </div>
+
+          <!-- Search & Filter Toolbar -->
+          <div class="card filter-card">
+            <div class="filter-bar-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+              <span>Search &amp; Filter Fleet</span>
+            </div>
+
+            <div class="filter-row-top">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="filterSearch" class="form-input" placeholder="Search machinery name (e.g., Mahindra Tractor, Harvester)..." />
+              </div>
+
+              <div class="filter-select-wrap">
+                <label for="filterLocation" class="sr-only">Filter by location</label>
+                <select id="filterLocation" class="form-select">
+                  <option value="">All Locations</option>
+                </select>
+              </div>
+
+              <div class="filter-select-wrap">
+                <label for="filterCategory" class="sr-only">Filter by category</label>
+                <select id="filterCategory" class="form-select">
+                  <option value="">All Categories</option>
+                  <option value="Tractors">Tractors</option>
+                  <option value="Harvesters">Harvesters</option>
+                  <option value="Seed Drills">Seed Drills</option>
+                  <option value="Boom Sprayers">Boom Sprayers</option>
+                  <option value="Rotavators">Rotavators</option>
+                  <option value="Cultivators">Cultivators</option>
+                  <option value="Other Agricultural Equipment">Other Agricultural Equipment</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-row-bottom">
+              <div class="filter-group-inline">
+                <label for="filterMinPrice" class="filter-mini-label">Min Price (₹)</label>
+                <input type="number" id="filterMinPrice" class="form-input form-input-sm" placeholder="0" min="0" step="50" />
+              </div>
+              <div class="filter-group-inline">
+                <label for="filterMaxPrice" class="filter-mini-label">Max Price (₹)</label>
+                <input type="number" id="filterMaxPrice" class="form-input form-input-sm" placeholder="5000" min="0" step="50" />
+              </div>
+              <div class="filter-group-inline">
+                <label for="filterOperator" class="filter-mini-label">Operator</label>
+                <select id="filterOperator" class="form-select form-select-sm">
+                  <option value="">All Options</option>
+                  <option value="yes">Operator Available</option>
+                  <option value="no">Without Operator</option>
+                </select>
+              </div>
+              <div class="filter-group-inline">
+                <label for="filterSort" class="filter-mini-label">Sort By</label>
+                <select id="filterSort" class="form-select form-select-sm">
+                  <option value="recent">Recently Added</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+              <button id="clearFiltersBtn" class="btn btn-ghost btn-sm clear-filters-btn">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <span id="browseResultsCount" class="results-count">Showing 0 machines</span>
+            <span id="activeFilterSummary" class="active-filter-summary"></span>
+          </div>
+
+          <!-- Split Marketplace: Equipment Catalogue + Local Topographic Region Map -->
+          <div class="marketplace-split">
+            <div class="marketplace-catalogue-col">
+              <div id="machineryGrid" class="machinery-grid"></div>
+            </div>
+
+            <aside class="marketplace-map-col" aria-label="Regional Machinery Location Map">
+              <div class="card map-panel-card">
+                <div class="map-panel-header">
+                  <div>
+                    <span class="mono-kicker">REGIONAL SURVEY MAP</span>
+                    <h3 class="card-title">Machinery by Hub</h3>
+                  </div>
+                  <button type="button" id="mapResetLocationBtn" class="btn btn-ghost btn-xs">All Hubs</button>
+                </div>
+                <p class="card-subtitle" style="margin-bottom:12px;">Click a hub marker below to filter equipment by region.</p>
+                <div id="fieldRegionMapCanvas" class="field-map-canvas"></div>
+                <div id="fieldMapHubList" class="field-map-hub-list"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: LIST MACHINERY
+        ========================================================= -->
+        <section id="view-list" class="view" aria-labelledby="listHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="listHeading" class="section-title">List Your Agricultural Machinery</h2>
+              <p class="section-subtitle">Turn idle farm equipment into reliable rental income while helping neighboring farmers.</p>
+            </div>
+          </div>
+
+          <div class="list-layout">
+            <!-- Listing Form Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 id="listingFormTitle" class="card-title">Add New Machinery Listing</h3>
+                  <p id="listingFormSubtitle" class="card-subtitle">All fields marked with * are required.</p>
+                </div>
+                <button id="cancelEditBtn" class="btn btn-ghost btn-sm" style="display:none;">Cancel Edit</button>
+              </div>
+
+              <form id="listingForm" novalidate>
+                <input type="hidden" id="editMachineId" value="" />
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="mName" class="form-label">Machinery Name <span class="req">*</span></label>
+                    <input type="text" id="mName" class="form-input" placeholder="e.g., Swaraj 744 FE Tractor" required />
+                    <span class="field-error" id="err-mName"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="mCategory" class="form-label">Machinery Category <span class="req">*</span></label>
+                    <select id="mCategory" class="form-select" required>
+                      <option value="">Select category...</option>
+                      <option value="Tractors">Tractors</option>
+                      <option value="Harvesters">Harvesters</option>
+                      <option value="Seed Drills">Seed Drills</option>
+                      <option value="Boom Sprayers">Boom Sprayers</option>
+                      <option value="Rotavators">Rotavators</option>
+                      <option value="Cultivators">Cultivators</option>
+                      <option value="Other Agricultural Equipment">Other Agricultural Equipment</option>
+                    </select>
+                    <span class="field-error" id="err-mCategory"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="mOwner" class="form-label">Owner Name <span class="req">*</span></label>
+                    <input type="text" id="mOwner" class="form-input" placeholder="e.g., Ramesh Reddy" required />
+                    <span class="field-error" id="err-mOwner"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="mContact" class="form-label">Contact Number (Demo Only) <span class="req">*</span></label>
+                    <input type="tel" id="mContact" class="form-input" placeholder="e.g., +91 98765 43210" required />
+                    <span class="field-error" id="err-mContact"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="mLocation" class="form-label">Location <span class="req">*</span></label>
+                    <input type="text" id="mLocation" class="form-input" placeholder="e.g., Medchal, Shamirpet, Ghatkesar" required />
+                    <span class="field-error" id="err-mLocation"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="mPrice" class="form-label">Daily Rental Price (INR ₹) <span class="req">*</span></label>
+                    <input type="number" id="mPrice" class="form-input" placeholder="e.g., 1000" min="50" step="50" required />
+                    <span class="field-error" id="err-mPrice"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="mAvailableFrom" class="form-label">Available From <span class="req">*</span></label>
+                    <input type="date" id="mAvailableFrom" class="form-input" required />
+                    <span class="field-error" id="err-mAvailableFrom"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="mAvailableUntil" class="form-label">Available Until <span class="req">*</span></label>
+                    <input type="date" id="mAvailableUntil" class="form-input" required />
+                    <span class="field-error" id="err-mAvailableUntil"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Operator Available <span class="req">*</span></span>
+                  <div class="radio-pill-group">
+                    <label class="radio-pill">
+                      <input type="radio" name="mOperator" value="yes" checked />
+                      <span>Yes — Operator Included / Available</span>
+                    </label>
+                    <label class="radio-pill">
+                      <input type="radio" name="mOperator" value="no" />
+                      <span>No — Self-Operated Equipment</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="mDescription" class="form-label">Short Description <span class="req">*</span></label>
+                  <textarea id="mDescription" class="form-textarea" rows="3" placeholder="Mention horsepower, condition, attachments included, or fuel terms..." required></textarea>
+                  <span class="field-error" id="err-mDescription"></span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" id="listingSubmitBtn" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    Publish Machinery Listing
+                  </button>
+                  <button type="reset" id="resetFormBtn" class="btn btn-secondary">Clear Form</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Manage Existing Listings -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Manage Listed Machinery</h3>
+                  <p class="card-subtitle">Edit details or remove listings from the marketplace</p>
+                </div>
+                <span id="manageListCount" class="badge badge-neutral badge-no-dot">0 listed</span>
+              </div>
+              <div id="manageListingsContainer" class="manage-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: MY BOOKINGS
+        ========================================================= -->
+        <section id="view-bookings" class="view" aria-labelledby="bookingsHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="bookingsHeading" class="section-title">Booking Management &amp; History</h2>
+              <p class="section-subtitle">Coordinate field rentals, approve or reject owner requests, and prevent overlapping dates.</p>
+            </div>
+            <button id="openNewBookingBtn" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+              New Booking Request
+            </button>
+          </div>
+
+          <!-- Booking Status Tabs -->
+          <div class="tabs-bar" role="tablist" aria-label="Filter bookings by status">
+            <button class="tab-btn active" data-booking-tab="all" role="tab" aria-selected="true">
+              All <span id="tabCount-all" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-booking-tab="Pending" role="tab" aria-selected="false">
+              Pending <span id="tabCount-Pending" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-booking-tab="Confirmed" role="tab" aria-selected="false">
+              Confirmed <span id="tabCount-Confirmed" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-booking-tab="Completed" role="tab" aria-selected="false">
+              Completed <span id="tabCount-Completed" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" data-booking-tab="Closed" role="tab" aria-selected="false">
+              Rejected &amp; Cancelled <span id="tabCount-Closed" class="tab-count">0</span>
+            </button>
+          </div>
+
+          <!-- Conflict Protection Info Strip -->
+          <div class="info-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span><strong>Automatic Overlap Protection:</strong> TRACTO checks machinery availability windows on submission and re-validates overlapping dates before confirming any booking.</span>
+          </div>
+
+          <!-- Bookings Container -->
+          <div id="bookingsList" class="bookings-list"></div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 8: TRACTO CONNECT — IN-APP MESSAGING
+        ========================================================= -->
+        <section id="view-messages" class="view" aria-labelledby="messagesHeading">
+          <div class="section-header messages-section-header">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <h2 id="messagesHeading" class="section-title">TRACTO Connect</h2>
+                <span class="badge badge-success badge-no-dot">Farmer-to-Farmer Chat</span>
+              </div>
+              <p class="section-subtitle">Coordinate equipment pickup, operator schedules, and booking questions directly with local farmers and owners.</p>
+            </div>
+
+            <div class="chat-persona-bar">
+              <label for="chatPersonaSelect" class="filter-mini-label">Demo User View:</label>
+              <select id="chatPersonaSelect" class="form-select form-select-sm" aria-label="Switch active demo chat user"></select>
+            </div>
+          </div>
+
+          <div class="tool-disclaimer tool-disclaimer-green" style="margin-bottom:16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>LOCAL DEMO MESSAGING — Simulated multi-user chat persisted in LocalStorage (not real cross-device sync). Modular store structured for future Supabase Realtime integration.</span>
+          </div>
+
+          <!-- Two-Pane Chat Shell -->
+          <div id="chatShell" class="chat-shell">
+            <!-- Left Pane: Conversation Inbox -->
+            <aside class="chat-inbox-pane" aria-label="Conversation Inbox">
+              <div class="chat-inbox-header">
+                <div class="chat-inbox-title-row">
+                  <h3>Conversations</h3>
+                  <span id="inboxUnreadPill" class="badge badge-success badge-no-dot">0 unread</span>
+                </div>
+                <div class="search-input-wrap">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="chatInboxSearch" class="form-input form-input-sm" placeholder="Search farmer or machinery..." aria-label="Search conversations" />
+                </div>
+              </div>
+              <div id="chatInboxList" class="chat-inbox-list"></div>
+            </aside>
+
+            <!-- Right Pane: Active Chat Thread -->
+            <div class="chat-thread-pane" aria-label="Active Conversation">
+              <!-- Empty State when no conversation selected -->
+              <div id="chatEmptyThread" class="chat-empty-thread">
+                <div class="empty-state-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h3>Select a conversation</h3>
+                <p>Choose a thread from your inbox or click <strong>Message Owner</strong> on any machinery listing to start chatting.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-nav="browse">Browse Machinery</button>
+              </div>
+
+              <!-- Active Thread View -->
+              <div id="chatActiveThread" class="chat-active-thread" hidden>
+                <!-- Thread Header -->
+                <div class="chat-thread-header">
+                  <div class="chat-thread-user">
+                    <button type="button" id="chatBackToInboxBtn" class="icon-btn mobile-chat-only" aria-label="Back to conversations">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <div id="chatHeaderAvatar" class="profile-avatar profile-avatar-md" aria-hidden="true">SP</div>
+                    <div class="chat-header-meta">
+                      <strong id="chatHeaderName">Owner Name</strong>
+                      <span id="chatHeaderRole">Machinery Owner</span>
+                    </div>
+                  </div>
+                  <div class="chat-header-actions">
+                    <button type="button" id="chatSwapRoleBtn" class="btn btn-secondary btn-xs" title="Switch persona to reply from the other side of this chat">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                      <span id="chatSwapRoleLabel">Switch to Owner</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Machinery & Booking Context Banner -->
+                <div id="chatContextBar" class="chat-context-bar"></div>
+
+                <!-- Scrollable Messages History -->
+                <div id="chatMessagesContainer" class="chat-messages-container" aria-live="polite"></div>
+
+                <!-- Quick Replies & Message Composer -->
+                <div class="chat-composer-wrap">
+                  <div id="chatQuickPrompts" class="chat-quick-prompts"></div>
+                  <form id="chatComposerForm" class="chat-composer-form">
+                    <input type="text" id="chatMessageInput" class="form-input chat-message-input" placeholder="Write a message about availability, operator, or field timing..." autocomplete="off" />
+                    <button type="submit" id="chatSendBtn" class="btn btn-primary">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                      Send
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 5: PRICING & SCHEDULING
+        ========================================================= -->
+        <section id="view-pricing" class="view" aria-labelledby="pricingHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="pricingHeading" class="section-title">Smart Pricing &amp; Weather Scheduling</h2>
+              <p class="section-subtitle">Interactive demand-based pricing estimator and illustrative field scheduling helper.</p>
+            </div>
+          </div>
+
+          <div class="tools-grid">
+            <!-- SMART PRICING CALCULATOR -->
+            <div class="card tool-card">
+              <div class="tool-disclaimer tool-disclaimer-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+                <span>ILLUSTRATIVE PRICING MODEL — DEMONSTRATION ONLY (NOT ACTUAL MARKET PRICING)</span>
+              </div>
+
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Demand-Based Pricing Calculator</h3>
+                  <p class="card-subtitle">See how seasonal demand adjusts daily rental rates for any listed machine.</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pricingMachineSelect" class="form-label">Select Machinery</label>
+                  <select id="pricingMachineSelect" class="form-select"></select>
+                </div>
+                <div class="form-group">
+                  <label for="pricingDaysInput" class="form-label">Rental Duration (Days)</label>
+                  <input type="number" id="pricingDaysInput" class="form-input" value="1" min="1" max="30" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Select Demand Level</span>
+                <div class="demand-grid" id="demandSelector">
+                  <button type="button" class="demand-option" data-demand="low" data-pct="-10">
+                    <span class="demand-name">Low Demand</span>
+                    <span class="demand-pct pct-down">-10%</span>
+                    <span class="demand-hint">Off-season surplus</span>
+                  </button>
+                  <button type="button" class="demand-option active" data-demand="normal" data-pct="0">
+                    <span class="demand-name">Normal Demand</span>
+                    <span class="demand-pct pct-flat">0%</span>
+                    <span class="demand-hint">Standard base rate</span>
+                  </button>
+                  <button type="button" class="demand-option" data-demand="high" data-pct="15">
+                    <span class="demand-name">High Demand</span>
+                    <span class="demand-pct pct-up">+15%</span>
+                    <span class="demand-hint">Active sowing week</span>
+                  </button>
+                  <button type="button" class="demand-option" data-demand="peak" data-pct="25">
+                    <span class="demand-name">Peak Season</span>
+                    <span class="demand-pct pct-peak">+25%</span>
+                    <span class="demand-hint">Harvest rush window</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Calculated Pricing Output -->
+              <div class="pricing-result-box">
+                <div class="pricing-result-row">
+                  <span>Base Daily Rate</span>
+                  <strong id="pricingBaseRate">₹0/day</strong>
+                </div>
+                <div class="pricing-result-row">
+                  <span>Demand Adjustment (<span id="pricingDemandLabel">Normal Demand</span>)</span>
+                  <strong id="pricingAdjustment">0% (₹0)</strong>
+                </div>
+                <div class="pricing-divider"></div>
+                <div class="pricing-result-main">
+                  <div>
+                    <span class="pricing-main-label">Final Estimated Daily Price</span>
+                    <span id="pricingMultiDayNote" class="pricing-sub-note">For 1 day: ₹0 total</span>
+                  </div>
+                  <strong id="pricingAdjustedRate" class="pricing-big-number">₹0<span>/day</span></strong>
+                </div>
+              </div>
+
+              <!-- Quick Reference Table -->
+              <div class="tier-table-wrap">
+                <table class="tier-table">
+                  <thead>
+                    <tr>
+                      <th>Demand Level</th>
+                      <th>Adjustment</th>
+                      <th>Adjusted Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pricingComparisonBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- SIMULATED WEATHER & SCHEDULING -->
+            <div class="card tool-card">
+              <div class="tool-disclaimer tool-disclaimer-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <span>SIMULATED WEATHER DATA — NOT A LIVE FORECAST.</span>
+              </div>
+
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Simulated Weather &amp; Field Scheduler</h3>
+                  <p class="card-subtitle">Compare simulated field weather conditions against live machinery availability.</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Select Simulated Weather Condition</span>
+                <div class="weather-selector" id="weatherSelector">
+                  <button type="button" class="weather-btn active" data-weather="clear">
+                    <span class="weather-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+                    </span>
+                    <strong>Clear Weather</strong>
+                  </button>
+                  <button type="button" class="weather-btn" data-weather="light">
+                    <span class="weather-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+                    </span>
+                    <strong>Light Rain</strong>
+                  </button>
+                  <button type="button" class="weather-btn" data-weather="heavy">
+                    <span class="weather-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>
+                    </span>
+                    <strong>Heavy Rain</strong>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Weather Feedback Box -->
+              <div id="weatherFeedbackBox" class="weather-feedback weather-clear">
+                <div class="weather-feedback-header">
+                  <strong id="weatherFeedbackTitle">Clear Weather (Simulated)</strong>
+                  <span id="weatherStatusTag" class="badge badge-success">Suitable</span>
+                </div>
+                <p id="weatherFeedbackMsg">Conditions appear suitable in this demonstration.</p>
+                <small class="weather-footnote">Informational demo message only — not agricultural or meteorological advice.</small>
+              </div>
+
+              <!-- Alternative Date Comparison -->
+              <div class="alt-dates-section">
+                <div class="alt-dates-header">
+                  <h4>Compare Alternative Booking Dates</h4>
+                  <select id="scheduleMachineSelect" class="form-select form-select-sm" aria-label="Select machinery for date comparison"></select>
+                </div>
+                <div class="alt-date-inputs">
+                  <div class="form-group">
+                    <label for="compareDate1" class="filter-mini-label">Primary Date</label>
+                    <input type="date" id="compareDate1" class="form-input form-input-sm" />
+                  </div>
+                  <div class="form-group">
+                    <label for="compareDate2" class="filter-mini-label">Alternative Date A</label>
+                    <input type="date" id="compareDate2" class="form-input form-input-sm" />
+                  </div>
+                  <div class="form-group">
+                    <label for="compareDate3" class="filter-mini-label">Alternative Date B</label>
+                    <input type="date" id="compareDate3" class="form-input form-input-sm" />
+                  </div>
+                </div>
+                <div id="dateComparisonGrid" class="date-comparison-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 6: ADMIN ANALYTICS & OWNER SCHEDULING BOARD
+        ========================================================= -->
+        <section id="view-analytics" class="view" aria-labelledby="analyticsHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="analyticsHeading" class="section-title">Admin Analytics &amp; Scheduling Hub</h2>
+              <p class="section-subtitle">Real-time LocalStorage metrics, equipment distribution, revenue tracking, and conflict management.</p>
+            </div>
+            <span id="analyticsConflictPill" class="badge badge-success">0 Scheduling Conflicts</span>
+          </div>
+
+          <!-- All 7 Dynamically Calculated Admin KPIs -->
+          <div class="stats-grid" aria-label="Fleet and Booking KPIs">
+            <article class="stat-card">
+              <div class="stat-top-row">
+                <span class="stat-label">Total Machinery Listings</span>
+                <div class="stat-icon stat-icon-forest">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/><path d="M16 18h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573"/><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246"/><path d="M4 11V4"/><path d="M7 15h.01"/><path d="M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></svg>
+                </div>
+              </div>
+              <strong id="anTotalMachinery" class="stat-value">0</strong>
+              <span class="stat-meta">Registered equipment</span>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top-row">
+                <span class="stat-label">Currently Available</span>
+                <div class="stat-icon stat-icon-leaf">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+              </div>
+              <strong id="anAvailableMachinery" class="stat-value">0</strong>
+              <span class="stat-meta">Open for booking today</span>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top-row">
+                <span class="stat-label">Pending Requests</span>
+                <div class="stat-icon stat-icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+              </div>
+              <strong id="anPendingBookings" class="stat-value">0</strong>
+              <span class="stat-meta">Awaiting owner decision</span>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top-row">
+                <span class="stat-label">Confirmed Bookings</span>
+                <div class="stat-icon stat-icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                </div>
+              </div>
+              <strong id="anConfirmedBookings" class="stat-value">0</strong>
+              <span class="stat-meta">Scheduled &amp; conflict-checked</span>
+            </article>
+          </div>
+
+          <div class="stats-grid stats-grid-3" aria-label="Completed Bookings and Revenue Value">
+            <article class="stat-card">
+              <div class="stat-top-row">
+                <span class="stat-label">Total Completed Bookings</span>
+                <div class="stat-icon stat-icon-teal">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/></svg>
+                </div>
+              </div>
+              <strong id="statCompletedBookings" class="stat-value">0</strong>
+              <span class="stat-meta">Successfully fulfilled field rentals</span>
+            </article>
+
+            <article class="stat-card stat-card-highlight">
+              <div class="stat-top-row">
+                <span class="stat-label">Estimated Rental Transaction Value</span>
+                <div class="stat-icon stat-icon-forest">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+                </div>
+              </div>
+              <strong id="statEstimatedValue" class="stat-value">₹0</strong>
+              <span class="stat-meta">Pending + Confirmed + Completed</span>
+            </article>
+
+            <article class="stat-card stat-card-highlight">
+              <div class="stat-top-row">
+                <span class="stat-label">Completed Bookings Rental Value</span>
+                <div class="stat-icon stat-icon-leaf">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>
+                </div>
+              </div>
+              <strong id="statCompletedValue" class="stat-value">₹0</strong>
+              <span class="stat-meta">Realized rental revenue generated</span>
+            </article>
+          </div>
+
+          <!-- Visual Charts Row -->
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Machinery by Equipment Type</h3>
+                  <p class="card-subtitle">Fleet share across agricultural categories</p>
+                </div>
+                <span id="analyticsCategorySummary" class="badge badge-neutral badge-no-dot">0 types</span>
+              </div>
+              <div id="categoryDistributionChart" class="bar-chart-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Booking Status Breakdown</h3>
+                  <p class="card-subtitle">Distribution &amp; INR value by status</p>
+                </div>
+                <span id="analyticsTotalBookingsTag" class="badge badge-neutral badge-no-dot">0 total</span>
+              </div>
+              <div class="donut-layout">
+                <div id="bookingDonutChart" class="donut-chart-wrap" aria-label="Booking status donut chart"></div>
+                <div id="bookingStatusLegend" class="donut-legend"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Owner Scheduling & Conflict Management Board -->
+          <div class="card scheduling-hub-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Owner Scheduling &amp; Availability Board</h3>
+                <p class="card-subtitle">Availability windows, operator status, farm locations, and direct Accept/Reject conflict resolution.</p>
+              </div>
+              <div class="scheduling-header-actions">
+                <select id="scheduleBoardFilter" class="form-select form-select-sm" aria-label="Filter scheduling board">
+                  <option value="all">All Machinery</option>
+                  <option value="pending">With Incoming Requests</option>
+                  <option value="conflicts">Conflicts Only</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" data-nav="bookings">Full Bookings &rarr;</button>
+              </div>
+            </div>
+
+            <div id="schedulingConflictBanner" class="conflict-alert-banner" style="display:none;"></div>
+            <div id="schedulingBoardList" class="scheduling-board-list"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 7: PROFILE & ACCOUNT SETTINGS
+        ========================================================= -->
+        <section id="view-profile" class="view" aria-labelledby="profilePageHeading">
+          <div class="section-header">
+            <div>
+              <h2 id="profilePageHeading" class="section-title">Profile &amp; Account Settings</h2>
+              <p class="section-subtitle">Manage your farmer identity, hub location defaults, avatar, and notification preferences.</p>
+            </div>
+            <button type="button" id="profileHeaderEditBtn" class="btn btn-primary" data-profile-tab="edit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+              Edit Profile
+            </button>
+          </div>
+
+          <!-- Profile Sub-Navigation Tabs -->
+          <div class="tabs-bar" role="tablist" aria-label="Profile sections">
+            <button type="button" class="tab-btn active" data-profile-tab="overview" role="tab" aria-selected="true">
+              My Profile
+            </button>
+            <button type="button" class="tab-btn" data-profile-tab="edit" role="tab" aria-selected="false">
+              Edit Profile
+            </button>
+            <button type="button" class="tab-btn" data-profile-tab="settings" role="tab" aria-selected="false">
+              Account Settings
+            </button>
+          </div>
+
+          <!-- TAB 1: MY PROFILE (DISPLAY VIEW) -->
+          <div id="profilePanel-overview" class="profile-panel active">
+            <div class="card profile-hero-card">
+              <div class="profile-hero-banner" aria-hidden="true"></div>
+              <div class="profile-hero-content">
+                <div id="profileDisplayAvatar" class="profile-avatar-xl" aria-hidden="true">RR</div>
+                <div class="profile-hero-text">
+                  <div class="profile-name-row">
+                    <h3 id="profileDisplayName" class="profile-display-name">Ramesh Reddy</h3>
+                    <span id="profileDisplayType" class="badge badge-success badge-no-dot">Farmer &amp; Machinery Owner</span>
+                  </div>
+                  <p id="profileDisplayLocation" class="profile-display-location">Medchal, Medchal-Malkajgiri, Telangana · 501401</p>
+                  <p id="profileDisplayBio" class="profile-display-bio"></p>
+                </div>
+                <div class="profile-hero-cta">
+                  <button type="button" class="btn btn-primary btn-sm" data-profile-tab="edit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+                    Edit Profile
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-profile-tab="settings">Settings</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-overview-grid">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Contact &amp; Personal Details</h3>
+                    <p class="card-subtitle">Default contact information for TRACTO interactions</p>
+                  </div>
+                </div>
+                <div id="profileContactSummary" class="detail-specs-grid"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Location &amp; Farm Details</h3>
+                    <p class="card-subtitle">Used as default location when listing or booking equipment</p>
+                  </div>
+                </div>
+                <div id="profileFarmSummary" class="detail-specs-grid"></div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:18px;">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Preferred Machinery Categories</h3>
+                  <p class="card-subtitle">Equipment types most relevant to your agricultural operations</p>
+                </div>
+              </div>
+              <div id="profilePreferredCategories" class="preferred-cats-list"></div>
+            </div>
+
+            <div class="profile-overview-grid" style="margin-top:18px;">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <span class="mono-kicker">MY FLEET</span>
+                    <h3 class="card-title">Machinery Listings</h3>
+                    <p class="card-subtitle">Equipment currently registered in this workspace</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" data-nav="list">Manage &rarr;</button>
+                </div>
+                <div id="profileMachinerySummary" class="profile-activity-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <span class="mono-kicker">HISTORY</span>
+                    <h3 class="card-title">Booking History</h3>
+                    <p class="card-subtitle">Recent rental requests &amp; schedules</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" data-nav="bookings">All Bookings &rarr;</button>
+                </div>
+                <div id="profileBookingsSummary" class="profile-activity-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: EDIT PROFILE FORM -->
+          <div id="profilePanel-edit" class="profile-panel">
+            <form id="profileForm" novalidate>
+              <!-- Avatar Manager Card -->
+              <div class="card profile-section-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Profile Picture &amp; Avatar</h3>
+                    <p class="card-subtitle">Upload an image from your device (automatically resized for browser storage) or use your auto-generated initials avatar.</p>
+                  </div>
+                </div>
+                <div class="avatar-upload-row">
+                  <div id="editAvatarPreview" class="profile-avatar-xl" aria-hidden="true">RR</div>
+                  <div class="avatar-upload-controls">
+                    <div class="avatar-btn-group">
+                      <label for="pAvatarInput" class="btn btn-secondary btn-sm">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                        Upload / Change Photo
+                      </label>
+                      <input type="file" id="pAvatarInput" accept="image/*" class="sr-only" />
+                      <button type="button" id="pRemoveAvatarBtn" class="btn btn-danger-outline btn-sm">Remove Picture</button>
+                    </div>
+                    <p class="field-hint" id="pAvatarStatusHint">Supports JPG, PNG, WebP. Images are compressed locally to keep LocalStorage fast.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Personal Information -->
+              <div class="card profile-section-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Personal Information</h3>
+                    <p class="card-subtitle">Your display identity across TRACTO</p>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="pFullName" class="form-label">Full Name <span class="req">*</span></label>
+                    <input type="text" id="pFullName" class="form-input" placeholder="e.g., Ramesh Reddy" required />
+                    <span class="field-error" id="err-pFullName"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="pEmail" class="form-label">Email Address <span class="req">*</span></label>
+                    <input type="email" id="pEmail" class="form-input" placeholder="e.g., name@example.com" required />
+                    <span class="field-error" id="err-pEmail"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="pPhone" class="form-label">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="pPhone" class="form-input" placeholder="e.g., +91 98480 11223" required />
+                    <span class="field-error" id="err-pPhone"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="pLanguage" class="form-label">Preferred Language <span class="req">*</span></label>
+                    <select id="pLanguage" class="form-select" required>
+                      <option value="English">English</option>
+                      <option value="Telugu">Telugu (తెలుగు)</option>
+                      <option value="Hindi">Hindi (हिन्दी)</option>
+                      <option value="Tamil">Tamil (தமிழ்)</option>
+                      <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+                      <option value="Marathi">Marathi (मराठी)</option>
+                    </select>
+                    <span class="field-error" id="err-pLanguage"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Location Information -->
+              <div class="card profile-section-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Location Information</h3>
+                    <p class="card-subtitle">Default region for new machinery listings and booking requests</p>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="pState" class="form-label">State <span class="req">*</span></label>
+                    <input type="text" id="pState" class="form-input" placeholder="e.g., Telangana" required />
+                    <span class="field-error" id="err-pState"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="pDistrict" class="form-label">District <span class="req">*</span></label>
+                    <input type="text" id="pDistrict" class="form-input" placeholder="e.g., Medchal-Malkajgiri" required />
+                    <span class="field-error" id="err-pDistrict"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="pCityVillage" class="form-label">City / Village <span class="req">*</span></label>
+                    <input type="text" id="pCityVillage" class="form-input" placeholder="e.g., Medchal" required />
+                    <span class="field-error" id="err-pCityVillage"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="pPinCode" class="form-label">PIN Code <span class="req">*</span></label>
+                    <input type="text" id="pPinCode" class="form-input" placeholder="e.g., 501401" maxlength="6" required />
+                    <span class="field-error" id="err-pPinCode"></span>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:12px;">
+                  <label for="pAddress" class="form-label">Full Address <span class="field-hint">(Optional)</span></label>
+                  <input type="text" id="pAddress" class="form-input" placeholder="Street, landmark, or survey plot number" />
+                </div>
+              </div>
+
+              <!-- Farmer & Equipment Information -->
+              <div class="card profile-section-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Farmer &amp; Machinery Information</h3>
+                    <p class="card-subtitle">Customize your marketplace role and preferred equipment categories</p>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="pAccountType" class="form-label">Account Role <span class="req">*</span></label>
+                    <select id="pAccountType" class="form-select" required>
+                      <option value="Farmer">Farmer (Renter)</option>
+                      <option value="Machinery Owner">Machinery Owner</option>
+                      <option value="Both">Both (Farmer &amp; Machinery Owner)</option>
+                    </select>
+                    <span class="field-error" id="err-pAccountType"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="pFarmName" class="form-label">Farm Name <span class="field-hint">(Optional)</span></label>
+                    <input type="text" id="pFarmName" class="form-input" placeholder="e.g., Reddy Heritage Farms" />
+                  </div>
+                  <div class="form-group">
+                    <label for="pPrimaryActivity" class="form-label">Primary Agricultural Activity <span class="req">*</span></label>
+                    <input type="text" id="pPrimaryActivity" class="form-input" placeholder="e.g., Paddy &amp; Cotton Cultivation" required />
+                    <span class="field-error" id="err-pPrimaryActivity"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="pContactMethod" class="form-label">Preferred Contact Method <span class="req">*</span></label>
+                    <select id="pContactMethod" class="form-select" required>
+                      <option value="Phone Call">Phone Call</option>
+                      <option value="WhatsApp (Demo)">WhatsApp (Demo)</option>
+                      <option value="SMS">SMS</option>
+                      <option value="Email">Email</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top:14px;">
+                  <span class="form-label">Preferred Machinery Categories</span>
+                  <div id="pCategoryCheckboxes" class="checkbox-pill-grid">
+                    <label class="checkbox-pill"><input type="checkbox" value="Tractors" /><span>Tractors</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Harvesters" /><span>Harvesters</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Seed Drills" /><span>Seed Drills</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Boom Sprayers" /><span>Boom Sprayers</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Rotavators" /><span>Rotavators</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Cultivators" /><span>Cultivators</span></label>
+                    <label class="checkbox-pill"><input type="checkbox" value="Other Agricultural Equipment" /><span>Other Equipment</span></label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="pBio" class="form-label">Short Bio</label>
+                  <textarea id="pBio" class="form-textarea" rows="3" placeholder="Tell neighboring farmers about your farm, crops, or machinery maintenance standards..."></textarea>
+                </div>
+
+                <label class="sync-owner-checkbox">
+                  <input type="checkbox" id="pSyncExistingListings" />
+                  <span>Also update owner name on my existing machinery listings that match my previous name (leave unchecked to keep past listings intact)</span>
+                </label>
+
+                <div class="form-actions">
+                  <button type="submit" id="saveProfileBtn" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    Save Changes
+                  </button>
+                  <button type="button" id="cancelProfileEditBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 3: ACCOUNT SETTINGS -->
+          <div id="profilePanel-settings" class="profile-panel">
+            <div class="tool-disclaimer tool-disclaimer-amber" style="margin-bottom:18px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span>DEMO ACCOUNT SETTINGS — Password &amp; session actions are simulated UI only. Notification, language, and privacy preferences persist locally in LocalStorage.</span>
+            </div>
+
+            <div class="settings-grid">
+              <!-- Notification Preferences (Functional) -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Notification Preferences</h3>
+                    <p class="card-subtitle">Controls live alerts in your TRACTO notification bell</p>
+                  </div>
+                </div>
+                <div class="toggle-list">
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Incoming Booking Requests</strong>
+                      <span>Show pending booking requests in topbar alerts</span>
+                    </div>
+                    <input type="checkbox" id="setNotifRequests" class="toggle-switch" />
+                  </label>
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Scheduling Conflict Alerts</strong>
+                      <span>Highlight overlapping booking conflicts immediately</span>
+                    </div>
+                    <input type="checkbox" id="setNotifConflicts" class="toggle-switch" />
+                  </label>
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Booking Status Updates</strong>
+                      <span>Track confirmations, completions, and cancellations</span>
+                    </div>
+                    <input type="checkbox" id="setNotifStatus" class="toggle-switch" />
+                  </label>
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Seasonal Demand Pricing Tips</strong>
+                      <span>Show illustrative peak-season pricing reminders</span>
+                    </div>
+                    <input type="checkbox" id="setNotifPricing" class="toggle-switch" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Language & Privacy Preferences -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Language &amp; Privacy</h3>
+                    <p class="card-subtitle">Manage display language and local visibility preferences</p>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="setLanguageSelect" class="form-label">Preferred Language</label>
+                  <select id="setLanguageSelect" class="form-select">
+                    <option value="English">English</option>
+                    <option value="Telugu">Telugu (తెలుగు)</option>
+                    <option value="Hindi">Hindi (हिन्दी)</option>
+                    <option value="Tamil">Tamil (தமிழ்)</option>
+                    <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+                    <option value="Marathi">Marathi (मराठी)</option>
+                  </select>
+                </div>
+
+                <div class="toggle-list" style="margin-top:12px;">
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Show Demo Phone on New Listings</strong>
+                      <span>Pre-fill contact number when publishing equipment</span>
+                    </div>
+                    <input type="checkbox" id="setPrivPhone" class="toggle-switch" />
+                  </label>
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Display Street Address on Profile</strong>
+                      <span>Include optional full address in your profile summary</span>
+                    </div>
+                    <input type="checkbox" id="setPrivAddress" class="toggle-switch" />
+                  </label>
+                  <label class="toggle-row">
+                    <div>
+                      <strong>Nearby Farmer Discovery</strong>
+                      <span>Allow renters in your district to view hub details</span>
+                    </div>
+                    <input type="checkbox" id="setPrivDiscovery" class="toggle-switch" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Demo Change Password -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Change Password <span class="badge badge-neutral badge-no-dot" style="margin-left:6px;">Demo UI Only</span></h3>
+                    <p class="card-subtitle">Simulated security form — no real authentication backend</p>
+                  </div>
+                </div>
+                <form id="demoPasswordForm" novalidate>
+                  <div class="form-group">
+                    <label for="pwdCurrent" class="form-label">Current Password</label>
+                    <input type="password" id="pwdCurrent" class="form-input" placeholder="Enter any demo password" />
+                  </div>
+                  <div class="form-group">
+                    <label for="pwdNew" class="form-label">New Password</label>
+                    <input type="password" id="pwdNew" class="form-input" placeholder="Minimum 6 characters" />
+                  </div>
+                  <div class="form-group">
+                    <label for="pwdConfirm" class="form-label">Confirm New Password</label>
+                    <input type="password" id="pwdConfirm" class="form-input" placeholder="Re-enter new password" />
+                  </div>
+                  <span id="pwdFeedback" class="field-error"></span>
+                  <div class="form-actions" style="margin-top:8px;">
+                    <button type="submit" class="btn btn-secondary btn-sm">Update Password (Demo)</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Account Information & Reset Profile -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Account Information &amp; Reset</h3>
+                    <p class="card-subtitle">Local browser profile details and safe reset controls</p>
+                  </div>
+                </div>
+                <div id="accountMetaGrid" class="detail-specs-grid"></div>
+                <div class="reset-profile-box">
+                  <div>
+                    <strong>Reset Profile Information</strong>
+                    <p>Restores default demo profile details &amp; preferences without affecting machinery listings or bookings.</p>
+                  </div>
+                  <button type="button" id="resetProfileBtn" class="btn btn-danger-outline btn-sm">Reset Profile</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Branded Minimal Footer -->
+        <footer class="app-footer">
+          <div class="footer-brand">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="40" height="40" rx="3" fill="#183C2B"/>
+              <path d="M5 10.5V5H10.5M35 10.5V5H29.5M5 29.5V35H10.5M35 29.5V35H29.5" stroke="#D4A45C" stroke-width="1.5"/>
+              <path d="M10 13.5L17 10.5V15.5L10 18.5V13.5ZM10 21.5L17 18.5V23.5L10 26.5V21.5ZM30 16.5L23 13.5V18.5L30 21.5V16.5ZM30 24.5L23 21.5V26.5L30 29.5V24.5Z" fill="#F8F8F3"/>
+              <rect x="19" y="9.5" width="2" height="21" fill="#D4A45C"/>
+            </svg>
+            <div>
+              <strong>TRACTO // THE FIELD EXCHANGE</strong>
+              <span>The Right Machinery. At the Right Time.</span>
+            </div>
+          </div>
+          <div class="footer-meta">
+            <span>AGRICULTURAL EQUIPMENT CATALOGUE</span>
+            <span>/</span>
+            <span>LOCALSTORAGE EDITION</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: MACHINERY DETAILS
+  ========================================================= -->
+  <div id="machineDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <span id="detailModalCategory" class="badge badge-neutral badge-no-dot">Category</span>
+          <h3 id="detailModalTitle" class="modal-title">Machinery Details</h3>
+        </div>
+        <button class="icon-btn modal-close" data-close-modal="machineDetailModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="machineDetailBody" class="modal-body"></div>
+      <div id="machineDetailFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: BOOKING REQUEST FORM
+  ========================================================= -->
+  <div id="bookingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="bookingModalTitle" class="modal-title">Request Machinery Booking</h3>
+          <p class="modal-subtitle">Select dates and verify your estimated INR cost before sending to the owner.</p>
+        </div>
+        <button class="icon-btn modal-close" data-close-modal="bookingModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <div class="modal-body">
+          <div id="bookingFormAlert" class="form-alert" style="display:none;"></div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bMachine" class="form-label">Selected Machinery <span class="req">*</span></label>
+              <select id="bMachine" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label for="bRenterName" class="form-label">Farmer / Renter Name <span class="req">*</span></label>
+              <input type="text" id="bRenterName" class="form-input" placeholder="e.g., Arjun Rao" required />
+            </div>
+            <div class="form-group">
+              <label for="bFarmLocation" class="form-label">Farm Location <span class="req">*</span></label>
+              <input type="text" id="bFarmLocation" class="form-input" placeholder="e.g., Medchal East Village" required />
+            </div>
+            <div class="form-group">
+              <label for="bOperatorRequired" class="form-label">Operator Required <span class="req">*</span></label>
+              <select id="bOperatorRequired" class="form-select" required>
+                <option value="yes">Yes — Need Operator</option>
+                <option value="no">No — Self Operated</option>
+              </select>
+              <span id="bOperatorHint" class="field-hint"></span>
+            </div>
+            <div class="form-group">
+              <label for="bStartDate" class="form-label">Booking Start Date <span class="req">*</span></label>
+              <input type="date" id="bStartDate" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="bEndDate" class="form-label">Booking End Date <span class="req">*</span></label>
+              <input type="date" id="bEndDate" class="form-input" required />
+            </div>
+          </div>
+
+          <div id="bMachineAvailabilityInfo" class="availability-info-strip"></div>
+
+          <div class="form-group">
+            <label for="bMessage" class="form-label">Optional Message to Owner</label>
+            <textarea id="bMessage" class="form-textarea" rows="2" placeholder="Mention crop type, field size, or preferred pickup/delivery time..."></textarea>
+          </div>
+
+          <!-- Live Cost Summary Box -->
+          <div class="cost-summary-card">
+            <div class="cost-summary-title">Rental Cost Estimate</div>
+            <div class="cost-summary-grid">
+              <div>
+                <span class="cost-label">Machinery</span>
+                <strong id="summaryMachineName">—</strong>
+              </div>
+              <div>
+                <span class="cost-label">Daily Rate</span>
+                <strong id="summaryDailyRate">₹0/day</strong>
+              </div>
+              <div>
+                <span class="cost-label">Duration</span>
+                <strong id="summaryDuration">0 days</strong>
+              </div>
+              <div class="cost-total-cell">
+                <span class="cost-label">Estimated Total</span>
+                <strong id="summaryTotalCost" class="cost-total-value">₹0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="bookingModal">Cancel</button>
+          <button type="submit" id="submitBookingBtn" class="btn btn-primary">
+            Submit Booking Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: BOOKING DETAILS
+  ========================================================= -->
+  <div id="bookingDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bookingDetailTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="bookingDetailTitle" class="modal-title">Booking Details</h3>
+          <p id="bookingDetailId" class="modal-subtitle">ID</p>
+        </div>
+        <button class="icon-btn modal-close" data-close-modal="bookingDetailModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="bookingDetailBody" class="modal-body"></div>
+      <div id="bookingDetailFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: CONFIRMATION DIALOG
+  ========================================================= -->
+  <div id="confirmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle" class="modal-title">Confirm Action</h3>
+        <button class="icon-btn modal-close" data-close-modal="confirmModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" id="confirmModalActionBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: DEMO LOGOUT NOTICE
+  ========================================================= -->
+  <div id="demoLogoutModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="demoLogoutTitle" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-amber badge-no-dot">Demo Session</span>
+          <h3 id="demoLogoutTitle" class="modal-title">Signed Out (Demo Mode)</h3>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message">
+          You have triggered the simulated Log Out flow for prototype demonstration. Your profile, machinery listings, and bookings remain safely stored in browser LocalStorage.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="demoSignInBackBtn" class="btn btn-primary btn-full">Sign Back In as <span id="demoSignInName">Ramesh Reddy</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

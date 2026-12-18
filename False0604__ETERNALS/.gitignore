@@ -1,0 +1,12 @@
+.env
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.db
+eval.png
+*.blend1
+.cache/
+tempo/env/blender/References/characters/
+tempo/env/blender/References/mannequin/*.fbx

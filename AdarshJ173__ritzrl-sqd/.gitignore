@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.pt
+/data/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

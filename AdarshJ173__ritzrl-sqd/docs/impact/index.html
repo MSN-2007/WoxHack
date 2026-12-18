@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why choosing configurations matters | RitzRL-SQD</title>
+<meta name="description" content="Why the cost of choosing electron configurations matters for nitrogen fixation, drug metabolism and quantum-classical chemistry, with each fact cited to its source, and what this project does and does not show.">
+<link rel="canonical" href="https://adarshj173.github.io/ritzrl-sqd/impact/">
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">RitzRL-SQD</a>
+  <nav aria-label="Site">
+    <a href="../">Explorer</a>
+    <a href="../benchmarks/">Benchmarks</a>
+    <a href="./" aria-current="page">Impact</a>
+    <a href="../paper/">Paper</a>
+    <a href="https://github.com/AdarshJ173/ritzrl-sqd">Code</a>
+  </nav>
+</header>
+
+<main class="impact">
+  <section class="intro">
+    <h1>Where strongly correlated electrons decide real chemistry</h1>
+    <p class="lede">When bonds break or metal centres hold several unpaired electrons, the electronic wavefunction spreads over many configurations at once, and approximate methods lose the accuracy that reaction rates depend on. Every number below is quoted from the source linked beside it.</p>
+  </section>
+
+  <section class="cards">
+    <article class="panel fact">
+      <h2>Nitrogen fixation</h2>
+      <p class="big">up to 2%</p>
+      <p>of annual energy production is consumed by the industrial Haber–Bosch process that makes ammonia for fertiliser, while the enzyme nitrogenase splits the same N≡N triple bond at room temperature by a mechanism that is still not known.</p>
+      <p class="src">Reiher, Wiebe, Svore, Wecker and Troyer, <a href="https://arxiv.org/abs/1605.03590">arXiv 1605.03590</a>, appendix H, citing Leigh (2002).</p>
+    </article>
+    <article class="panel fact">
+      <h2>The active site is large</h2>
+      <p class="big">54 orbitals</p>
+      <p>(108 spin orbitals) is the size of the FeMo cofactor model in the same study, far beyond what exact diagonalization can handle.</p>
+      <p class="src"><a href="https://arxiv.org/abs/1605.03590">arXiv 1605.03590</a>.</p>
+    </article>
+    <article class="panel fact">
+      <h2>Drug metabolism</h2>
+      <p class="big">over 70%</p>
+      <p>of drugs are metabolised by just two cytochrome P450 isoforms, CYP3A4 and CYP2D6, and the study finds that the reactive intermediate of the P450 cycle has multiconfigurational character.</p>
+      <p class="src">Goings and co-authors, <a href="https://arxiv.org/abs/2202.01244">arXiv 2202.01244</a>.</p>
+    </article>
+    <article class="panel fact">
+      <h2>Screening is the classical cost</h2>
+      <p class="big">max |H<sub>ki</sub> c<sub>i</sub>|</p>
+      <p>is the heat-bath importance measure. Ranking candidates by their strongest single coupling lets it scan only couplings above a threshold, and the authors report it gives energies very close to the full perturbative measure. For Cr₂ they note that about 97% of matrix elements are at least 10 times smaller than the largest.</p>
+      <p class="src">Holmes, Tubman and Umrigar, <a href="https://arxiv.org/abs/1606.07453">arXiv 1606.07453</a>.</p>
+    </article>
+  </section>
+
+  <section class="method">
+    <h2>What this project shows, and what it does not</h2>
+    <dl class="facts">
+      <div><dt>Shown</dt><dd>On held-out N₂ bond lengths with exact FCI, heat-bath selection inside sample-based quantum diagonalization stays within 1 to 2 mHa of full PT2 screening while screening about 2.5% as many determinants. Natural orbitals built from the samples, with a fresh draw in that basis and heat-bath selection plus an ASCI step, beat PT2 growth on six new N₂ bonds (1.146 against 1.479 mHa at 240 strings, with 22% of its lookups) and on zero-shot HF and CO (0.103 against 0.221 mHa). A no-rotation control with the same shots matched the canonical result. The numbers are on <a href="../benchmarks/">Benchmarks</a>.</dd></div>
+      <div><dt>Not shown</dt><dd>A learned selector that reliably beats classical selection. Three pre-registered tests failed, each in its own way: the first generator lost to plain SQD, the second selector only matched PT2, and the PT2-free proposer lost to equal-cost heat-bath CI on 3 of 5 held-out bonds, worst at 2.4 Å, past its training range. The natural-orbital method did not halve PT2's wall time, and it beat an equal-size classical start on only 2 of 6 N₂ bonds, so it does not show that quantum samples are needed.</dd></div>
+      <div><dt>Scale</dt><dd>The largest system here is N₂ in 16 active orbitals. The systems above need 50 or more, which is beyond exact FCI; there the benchmark would need a labelled approximate reference.</dd></div>
+      <div><dt>Hardware</dt><dd>Tests 1 to 3 and 5 use simulated samples with bit-flip readout noise. Test 4 uses real samples from IBM's ibm_fez processor for N₂, C₂H₄ and CO₂: there, refinement rules beat PT2 growth only at 80 strings, and nothing did at 160 or 240. No result here bears on quantum advantage.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>Facts are quoted from the cited preprints and were checked against their text. Results are from this project's own runs: <a href="https://github.com/AdarshJ173/ritzrl-sqd">code</a>, <a href="https://huggingface.co/datasets/AAJ007/ritzrl-sqd-benchmarks">data</a>.</p>
+</footer>
+</body>
+</html>

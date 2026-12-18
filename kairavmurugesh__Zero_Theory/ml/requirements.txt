@@ -1,0 +1,8 @@
+torch
+torchvision
+torchxrayvision
+grad-cam
+opencv-python-headless
+Pillow
+numpy
+pydicom

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Do Quantum Samples Help Selected Configuration Interaction? A Pre-Registered Benchmark of Learned, Perturbative and Natural-Orbital SQD</title>
+<meta name="description" content="Sample-based quantum diagonalization (SQD) keeps a set of electron configurations drawn from a quantum circuit and diagonalizes the Hamiltonian classically inside it. Which configurations it keeps decides how accurate it is. We ran five tests of how to choose them, each with its pass rule written do">
+<link rel="canonical" href="https://adarshj173.github.io/ritzrl-sqd/paper/">
+<meta name="citation_title" content="When Do Quantum Samples Help Selected Configuration Interaction? A Pre-Registered Benchmark of Learned, Perturbative and Natural-Orbital SQD">
+<meta name="citation_author" content="AdarshJ173">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_pdf_url" content="https://adarshj173.github.io/ritzrl-sqd/paper/ritzrl-sqd-ieee.pdf">
+<meta name="citation_abstract_html_url" content="https://adarshj173.github.io/ritzrl-sqd/paper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When Do Quantum Samples Help Selected Configuration Interaction? A Pre-Registered Benchmark of Learned, Perturbative and Natural-Orbital SQD">
+<meta property="og:description" content="Sample-based quantum diagonalization (SQD) keeps a set of electron configurations drawn from a quantum circuit and diagonalizes the Hamiltonian classically inside it. Which configurations it keeps dec">
+<meta property="og:url" content="https://adarshj173.github.io/ritzrl-sqd/paper/">
+<meta property="og:image" content="https://adarshj173.github.io/ritzrl-sqd/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "When Do Quantum Samples Help Selected Configuration Interaction? A Pre-Registered Benchmark of Learned, Perturbative and Natural-Orbital SQD", "name": "When Do Quantum Samples Help Selected Configuration Interaction? A Pre-Registered Benchmark of Learned, Perturbative and Natural-Orbital SQD", "abstract": "Sample-based quantum diagonalization (SQD) keeps a set of electron configurations drawn from a quantum circuit and diagonalizes the Hamiltonian classically inside it. Which configurations it keeps decides how accurate it is. We ran five tests of how to choose them, each with its pass rule written down before the data existed. Three tests of learned selection on N\u2082/cc-pVDZ (a frozen GRU generator, a GRPO-trained selector and a PT2-free proposer) all failed: an exact-energy oracle sits within about 0.3 mHa of Epstein-Nesbet PT2 at matched size, and the cost saving that exists belongs to heat-bath CI, which screens 2.5% as many determinants as PT2. On real IBM hardware samples for N\u2082, C\u2082H\u2084 and CO\u2082, fixed-size refinement rules beat PT2 growth only at 80 strings; at 160 and 240 strings none did. Changing the orbital basis worked. Natural orbitals built from a reference grown from the samples, a fresh sample draw in that basis, then heat-bath selection with an ASCI step lowered the mean error on six new N\u2082 bond lengths with five independent draws each from 1.479 to 1.146 mHa at 240 strings, using 22% of PT2's lookups; it passed on 6/6, 6/6 and 5/6 bonds at 80, 160 and 240 strings. On zero-shot HF and CO it reached 0.103 against 0.221 mHa. A control that repeats the whole pipeline, with the same 20,000 shots but no rotation, matched the canonical mean error for every selector, so the gain belongs to the basis. The method missed its wall-clock target (0.77 of PT2's wall time on average, against 0.5 required on 4 of 6 bonds), and the quantum samples beat a classical start of equal size on only 2 of 6 N\u2082 bonds. Errors are against full CI in the same active space, with simulated readout noise in the natural-orbital study. Every run, model and figure is released.", "author": {"@type": "Person", "name": "AdarshJ173", "url": "https://github.com/AdarshJ173"}, "datePublished": "2026-12-17", "url": "https://adarshj173.github.io/ritzrl-sqd/paper/", "encoding": {"@type": "MediaObject", "contentUrl": "https://adarshj173.github.io/ritzrl-sqd/paper/ritzrl-sqd-ieee.pdf", "encodingFormat": "application/pdf"}, "isBasedOn": "https://github.com/AdarshJ173/ritzrl-sqd", "keywords": "sample-based quantum diagonalization, selected configuration interaction, heat-bath CI, ASCI, natural orbitals, IBM quantum hardware, reinforcement learning, pre-registration, N2"}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">RitzRL-SQD</a>
+  <nav aria-label="Site"><a href="../">Explorer</a><a href="../benchmarks/">Benchmarks</a><a href="../impact/">Impact</a><a href="./" aria-current="page">Paper</a><a href="https://github.com/AdarshJ173/ritzrl-sqd">Code</a></nav>
+</header>
+<main class="paper">
+  <article>
+    <h1>When Do Quantum Samples Help Selected Configuration Interaction? A Pre-Registered Benchmark of Learned, Perturbative and Natural-Orbital SQD</h1>
+    <p class="muted">AdarshJ173 · December 2026 · <a href="https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION.md">Pre-registration</a> (Tests 1 to 3), <a href="https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION_V4.md">V4</a>, <a href="https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION_V5.md">V5</a></p>
+    <div class="pactions">
+      <a class="pill" href="ritzrl-sqd-ieee.pdf" download>Download PDF</a>
+      <button class="pill" id="copy-bib" type="button">Copy BibTeX</button>
+      <span class="hint" id="copied" aria-live="polite"></span>
+    </div>
+    <h2>Abstract</h2>
+    <p class="abstract">Sample-based quantum diagonalization (SQD) keeps a set of electron configurations drawn from a quantum circuit and diagonalizes the Hamiltonian classically inside it. Which configurations it keeps decides how accurate it is. We ran five tests of how to choose them, each with its pass rule written down before the data existed. Three tests of learned selection on N₂/cc-pVDZ (a frozen GRU generator, a GRPO-trained selector and a PT2-free proposer) all failed: an exact-energy oracle sits within about 0.3 mHa of Epstein-Nesbet PT2 at matched size, and the cost saving that exists belongs to heat-bath CI, which screens 2.5% as many determinants as PT2. On real IBM hardware samples for N₂, C₂H₄ and CO₂, fixed-size refinement rules beat PT2 growth only at 80 strings; at 160 and 240 strings none did. Changing the orbital basis worked. Natural orbitals built from a reference grown from the samples, a fresh sample draw in that basis, then heat-bath selection with an ASCI step lowered the mean error on six new N₂ bond lengths with five independent draws each from 1.479 to 1.146 mHa at 240 strings, using 22% of PT2&#x27;s lookups; it passed on 6/6, 6/6 and 5/6 bonds at 80, 160 and 240 strings. On zero-shot HF and CO it reached 0.103 against 0.221 mHa. A control that repeats the whole pipeline, with the same 20,000 shots but no rotation, matched the canonical mean error for every selector, so the gain belongs to the basis. The method missed its wall-clock target (0.77 of PT2&#x27;s wall time on average, against 0.5 required on 4 of 6 bonds), and the quantum samples beat a classical start of equal size on only 2 of 6 N₂ bonds. Errors are against full CI in the same active space, with simulated readout noise in the natural-orbital study. Every run, model and figure is released.</p>
+    <figure class="pfig"><img src="phase5_n2.png" alt="Test 5: error per new N₂ bond, natural orbitals against PT2 growth and the no-rotation control" loading="lazy"><figcaption>Test 5: error per new N₂ bond, natural orbitals against PT2 growth and the no-rotation control</figcaption></figure>
+<figure class="pfig"><img src="phase5_cost.png" alt="Test 5: error against screening work on the new N₂ bonds, all stages charged" loading="lazy"><figcaption>Test 5: error against screening work on the new N₂ bonds, all stages charged</figcaption></figure>
+<figure class="pfig"><img src="pareto.png" alt="Tests 1 to 3: error against screening work on held-out N₂" loading="lazy"><figcaption>Tests 1 to 3: error against screening work on held-out N₂</figcaption></figure>
+<figure class="pfig"><img src="perbond80.png" alt="Tests 1 to 3: error per held-out N₂ bond at 80 strings" loading="lazy"><figcaption>Tests 1 to 3: error per held-out N₂ bond at 80 strings</figcaption></figure>
+    <h2>Cite</h2>
+    <pre class="bib" id="bib">@misc{adarshj2026ritzrl,
+  title  = {When Do Quantum Samples Help Selected Configuration Interaction? A Pre-Registered Benchmark of Learned, Perturbative and Natural-Orbital SQD},
+  author = {{AdarshJ173}},
+  year   = {2026},
+  note   = {Pre-registered benchmark; code, data and weights released},
+  url    = {https://adarshj173.github.io/ritzrl-sqd/paper/},
+  howpublished = {\url{https://github.com/AdarshJ173/ritzrl-sqd}}
+}</pre>
+  </article>
+</main>
+<script>
+document.getElementById("copy-bib").addEventListener("click", async () => {
+  const t = document.getElementById("bib").textContent, s = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(t); s.textContent = "Copied"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("bib"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); s.textContent = "Selected, press Ctrl+C"; }
+});
+</script>
+</body>
+</html>

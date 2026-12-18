@@ -1,0 +1,1 @@
+"""MoneyTrail FastAPI backend package."""

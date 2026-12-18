@@ -1,0 +1,8 @@
+# RitzRL-SQD
+
+Open index.html offline, or serve the docs directory unchanged on GitHub Pages. The single HTML includes Three.js r170, Inter, the nitrogen meshes, data and PDF. Hosted copies load the two JSON files relative to index.html. Keep their existing structure.
+
+Results use systems keyed by N2, N2_16, H2O, C2H4 or FORMAMIDE. Each system has rs in Å or degrees, exact.fci in Ha, budget, and err keyed by noise (0, 0.02, 0.05) then method, with aligned mHa arrays. For multiple budgets retain the default system and add budgets keyed by string count with complete system records. Optional N2.pareto rows contain method, cost (percent) and error (mHa). Orbitals accepts the repository mesh format or systems keyed as above. Meshes use z-axis bonds from 0 to R in Å. Other geometry meshes must use the same transform. The configuration view uses the original ten nitrogen geometries.
+
+Data and paper from https://github.com/AdarshJ173/ritzrl-sqd at 81941177d22fe403892e78e85bf1ee322ed44869. Nitrogen errors from eval_v0_all and eval_v0_pt2sci, water from matrix_h2o, separate amendment results from a3_n2_80. FCI energies from docs/data/results.json, surfaces from density_n2.json. PySCF RHF/CASCI(10,12) spin weights summed over beta strings in ascending alpha bitmask order. Weights depend on orbital basis. Manuscript compiled from paper/main.tex and scripts/paper_numbers.py with the water table widened to span both columns. The date refers to the repository snapshot.
+Optional source refresh from source/ with Python and Node installed: run npm install three@0.170.0 esbuild then python make.py. No build needed to use the site.

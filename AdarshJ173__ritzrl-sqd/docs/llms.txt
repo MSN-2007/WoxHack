@@ -1,0 +1,26 @@
+# RitzRL-SQD
+
+> Open benchmark of sample-based quantum diagonalization (SQD) on N2/cc-pVDZ CAS(10e,12o) bond breaking, 627,264 determinants, exact FCI at every geometry, readout noise 0-5%. Three pre-registered tests of learned configuration selectors failed. A PT2-free proposer trained by GRPO beat equal-cost heat-bath CI on 2 of 5 held-out N2 bonds (mean 14.93 vs 13.87 mHa). Heat-bath CI screens 2.5% as many determinants as PT2 and is 0.85-1.45 mHa less accurate at 80-240 strings. Frozen weights transferred zero-shot to ethylene and formamide torsions, where heat-bath CI is already within 0.3 mHa of PT2. On real IBM hardware samples (ibm_fez) for N2, C2H4 and CO2, fixed-size refinement beat PT2 growth only at 80 strings, never at 160 or 240. Natural orbitals built from the samples, a fresh draw in that basis and heat-bath selection with an ASCI step beat PT2 growth on six new N2 bonds (1.146 vs 1.479 mHa at 240 strings, 22% of its lookups; passing on 6/6, 6/6, 5/6 bonds at 80/160/240 strings) and on zero-shot HF and CO (0.103 vs 0.221 mHa). A no-rotation control with the same shots matched the canonical result. It missed the wall-clock target, and the quantum samples beat an equal-size classical start on only 2/6 N2 bonds.
+
+By AdarshJ173. A pre-registered empirical study: every number comes from scripts in the repository run on deposited raw results, and every failed test is reported.
+
+## Main pages
+- [Explorer](https://adarshj173.github.io/ritzrl-sqd/): 3D N2 molecule with its correlation density, error vs exact FCI along the bond-breaking curve
+- [Benchmarks](https://adarshj173.github.io/ritzrl-sqd/benchmarks/): error against classical screening work (heat-bath CI, learned rl3, PT2), per-bond results, zero-shot molecules, real IBM hardware runs (Test 4), natural orbitals (Test 5)
+- [Impact](https://adarshj173.github.io/ritzrl-sqd/impact/): why configuration selection matters, with cited sources
+- [Paper](https://adarshj173.github.io/ritzrl-sqd/paper/): IEEE two-column paper, PDF and BibTeX
+- [Full text for language models](https://adarshj173.github.io/ritzrl-sqd/llms-full.txt)
+
+## Code and data
+- [Source code](https://github.com/AdarshJ173/ritzrl-sqd)
+- [Benchmark dataset](https://huggingface.co/datasets/AAJ007/ritzrl-sqd-benchmarks)
+- [Frozen selector and rl3 weights](https://huggingface.co/AAJ007/ritzrl-sqd-selector)
+- [Pre-registration, Tests 1-3](https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION.md), [Test 4](https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION_V4.md), [Test 5](https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION_V5.md)
+
+## Prior work this builds on (not our contributions)
+- SERL, GRPO on SQD subspace energy (arXiv:2612.18880)
+- TGen-SQD, transferable configuration generator (arXiv:2611.16080)
+- Review of ML for SQD (arXiv:2608.05314)
+- Heat-bath configuration interaction (Holmes, Tubman, Umrigar 2016, arXiv:1606.07453)
+- Adaptive sampling CI, ASCI (Tubman et al., arXiv:1603.02686)
+- IBM hardware SQD bitstrings: AlainChance/SQD_Alain (GitHub, Zenodo 10.5281/zenodo.25308584)

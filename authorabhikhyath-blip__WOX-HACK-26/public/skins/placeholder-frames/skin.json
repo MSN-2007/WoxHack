@@ -1,0 +1,62 @@
+{
+  "id": "placeholder-frames",
+  "name": "Frames template (placeholder)",
+  "author": "sample (template)",
+  "mode": "frames",
+  "eyes": false,
+  "ribbon": true,
+  "note": "Per-state frame images. Replace the PNGs, keep the names and anchor. Placeholder art.",
+  "frames": {
+    "fps": 9,
+    "height": 1.5,
+    "anchor": [
+      0.5,
+      0.97
+    ],
+    "states": {
+      "idle": [
+        "idle_0.png",
+        "idle_1.png"
+      ],
+      "run": [
+        "run_0.png",
+        "run_1.png",
+        "run_2.png",
+        "run_3.png"
+      ],
+      "jump": [
+        "jump_0.png"
+      ],
+      "fall": [
+        "fall_0.png"
+      ],
+      "slash": [
+        "slash_0.png",
+        "slash_1.png"
+      ],
+      "dash": [
+        "dash_0.png"
+      ],
+      "hurt": [
+        "hurt_0.png"
+      ],
+      "crouch": [
+        "crouch_0.png"
+      ]
+    }
+  },
+  "npcs": {
+    "vane": {
+      "img": "npc_vane.png",
+      "height": 1.7
+    },
+    "marrow": {
+      "img": "npc_marrow.png",
+      "height": 1.45
+    },
+    "sera": {
+      "img": "npc_sera.png",
+      "height": 1.7
+    }
+  }
+}

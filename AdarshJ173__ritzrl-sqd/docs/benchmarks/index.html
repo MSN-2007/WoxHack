@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmarks: learned, perturbative and natural-orbital selection | RitzRL-SQD</title>
+<meta name="description" content="Five pre-registered tests of configuration selection in sample-based quantum diagonalization: learned selectors, heat-bath CI and PT2 on N2, refinement on real IBM hardware samples, and natural orbitals built from the samples, scored against active-space FCI with screening cost.">
+<link rel="canonical" href="https://adarshj173.github.io/ritzrl-sqd/benchmarks/">
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">RitzRL-SQD</a>
+  <nav aria-label="Site">
+    <a href="../">Explorer</a>
+    <a href="./" aria-current="page">Benchmarks</a>
+    <a href="../impact/">Impact</a>
+    <a href="../paper/">Paper</a>
+    <a href="https://github.com/AdarshJ173/ritzrl-sqd">Code</a>
+  </nav>
+</header>
+
+<main class="bench">
+  <section class="intro">
+    <h1>How much accuracy does each way of choosing configurations buy per unit of classical work?</h1>
+    <p class="lede">Every method grows the same subspace, round by round, and is scored against exact FCI on N₂ bond lengths that were never used for training. Cost is what the classical side pays to choose: determinants screened and seconds spent.</p>
+    <p class="finding" id="finding" aria-live="polite"></p>
+  </section>
+
+  <section aria-label="Accuracy against cost">
+    <div class="bar">
+      <div class="pills" role="radiogroup" aria-label="Bond length" id="bond-pills"></div>
+      <div class="pills" role="radiogroup" aria-label="Cost measure" id="cost-pills"></div>
+    </div>
+    <div class="grid two">
+      <figure class="panel">
+        <figcaption><span id="pareto-title">Error against screening work</span><span class="hint">5% readout noise, mean of 5 seeds, both axes log</span></figcaption>
+        <div class="chart" id="pareto"></div>
+      </figure>
+      <figure class="panel">
+        <figcaption><span id="bond-title">Error per held-out bond length</span><span class="hint">mHa, log scale</span></figcaption>
+        <div class="pills" role="radiogroup" aria-label="Subspace size" id="budget-pills"></div>
+        <div class="chart" id="perbond"></div>
+      </figure>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="zs" id="zeroshot" hidden>
+    <h2>Beyond the training set: more orbitals, other molecules</h2>
+    <p class="muted">The learned proposer was trained on N₂ in 12 orbitals and is used here frozen, with no retraining: on N₂ in 16 orbitals (about 19 million determinants) and on other molecules. Active spaces are frontier windows chosen by orbital energy; the reference is exact FCI in each active space.</p>
+    <div class="grid two" id="zs-grid"></div>
+  </section>
+
+<!--P45-->
+  <section class="tests" id="natural-orbitals">
+    <h2>Test 5: natural orbitals built from the samples</h2>
+    <p class="muted">Grow 80 strings from the samples with PT2, take the natural orbitals of that subspace, rotate the circuit and draw 10,000 fresh shots in the new basis (a second circuit run), then select again. The control repeats the whole pipeline with no rotation, so it has the same 20,000 shots and the same cost. Every stage is charged. Confirmatory set, run once from a frozen commit: six new N₂/cc-pVDZ bond lengths (1.22 to 3.20 Å) and zero-shot HF and CO, five independent draws each, 5% bit-flip readout noise. Errors are against full CI in the same 12-orbital active space; "chemical accuracy" (1.6 mHa) means agreement with that reference, not experiment.</p>
+    <figure class="panel"><figcaption><span>Error per new N₂ bond length</span><span class="hint">confirmatory run, mean and min to max over 5 draws</span></figcaption><img src="phase5_n2.png" alt="Error per N2 bond at 80 and 240 strings: natural-orbital methods sit below PT2 growth at every bond; the no-rotation control lies on the canonical curve." style="width:100%;height:auto"></figure>
+    <p class="finding">Natural orbitals plus heat-bath selection with an ASCI step reached 1.146 mHa against PT2 growth's 1.479 mHa at 240 strings, with 22% of the lookups and 0.77 of the wall time. It passed the pre-registered test on 6/6, 6/6 and 5/6 bonds at 80, 160 and 240 strings (mean paired gain at 240: +0.333 mHa, 95% interval +0.198 to +0.457).</p>
+    <div class="grid two">
+      <div><table class="ledger num"><caption>N₂, 6 new bonds × 5 draws, mean error (mHa) by strings kept</caption><thead><tr><th>Method</th><th>80</th><th>160</th><th>240</th><th>lookups at 240</th><th>seconds at 240</th></tr></thead><tbody>
+<tr><td>Plain SQD</td><td>20.607</td><td>10.138</td><td>7.150</td><td>0</td><td>13.2</td></tr>
+<tr><td>PT2 growth</td><td>11.250</td><td>3.982</td><td>1.479</td><td>12.55M</td><td>31.6</td></tr>
+<tr><td>Heat-bath growth</td><td>13.921</td><td>4.815</td><td>2.435</td><td>319k</td><td>16.4</td></tr>
+<tr><td>Heat-bath + ASCI</td><td>10.162</td><td>3.653</td><td>1.481</td><td>2.31M</td><td>24.1</td></tr>
+<tr><td>Attain (hybrid)</td><td>9.880</td><td>3.595</td><td>1.487</td><td>24.05M</td><td>103.5</td></tr>
+<tr><td>Control (no rotation) + heat-bath + ASCI</td><td>10.170</td><td>3.652</td><td>1.481</td><td>2.37M</td><td>23.1</td></tr>
+<tr><td>Natural orbitals + heat-bath</td><td>12.132</td><td>3.601</td><td>1.593</td><td>383k</td><td>18.6</td></tr>
+<tr><td>Natural orbitals + PT2</td><td>9.309</td><td>2.910</td><td>1.159</td><td>15.05M</td><td>35.2</td></tr>
+<tr class="hl"><td>Natural orbitals + heat-bath + ASCI</td><td>8.133</td><td>2.631</td><td>1.146</td><td>2.81M</td><td>24.4</td></tr>
+</tbody></table></div>
+      <div><table class="ledger num"><caption>HF and CO, never seen before the run (6 geometries × 5 draws)</caption><thead><tr><th>Method</th><th>80</th><th>160</th><th>240</th><th>lookups at 240</th><th>seconds at 240</th></tr></thead><tbody>
+<tr><td>PT2 growth</td><td>4.112</td><td>0.796</td><td>0.221</td><td>8.72M</td><td>17.0</td></tr>
+<tr><td>Heat-bath growth</td><td>5.483</td><td>1.245</td><td>0.706</td><td>289k</td><td>7.6</td></tr>
+<tr><td>Heat-bath + ASCI</td><td>3.930</td><td>0.779</td><td>0.227</td><td>1.49M</td><td>10.5</td></tr>
+<tr><td>Control (no rotation) + heat-bath + ASCI</td><td>3.932</td><td>0.779</td><td>0.227</td><td>1.55M</td><td>11.2</td></tr>
+<tr><td>Natural orbitals + heat-bath</td><td>2.985</td><td>0.659</td><td>0.441</td><td>347k</td><td>10.2</td></tr>
+<tr><td>Natural orbitals + PT2</td><td>2.071</td><td>0.486</td><td>0.098</td><td>10.47M</td><td>21.1</td></tr>
+<tr class="hl"><td>Natural orbitals + heat-bath + ASCI</td><td>1.931</td><td>0.402</td><td>0.103</td><td>1.64M</td><td>12.8</td></tr>
+</tbody></table></div>
+    </div>
+    <figure class="panel"><figcaption><span>Error against screening work, N₂</span><span class="hint">labels give strings kept; all stages charged</span></figcaption><img src="phase5_cost.png" alt="Error against lookups: natural orbitals with heat-bath and ASCI sit below PT2 growth at about a fifth of its lookups." style="width:100%;max-width:640px;height:auto"></figure>
+    <table class="ledger num"><caption>Per N₂ bond at 240 strings (mHa). The last column reruns the natural-orbital method from a classical start of the same size instead of the quantum samples.</caption>
+      <thead><tr><th>Bond (Å)</th><th>PT2 growth</th><th>Natural orbitals + HB + ASCI</th><th>range over draws</th><th>same, classical start</th></tr></thead><tbody>
+<tr><td>1.22</td><td>0.388</td><td>0.314</td><td>0.293 to 0.345</td><td>0.370</td></tr>
+<tr><td>1.52</td><td>0.907</td><td>0.556</td><td>0.550 to 0.578</td><td>0.549</td></tr>
+<tr><td>1.82</td><td>1.904</td><td>1.428</td><td>1.371 to 1.611</td><td>1.663</td></tr>
+<tr><td>2.12</td><td>2.853</td><td>2.466</td><td>2.350 to 2.666</td><td>2.366</td></tr>
+<tr><td>2.48</td><td>2.600</td><td>2.081</td><td>2.030 to 2.258</td><td>2.457</td></tr>
+<tr><td>3.20</td><td>0.221</td><td>0.031</td><td>0.029 to 0.034</td><td>0.090</td></tr>
+      </tbody></table>
+    <h3>What failed</h3>
+    <ul class="muted">
+      <li>Wall clock: natural orbitals plus heat-bath reached half of PT2's wall time within 0.1 mHa on 1/6 N₂ bonds and 0/6 HF/CO geometries (target 4 of 6).</li>
+      <li>Quantum start: the quantum samples beat an equal-size classical start by the pre-registered margin on 2/6 N₂ bonds and 0/6 HF/CO geometries.</li>
+      <li>HF and CO at 240 strings: 2/6 geometries pass, because PT2 is already under 0.1 mHa on every HF geometry. Heat-bath alone on HF/CO: 3.97% of PT2's lookups but +0.220 mHa worse (target 0.2).</li>
+      <li>Attain, a hybrid that targets PT2's error at lower cost: passed on 5/6, 2/6 and 0/6 N₂ bonds, at about twice PT2's lookups at 240 strings.</li>
+      <li>Development numbers (five older N₂ bonds, three seeds) showed a larger gain at 240 strings (+0.497 mHa) than this confirmatory run (+0.333).</li>
+    </ul>
+  </section>
+
+  <section class="tests" id="hardware">
+    <h2>Test 4: refinement on real IBM hardware samples</h2>
+    <p class="muted">Bitstrings from IBM's ibm_fez processor, released in the SQD_Alain repository (MIT, on Zenodo). Hamiltonians rebuilt and checked against the upstream SCF and FCI energies. Seeds are random halves of one hardware draw, so they are correlated. A refinement rule (ASCI keep-top or a swap ranked by PT2, heat-bath or CEN2) passes if it beats PT2 growth by 0.1 mHa on at least 4 of 5 seeds; its cost is added on top of the growth it starts from.</p>
+    <table class="ledger num"><caption>Held-out hardware runs, mean error (mHa) over 5 seeds</caption>
+      <thead><tr><th>Run</th><th>PT2, 80</th><th>best rule, 80</th><th>pass</th><th>PT2, 240</th><th>best rule, 240</th><th>pass</th></tr></thead><tbody>
+<tr><td>N₂ 6-31G, fez</td><td>16.69</td><td>16.21</td><td>3/6</td><td>3.380</td><td>3.378</td><td>0/6</td></tr>
+<tr><td>N₂ 6-31G, fezm</td><td>16.91</td><td>16.22</td><td>5/6</td><td>3.376</td><td>3.375</td><td>0/6</td></tr>
+<tr><td>C₂H₄ STO-6G, fez</td><td>6.31</td><td>5.53</td><td>8/10</td><td>1.058</td><td>1.042</td><td>0/10</td></tr>
+<tr><td>C₂H₄ STO-6G, fezm</td><td>6.28</td><td>5.54</td><td>8/10</td><td>1.058</td><td>1.042</td><td>0/10</td></tr>
+<tr><td>CO₂ STO-6G, fez</td><td>5.47</td><td>4.56</td><td>9/10</td><td>0.388</td><td>0.388</td><td>0/10</td></tr>
+      </tbody></table>
+    <p class="finding">Refinement beats PT2 growth only at 80 strings, and most winning rules add more lookups than PT2 growth itself. At 160 strings 0 rules pass across all runs; at 240 the largest mean gain is 0.016 mHa.</p>
+  </section>
+<!--/P45-->
+
+  <section class="tests">
+    <h2>Pre-registered tests</h2>
+    <p class="muted">Each criterion was committed before the data it judges existed: Tests 1 to 3 in <a href="https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION.md">PREREGISTRATION.md</a>, Tests 4 and 5 in the files linked beside them.</p>
+    <table class="ledger">
+      <thead><tr><th>Test</th><th>Question</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Does a generator trained on Ritz energy drop beat plain SQD on held-out bonds?</td><td><span class="verdict fail">Failed</span></td></tr>
+        <tr><td>2</td><td>Does a learned selector beat PT2 acquisition at 80 strings?</td><td><span class="verdict fail">Failed</span></td></tr>
+        <tr><td>3</td><td>Does a PT2-free learned proposer beat heat-bath CI and come within 0.5 mHa of PT2?</td><td><span class="verdict fail">Failed</span></td></tr>
+        <tr><td>4</td><td>On real IBM hardware samples, does a fixed-size refinement rule beat PT2 growth? (<a href="https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION_V4.md">PREREGISTRATION_V4.md</a>)</td><td><span class="verdict fail">Failed at 160 and 240 strings</span> passes at 80 only</td></tr>
+        <tr><td>5</td><td>Do natural orbitals built from the samples beat PT2 growth on new N₂ bonds at equal string count? (<a href="https://github.com/AdarshJ173/ritzrl-sqd/blob/main/PREREGISTRATION_V5.md">PREREGISTRATION_V5.md</a>)</td><td><span class="verdict pass">Passed</span> 6/6, 6/6, 5/6 bonds; wall-clock and quantum-start targets <span class="verdict fail">failed</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Every number on this page is read from <a href="../data/bench.json">data/bench.json</a> (Tests 1 to 3, built by <code>scripts/export_bench.py</code>) and <a href="../data/phase45.json">data/phase45.json</a> (Tests 4 and 5, built by <code>scripts/build_phase45_site.py</code>) from the run files in <code>results/</code> and the <a href="https://huggingface.co/datasets/AAJ007/ritzrl-sqd-benchmarks">benchmark dataset</a>. Screening work counts the determinants each method evaluates a coupling for when it picks new strings; seconds are wall-clock per run.</p>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="../assets/bench.js"></script>
+</body>
+</html>

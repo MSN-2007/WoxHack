@@ -1,0 +1,42 @@
+# The site is served from main:/docs. UI changes are pushed to the `ui` branch first;
+# this job runs the headless browser gate and only merges into main when it passes.
+name: ui-gate
+on:
+  push:
+    branches: [ui]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ui-gate
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright pillow numpy
+          python -m playwright install --with-deps chromium
+      - name: Run UI gate
+        run: python tests/ui_gate.py --root docs --shot tests/ui_snapshot.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-snapshot
+          path: tests/ui_snapshot*.png
+      - name: Promote to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/ui_snapshot*.png
+          git commit -m "test(ui): gate passed, snapshot for ${GITHUB_SHA::7}" || true
+          git push origin HEAD:ui
+          git fetch origin main
+          git checkout -B main origin/main
+          git merge --no-edit origin/ui
+          git push origin main

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --qs-bg: #f8f9fb;
+  --qs-text: #171717;
+  --qs-muted: #777777;
+  --qs-blue: #4169e1;
+  --qs-purple: #7955e8;
+  --qs-green: #16a36a;
+  --qs-orange: #f59e0b;
+  --qs-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--qs-bg);
+  color: var(--qs-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Liquid Glass / Apple-inspired Glassmorphism */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 10px 35px -10px rgba(15, 23, 42, 0.08),
+    0 2px 8px -2px rgba(65, 105, 225, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.liquid-glass-nav {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 36px -12px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.liquid-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.64) 100%
+  );
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.liquid-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(65, 105, 225, 0.06) 45%,
+    rgba(121, 85, 232, 0.07) 55%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+.liquid-glass-card:hover::before {
+  transform: translateX(100%);
+}
+
+.liquid-glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 20px 44px -14px rgba(65, 105, 225, 0.14),
+    0 4px 12px -4px rgba(121, 85, 232, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.ambient-mesh {
+  background-image:
+    radial-gradient(at 12% 18%, rgba(65, 105, 225, 0.1) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(121, 85, 232, 0.11) 0px, transparent 44%),
+    radial-gradient(at 65% 82%, rgba(22, 163, 106, 0.06) 0px, transparent 42%);
+}
+
+/* React Flow crisp styling */
+.react-flow__attribution {
+  display: none !important;
+}

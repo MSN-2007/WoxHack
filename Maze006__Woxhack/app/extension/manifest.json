@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "STEMSense: equations by ear",
+  "version": "0.2.0",
+  "description": "Explore equations on any web page or browser PDF by ear, keyboard and OCR, or open directly in the main STEMSense workspace.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "contextMenus",
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:5173/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "side_panel": {
+    "default_path": "extension/sidepanel.html"
+  },
+  "action": {
+    "default_title": "STEMSense: explore the equations on this page"
+  },
+  "commands": {
+    "explore-equation": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Explore the equation at the cursor, or the first one in view"
+    },
+    "next-equation": {
+      "suggested_key": {
+        "default": "Alt+Shift+Period"
+      },
+      "description": "Explore the next equation on the page"
+    },
+    "previous-equation": {
+      "suggested_key": {
+        "default": "Alt+Shift+Comma"
+      },
+      "description": "Explore the previous equation on the page"
+    }
+  }
+}

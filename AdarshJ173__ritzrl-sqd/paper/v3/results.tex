@@ -1,0 +1,93 @@
+\section{Results}\label{sec:results}
+
+\subsection{N$_2$ dissociation at 5\% readout noise}
+
+Table~\ref{tab:n2} gives the mean final error over 5 seeds at 80 strings for every bond length; held-out geometries are marked $^\dagger$. Fig.~\ref{fig:pes} shows the same errors along the curve for the noiseless and the noisiest sampler. 1358 of 1358 runs completed.
+
+\begin{table*}[t]\centering\caption{N$_2$ error (mHa) vs.\ exact FCI at 80 strings, 5\% readout noise: mean (s.d.) over 5 seeds. Bold: lowest mean in the row.}\label{tab:n2}
+
+\begin{tabular}{lrrrrrr}\toprule
+
+$r$ (\AA) & Plain SQD & PT2, quantum start & PT2, classical start & PT2, random start & Classical SCI & RitzRL selector\\\midrule
+
+0.90 & 7.83 (0.63) & 1.60 (0.01) & 1.70 (0.00) & 5.83 (0.14) & \textbf{1.59 (0.00)} & 1.61 (0.02)\\
+
+1.00 & 9.35 (0.41) & 2.10 (0.02) & 2.17 (0.00) & 7.29 (0.26) & \textbf{2.07 (0.00)} & 2.09 (0.03)\\
+
+1.15$^\dagger$ & 10.47 (0.30) & 3.57 (0.04) & 3.60 (0.00) & 10.67 (0.58) & \textbf{3.53 (0.00)} & 3.57 (0.04)\\
+
+1.30 & 10.04 (0.37) & 4.68 (0.00) & 4.88 (0.00) & 13.84 (1.35) & \textbf{4.60 (0.00)} & 4.68 (0.00)\\
+
+1.45$^\dagger$ & 11.58 (0.25) & 7.23 (0.00) & 7.59 (0.00) & 18.01 (1.37) & \textbf{7.09 (0.00)} & 7.23 (0.00)\\
+
+1.60 & 14.13 (0.27) & 10.80 (0.20) & \textbf{10.56 (0.00)} & 23.61 (1.23) & 10.81 (0.00) & 10.85 (0.15)\\
+
+1.75$^\dagger$ & 18.28 (0.37) & \textbf{13.41 (0.10)} & 13.91 (0.00) & 27.86 (0.74) & 14.42 (0.00) & 13.43 (0.09)\\
+
+1.90 & 21.52 (0.85) & 15.85 (0.14) & 16.32 (0.00) & 30.86 (0.53) & 21.57 (0.00) & \textbf{15.73 (0.36)}\\
+
+2.05$^\dagger$ & 28.83 (0.42) & \textbf{18.40 (0.13)} & 18.86 (0.00) & 33.62 (0.54) & 22.44 (0.00) & 18.41 (0.16)\\
+
+2.20 & 29.05 (0.68) & 18.47 (0.15) & 19.08 (0.00) & 29.80 (1.55) & \textbf{18.25 (0.00)} & 18.34 (0.19)\\
+
+2.40$^\dagger$ & 41.63 (15.25) & 20.37 (0.35) & 18.79 (0.00) & 27.07 (2.37) & \textbf{15.66 (0.00)} & 20.65 (0.53)\\
+
+2.60 & 25.71 (2.31) & 17.67 (0.71) & 16.09 (0.00) & 22.64 (3.41) & \textbf{12.70 (0.00)} & 17.64 (0.62)\\
+
+2.80 & 29.57 (1.85) & 14.07 (0.11) & 14.25 (0.00) & 19.61 (2.39) & \textbf{9.65 (0.00)} & 13.98 (0.16)\\
+
+3.00 & 49.00 (17.62) & 13.59 (0.10) & 10.09 (0.00) & 19.12 (4.82) & \textbf{6.80 (0.00)} & 13.61 (0.13)\\
+
+\bottomrule\end{tabular}\end{table*}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig_pes.pdf}\caption{N$_2$ error along the dissociation curve at 80 strings (log scale; dashed: chemical accuracy; grey lines: held-out bond lengths). Noise-free classical methods are the same in both panels.}\label{fig:pes}\end{figure*}
+
+\subsection{Pre-registered test}
+
+Table~\ref{tab:test} gives the test. The selector had a lower mean error than PT2 acquisition on \NumWinsPT{} of 5 held-out bond lengths (one-sided sign test $p=\NumSignPT$) and than classical selected CI on \NumWinsSCI{} of 5 ($p=\NumSignSCI$). The test \NumTestVerdict.
+
+\begin{table}[t]\centering\caption{Pre-registered test at 5\% noise, 80 strings: mean error (mHa) over 5 seeds.}\label{tab:test}
+
+\begin{tabular}{lrrrc}\toprule $r$ (\AA) & Selector & PT2 & SCI & lower than both\\\midrule
+
+1.15 & 3.57 & 3.57 & 3.53 & no\\
+
+1.45 & 7.23 & 7.23 & 7.09 & no\\
+
+1.75 & 13.43 & 13.41 & 14.42 & no\\
+
+2.05 & 18.41 & 18.40 & 22.44 & no\\
+
+2.40 & 20.65 & 20.37 & 15.66 & no\\
+
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Does the quantum start help?}
+
+Fig.~\ref{fig:delta} maps the error of classical selected CI minus that of PT2 acquisition from the quantum start; blue means the quantum start was better. Bond lengths where the quantum start was better, by noise level: 0\%: 2/14; 0.5\%: 4/14; 1\%: 5/14; 2\%: 4/14; 3\%: 4/14; 5\%: 4/14.
+
+Against the same PT2 rounds from a classical start (the 40 lowest-diagonal-energy closed-shell strings), the quantum start was better at: 0\%: 6/14 (mean difference +0.33\,mHa); 0.5\%: 9/14 (mean difference -0.23\,mHa); 1\%: 10/14 (mean difference +0.04\,mHa); 2\%: 9/14 (mean difference +0.12\,mHa); 3\%: 10/14 (mean difference +0.25\,mHa); 5\%: 10/14 (mean difference +0.28\,mHa).
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_delta.pdf}\caption{Classical selected CI error minus PT2-acquisition error from the quantum start, N$_2$, 80 strings, seed means.}\label{fig:delta}\end{figure}
+
+\subsection{H$_2$O}
+
+Table~\ref{tab:h2o} repeats the protocol for H$_2$O/6-31G CAS(8e,10o), where 80 strings keep 15\% of the 44{,}100-determinant space. The selector was trained on N$_2$ only.
+
+\begin{table}[t]\centering\caption{H$_2$O error (mHa), 80 strings, 5\% noise, mean over seeds.}\label{tab:h2o}
+
+\setlength{\tabcolsep}{3pt}\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrrr}\toprule $r$ & Plain SQD & PT2 quantum start & PT2 classical start & PT2 random start & Classical SCI & RitzRL selector\\\midrule
+
+0.80 & 0.74 & 0.09 & 0.12 & 0.27 & 0.08 & 0.09\\
+
+0.96 & 1.18 & 0.18 & 0.24 & 0.68 & 0.18 & 0.18\\
+
+1.20 & 1.57 & 0.31 & 0.40 & 1.16 & 0.30 & 0.31\\
+
+1.50 & 3.25 & 0.38 & 0.41 & 1.30 & 0.35 & 0.38\\
+
+1.80 & 4.24 & 0.30 & 0.31 & 1.28 & 0.30 & 0.30\\
+
+2.10 & 4.31 & 0.48 & 0.48 & 1.59 & 0.50 & 0.47\\
+
+\bottomrule\end{tabular}}\end{table}

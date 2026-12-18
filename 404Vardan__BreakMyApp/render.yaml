@@ -1,0 +1,14 @@
+# Render Blueprint: the lab (backend + agent with real Chrome + DemoKart) as one Docker web service.
+# Render builds deploy/Dockerfile itself; nothing to install locally.
+services:
+  - type: web
+    name: breakmyapp-lab
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: BMA_CORS_ORIGINS
+        value: https://break-my-app.vercel.app
