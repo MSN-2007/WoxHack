@@ -1,0 +1,35 @@
+ISSUES / CLEANING REPORT
+=======================
+Original non-empty entries: 289
+Unique valid addresses: 287
+  Woxsen (.edu.in): 279
+  External Gmail: 8
+
+Duplicates removed (2):
+  line 41: Rithvik.konduri_2028@woxsen.edu.in  (same as line 32)
+  line 336: mrithunjagan.s_2029@woxsen.edu.in  (same as line 175)
+
+Typos corrected (3):
+  line 109: vujji.likhith_2029@woxsen.edu in  ->  vujji.likhith_2029@woxsen.edu.in
+  line 170: nitesh.balla_2029@wosen.edu.in  ->  nitesh.balla_2029@woxsen.edu.in
+  line 239: josevibin.j_2028@woxsne.edu.in  ->  josevibin.j_2028@woxsen.edu.in
+
+External Gmail addresses (8) - NOT @woxsen.edu.in:
+  Rushikesh986033@gmail.com
+  sidharthsood303@gmail.com
+  dasurisohanyadav@gmail.com
+  Abhishek02@gmail.com
+  lakshaysethia08@gmail.com
+  saysaboor25@gmail.com
+  sayyedalsaboor48n@gmail.com
+  samanekarsamarth@gmail.com
+
+Unfixable/invalid: 0
+
+Files:
+  C:\Users\sumiy\Downloads\group_members_woxsen_279.txt (279 addresses)
+  C:\Users\sumiy\Downloads\group_members_external_8.txt (8 addresses)
+  C:\Users\sumiy\Downloads\group_members_all_287.txt (287 addresses)
+  C:\Users\sumiy\Downloads\group_members_batch_1_of_3.txt (100 addresses, semicolon-separated)
+  C:\Users\sumiy\Downloads\group_members_batch_2_of_3.txt (100 addresses, semicolon-separated)
+  C:\Users\sumiy\Downloads\group_members_batch_3_of_3.txt (79 addresses, semicolon-separated)

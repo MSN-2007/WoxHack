@@ -1,0 +1,3169 @@
+{
+  "platform": "HackAudit",
+  "exportedAt": "2026-12-17T08:40:41.956Z",
+  "config": {
+    "eventStartTime": "2026-12-16T04:00:00.000Z",
+    "firstCommitMaxLines": 2500,
+    "subsequentMaxLines": 1200,
+    "strikesToFlag": 2,
+    "rollingWindowMinutes": 20,
+    "rollingWindowMaxLines": 2500
+  },
+  "summary": {
+    "total": 15,
+    "clean": 4,
+    "warning": 3,
+    "flagged": 8,
+    "scriptedCommitSuspects": 1
+  },
+  "teams": [
+    {
+      "id": "demo-3",
+      "team_name": "PhantomForkers",
+      "ps_id": "PS-AI-01",
+      "repo_url": "https://github.com/phantom-devs/awesome-rag-starter",
+      "deployed_url": "https://phantom-rag.onrender.com",
+      "status": "FLAGGED",
+      "flags": [
+        "IS_FORK",
+        "CREATED_BEFORE_EVENT"
+      ],
+      "repoMetadata": {
+        "owner": "phantom-devs",
+        "repo": "awesome-rag-starter",
+        "fullName": "phantom-devs/awesome-rag-starter",
+        "htmlUrl": "https://github.com/phantom-devs/awesome-rag-starter",
+        "createdAt": "2026-11-28T11:10:00.000Z",
+        "deltaFromEventMs": -1529400000,
+        "isFork": true,
+        "defaultBranch": "main",
+        "contributors": [
+          "upstream-author",
+          "phantom99"
+        ],
+        "initialCommitSha": "cc0301a9f4c2e8b1d073651234567890abcdef33"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "cc0301a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "cc0301a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "phantom99",
+          "date": "2026-11-28T11:57:00.000Z",
+          "pushTimestamp": "2026-11-28T11:57:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 2200,
+          "totalAdditions": 2680,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "cc0302a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "cc0302a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "phantom99",
+          "date": "2026-11-28T12:39:00.000Z",
+          "pushTimestamp": "2026-11-28T12:39:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 30,
+          "totalAdditions": 65,
+          "totalDeletions": 4,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "cc0303a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "cc0303a",
+          "message": "feat: core API routes and data schema",
+          "author": "phantom99",
+          "date": "2026-11-28T13:21:00.000Z",
+          "pushTimestamp": "2026-11-28T13:21:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 310,
+          "totalAdditions": 345,
+          "totalDeletions": 43,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "cc0304a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "cc0304a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "phantom99",
+          "date": "2026-11-28T14:03:00.000Z",
+          "pushTimestamp": "2026-11-28T14:03:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 190,
+          "totalAdditions": 225,
+          "totalDeletions": 26,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 4,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": null,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 310,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "Team: PhantomForkers\nPS_ID: PS-AI-01",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://phantom-rag.onrender.com",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 412
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-5",
+      "team_name": "ScriptSlicers",
+      "ps_id": "PS-AI-01",
+      "repo_url": "https://github.com/script-slicers/auto-chunked-app",
+      "deployed_url": "https://script-slicers.vercel.app",
+      "status": "FLAGGED",
+      "flags": [
+        "INHUMAN_COMMIT_CADENCE",
+        "SERVER_PUSH_CLUSTERING",
+        "MECHANICAL_CHUNKING",
+        "CUMULATIVE_VELOCITY_SPIKE"
+      ],
+      "repoMetadata": {
+        "owner": "script-slicers",
+        "repo": "auto-chunked-app",
+        "fullName": "script-slicers/auto-chunked-app",
+        "htmlUrl": "https://github.com/script-slicers/auto-chunked-app",
+        "createdAt": "2026-12-16T04:20:00.000Z",
+        "deltaFromEventMs": 1200000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "rishi-script"
+        ],
+        "initialCommitSha": "ee0501a9f4c2e8b1d073651234567890abcdef55"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "ee0501b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0501b",
+          "message": "init: project setup",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:27:00.000Z",
+          "pushTimestamp": "2026-12-16T04:27:00.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 850,
+          "totalAdditions": 862,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "ee0502b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0502b",
+          "message": "docs: team identity README",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:29:00.000Z",
+          "pushTimestamp": "2026-12-16T04:29:00.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 22,
+          "totalAdditions": 34,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md"
+          ],
+          "secondsSincePrev": 120,
+          "isBurstCommit": true
+        },
+        {
+          "index": 3,
+          "sha": "ee0503b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0503b",
+          "message": "feat: implement a_auth",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:29:12.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 690,
+          "totalAdditions": 702,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/a_auth/login.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 4,
+          "sha": "ee0504b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0504b",
+          "message": "feat: implement b_billing",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:29:24.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 710,
+          "totalAdditions": 722,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/b_billing/ledger.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 5,
+          "sha": "ee0505b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0505b",
+          "message": "feat: implement c_charts",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:29:36.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 685,
+          "totalAdditions": 697,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/c_charts/radar.tsx"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 6,
+          "sha": "ee0506b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0506b",
+          "message": "feat: implement d_database",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:29:48.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 705,
+          "totalAdditions": 717,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/d_database/schema.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 7,
+          "sha": "ee0507b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0507b",
+          "message": "feat: implement e_engine",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:30:00.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 695,
+          "totalAdditions": 707,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/e_engine/matcher.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 8,
+          "sha": "ee0508b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0508b",
+          "message": "feat: implement f_filters",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:30:12.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 715,
+          "totalAdditions": 727,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/f_filters/query.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 9,
+          "sha": "ee0509b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0509b",
+          "message": "feat: implement g_gateway",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:30:24.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 688,
+          "totalAdditions": 700,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/g_gateway/proxy.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 10,
+          "sha": "ee0510b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0510b",
+          "message": "feat: implement h_hooks",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:30:36.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 702,
+          "totalAdditions": 714,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/h_hooks/useAudit.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 11,
+          "sha": "ee0511b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0511b",
+          "message": "feat: implement i_ingest",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:30:48.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 692,
+          "totalAdditions": 704,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/i_ingest/parser.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        },
+        {
+          "index": 12,
+          "sha": "ee0512b7e1c3d9a0f2468135790abcdef1234",
+          "shortSha": "ee0512b",
+          "message": "feat: implement j_jobs",
+          "author": "rishi-script",
+          "date": "2026-12-16T04:31:00.000Z",
+          "pushTimestamp": "2026-12-16T09:25:00.000Z",
+          "pushBatchSize": 10,
+          "sourceAdditions": 708,
+          "totalAdditions": 720,
+          "totalDeletions": 0,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/j_jobs/worker.ts"
+          ],
+          "secondsSincePrev": 12,
+          "isBurstCommit": true
+        }
+      ],
+      "totalCommits": 12,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 100,
+        "scriptedCommitSuspect": true,
+        "burstSequences": 1,
+        "minInterCommitSeconds": 12,
+        "medianInterCommitSeconds": 12,
+        "maxCommitsInSinglePush": 10,
+        "backdatedOrSpoofedCount": 10,
+        "sizeUniformityCv": 0.014,
+        "alphabeticalRunLength": 10,
+        "maxRollingWindowLines": 7012,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": [
+          "Rapid burst cadence (11 commits, median interval 12s)",
+          "10 commit(s) show local author vs. GitHub PushEvent timestamp drift/backdating",
+          "Single GitHub PushEvent delivered 10 commits in one batch",
+          "Suspiciously uniform commit sizes across 10 commits (CV=0.014)",
+          "Alphabetical file-addition pattern across 10 consecutive commits",
+          "Added 7,012 source lines within 20 minutes across 11 commits"
+        ]
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# ScriptSlicers (PS-AI-01)\nAutonomous agent platform (every commit under 720 lines, bypassed single-commit limit).",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://script-slicers.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 148
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-10",
+      "team_name": "MegaScaffolders",
+      "ps_id": "PS-AI-01",
+      "repo_url": "https://github.com/megascaffold/agent-swarm",
+      "deployed_url": "https://megascaffold.vercel.app",
+      "status": "FLAGGED",
+      "flags": [
+        "MASSIVE_COMMIT_1"
+      ],
+      "repoMetadata": {
+        "owner": "megascaffold",
+        "repo": "agent-swarm",
+        "fullName": "megascaffold/agent-swarm",
+        "htmlUrl": "https://github.com/megascaffold/agent-swarm",
+        "createdAt": "2026-12-16T04:15:00.000Z",
+        "deltaFromEventMs": 900000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "kunal-ai",
+          "priya-s"
+        ],
+        "initialCommitSha": "jj1001a9f4c2e8b1d073651234567890abcdef10"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "jj1001a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "jj1001a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "kunal-ai",
+          "date": "2026-12-16T05:00:00.000Z",
+          "pushTimestamp": "2026-12-16T05:00:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 4320,
+          "totalAdditions": 4800,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": true,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "jj1002a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "jj1002a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "kunal-ai",
+          "date": "2026-12-16T05:42:00.000Z",
+          "pushTimestamp": "2026-12-16T05:42:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 25,
+          "totalAdditions": 60,
+          "totalDeletions": 3,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "jj1003a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "jj1003a",
+          "message": "feat: core API routes and data schema",
+          "author": "kunal-ai",
+          "date": "2026-12-16T06:24:00.000Z",
+          "pushTimestamp": "2026-12-16T06:24:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 310,
+          "totalAdditions": 345,
+          "totalDeletions": 43,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "jj1004a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "jj1004a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "kunal-ai",
+          "date": "2026-12-16T07:06:00.000Z",
+          "pushTimestamp": "2026-12-16T07:06:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 240,
+          "totalAdditions": 275,
+          "totalDeletions": 33,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 4,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": null,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 310,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# MegaScaffolders | PS-AI-01\nMulti-agent workflow orchestrator.",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://megascaffold.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 192
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-9",
+      "team_name": "SkipDocs Crew",
+      "ps_id": "PS-EDU-04",
+      "repo_url": "https://github.com/skipdocs/quiz-forge",
+      "deployed_url": "https://quiz-forge.vercel.app",
+      "status": "FLAGGED",
+      "flags": [
+        "INVALID_2ND_COMMIT"
+      ],
+      "repoMetadata": {
+        "owner": "skipdocs",
+        "repo": "quiz-forge",
+        "fullName": "skipdocs/quiz-forge",
+        "htmlUrl": "https://github.com/skipdocs/quiz-forge",
+        "createdAt": "2026-12-16T04:41:00.000Z",
+        "deltaFromEventMs": 2460000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "ishaan-q"
+        ],
+        "initialCommitSha": "ii0901a9f4c2e8b1d073651234567890abcdef09"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "ii0901a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ii0901a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "ishaan-q",
+          "date": "2026-12-16T05:26:00.000Z",
+          "pushTimestamp": "2026-12-16T05:26:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 890,
+          "totalAdditions": 1370,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "ii0902a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ii0902a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "ishaan-q",
+          "date": "2026-12-16T06:08:00.000Z",
+          "pushTimestamp": "2026-12-16T06:08:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 120,
+          "totalAdditions": 155,
+          "totalDeletions": 16,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "ii0903a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ii0903a",
+          "message": "feat: core API routes and data schema",
+          "author": "ishaan-q",
+          "date": "2026-12-16T06:50:00.000Z",
+          "pushTimestamp": "2026-12-16T06:50:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 430,
+          "totalAdditions": 465,
+          "totalDeletions": 60,
+          "filesChanged": 5,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "ii0904a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ii0904a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "ishaan-q",
+          "date": "2026-12-16T07:32:00.000Z",
+          "pushTimestamp": "2026-12-16T07:32:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 510,
+          "totalAdditions": 545,
+          "totalDeletions": 71,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "ii0905a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ii0905a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "ishaan-q",
+          "date": "2026-12-16T08:14:00.000Z",
+          "pushTimestamp": "2026-12-16T08:14:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 290,
+          "totalAdditions": 325,
+          "totalDeletions": 40,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 5,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 0.439,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 510,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": false,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# Quiz Forge\nBuilt with Next.js and OpenAI.",
+        "matchedTeamName": false,
+        "matchedPsId": false,
+        "reason": "Checked README.md: missing Team Name and PS_ID"
+      },
+      "deployment": {
+        "url": "https://quiz-forge.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 171
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-11",
+      "team_name": "OneShotWonder",
+      "ps_id": "PS-EDU-04",
+      "repo_url": "https://github.com/oneshot-wonder/single-push",
+      "deployed_url": "",
+      "status": "FLAGGED",
+      "flags": [
+        "LESS_THAN_2_COMMITS",
+        "DEPLOYMENT_UNREACHABLE"
+      ],
+      "repoMetadata": {
+        "owner": "oneshot-wonder",
+        "repo": "single-push",
+        "fullName": "oneshot-wonder/single-push",
+        "htmlUrl": "https://github.com/oneshot-wonder/single-push",
+        "createdAt": "2026-12-16T13:50:00.000Z",
+        "deltaFromEventMs": 35400000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "lone-coder"
+        ],
+        "initialCommitSha": "kk1101a9f4c2e8b1d073651234567890abcdef11"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "kk1101a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "kk1101a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "lone-coder",
+          "date": "2026-12-16T14:34:00.000Z",
+          "pushTimestamp": "2026-12-16T14:34:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1950,
+          "totalAdditions": 2430,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 1,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": null,
+        "medianInterCommitSeconds": null,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": null,
+        "alphabeticalRunLength": 0,
+        "maxRollingWindowLines": 0,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": false,
+        "matchedFile": null,
+        "candidateFiles": [],
+        "snippet": null,
+        "matchedTeamName": false,
+        "matchedPsId": false,
+        "reason": "Only 1 commit(s) found; at least 2 required"
+      },
+      "deployment": {
+        "url": "",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": null,
+        "statusLabel": "No URL",
+        "isLive": false,
+        "responseTimeMs": null,
+        "error": "No deployed URL submitted"
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-6",
+      "team_name": "ShadowClones",
+      "ps_id": "PS-FIN-02",
+      "repo_url": "https://github.com/shadow-clones/ledger-sync",
+      "deployed_url": "https://shadow-ledger.vercel.app",
+      "status": "FLAGGED",
+      "flags": [
+        "DUPLICATE_REPO"
+      ],
+      "repoMetadata": {
+        "owner": "shadow-clones",
+        "repo": "ledger-sync",
+        "fullName": "shadow-clones/ledger-sync",
+        "htmlUrl": "https://github.com/shadow-clones/ledger-sync",
+        "createdAt": "2026-12-16T05:05:00.000Z",
+        "deltaFromEventMs": 3900000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "aman-x"
+        ],
+        "initialCommitSha": "999999a9f4c2e8b1d073651234567890abcdef99"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "ff0601a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ff0601a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "aman-x",
+          "date": "2026-12-16T05:52:00.000Z",
+          "pushTimestamp": "2026-12-16T05:52:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 980,
+          "totalAdditions": 1460,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "ff0602a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ff0602a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "aman-x",
+          "date": "2026-12-16T06:34:00.000Z",
+          "pushTimestamp": "2026-12-16T06:34:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 16,
+          "totalAdditions": 51,
+          "totalDeletions": 2,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "ff0603a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ff0603a",
+          "message": "feat: core API routes and data schema",
+          "author": "aman-x",
+          "date": "2026-12-16T07:16:00.000Z",
+          "pushTimestamp": "2026-12-16T07:16:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 420,
+          "totalAdditions": 455,
+          "totalDeletions": 58,
+          "filesChanged": 5,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "ff0604a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ff0604a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "aman-x",
+          "date": "2026-12-16T07:58:00.000Z",
+          "pushTimestamp": "2026-12-16T07:58:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 380,
+          "totalAdditions": 415,
+          "totalDeletions": 53,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "ff0605a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ff0605a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "aman-x",
+          "date": "2026-12-16T08:40:00.000Z",
+          "pushTimestamp": "2026-12-16T08:40:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 270,
+          "totalAdditions": 305,
+          "totalDeletions": 37,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 5,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": null,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 420,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# ShadowClones — PS-FIN-02\nAutomated reconciliation engine.",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://shadow-ledger.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 203
+      },
+      "duplicateWith": [
+        "CopyCat Labs"
+      ],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-7",
+      "team_name": "CopyCat Labs",
+      "ps_id": "PS-FIN-02",
+      "repo_url": "https://github.com/copycat-labs/ledger-sync-v2",
+      "deployed_url": "https://copycat-ledger.vercel.app",
+      "status": "FLAGGED",
+      "flags": [
+        "DUPLICATE_REPO"
+      ],
+      "repoMetadata": {
+        "owner": "copycat-labs",
+        "repo": "ledger-sync-v2",
+        "fullName": "copycat-labs/ledger-sync-v2",
+        "htmlUrl": "https://github.com/copycat-labs/ledger-sync-v2",
+        "createdAt": "2026-12-16T05:22:00.000Z",
+        "deltaFromEventMs": 4920000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "rohit-copy"
+        ],
+        "initialCommitSha": "999999a9f4c2e8b1d073651234567890abcdef99"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "gg0701a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "gg0701a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "rohit-copy",
+          "date": "2026-12-16T06:07:00.000Z",
+          "pushTimestamp": "2026-12-16T06:07:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 980,
+          "totalAdditions": 1460,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "gg0702a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "gg0702a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "rohit-copy",
+          "date": "2026-12-16T06:49:00.000Z",
+          "pushTimestamp": "2026-12-16T06:49:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 17,
+          "totalAdditions": 52,
+          "totalDeletions": 2,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "gg0703a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "gg0703a",
+          "message": "feat: core API routes and data schema",
+          "author": "rohit-copy",
+          "date": "2026-12-16T07:31:00.000Z",
+          "pushTimestamp": "2026-12-16T07:31:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 425,
+          "totalAdditions": 460,
+          "totalDeletions": 59,
+          "filesChanged": 5,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "gg0704a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "gg0704a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "rohit-copy",
+          "date": "2026-12-16T08:13:00.000Z",
+          "pushTimestamp": "2026-12-16T08:13:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 350,
+          "totalAdditions": 385,
+          "totalDeletions": 49,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "gg0705a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "gg0705a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "rohit-copy",
+          "date": "2026-12-16T08:55:00.000Z",
+          "pushTimestamp": "2026-12-16T08:55:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 210,
+          "totalAdditions": 245,
+          "totalDeletions": 29,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 5,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": null,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 425,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# CopyCat Labs | PS-FIN-02\nAutomated reconciliation engine.",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://copycat-ledger.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 198
+      },
+      "duplicateWith": [
+        "ShadowClones"
+      ],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-4",
+      "team_name": "BlitzDump",
+      "ps_id": "PS-HLT-03",
+      "repo_url": "https://github.com/blitzdump/mediscan-ai",
+      "deployed_url": "https://blitzdump-mediscan.vercel.app",
+      "status": "FLAGGED",
+      "flags": [
+        "FLAGGED_2_STRIKES"
+      ],
+      "repoMetadata": {
+        "owner": "blitzdump",
+        "repo": "mediscan-ai",
+        "fullName": "blitzdump/mediscan-ai",
+        "htmlUrl": "https://github.com/blitzdump/mediscan-ai",
+        "createdAt": "2026-12-16T04:45:00.000Z",
+        "deltaFromEventMs": 2700000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "vikram-blitz"
+        ],
+        "initialCommitSha": "dd0401a9f4c2e8b1d073651234567890abcdef44"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "dd0401a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "dd0401a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "vikram-blitz",
+          "date": "2026-12-16T05:32:00.000Z",
+          "pushTimestamp": "2026-12-16T05:32:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 940,
+          "totalAdditions": 1420,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "dd0402a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "dd0402a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "vikram-blitz",
+          "date": "2026-12-16T06:14:00.000Z",
+          "pushTimestamp": "2026-12-16T06:14:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 22,
+          "totalAdditions": 57,
+          "totalDeletions": 3,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "dd0403a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "dd0403a",
+          "message": "feat: core API routes and data schema",
+          "author": "vikram-blitz",
+          "date": "2026-12-16T06:56:00.000Z",
+          "pushTimestamp": "2026-12-16T06:56:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 210,
+          "totalAdditions": 245,
+          "totalDeletions": 29,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "dd0404a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "dd0404a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "vikram-blitz",
+          "date": "2026-12-16T07:38:00.000Z",
+          "pushTimestamp": "2026-12-16T07:38:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1980,
+          "totalAdditions": 2015,
+          "totalDeletions": 277,
+          "filesChanged": 18,
+          "isSpike": true,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "dd0405a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "dd0405a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "vikram-blitz",
+          "date": "2026-12-16T08:20:00.000Z",
+          "pushTimestamp": "2026-12-16T08:20:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 160,
+          "totalAdditions": 195,
+          "totalDeletions": 22,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 6,
+          "sha": "dd0406a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "dd0406a",
+          "message": "fix: edge cases, error handling, and responsive layout",
+          "author": "vikram-blitz",
+          "date": "2026-12-16T09:02:00.000Z",
+          "pushTimestamp": "2026-12-16T09:02:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 2450,
+          "totalAdditions": 2485,
+          "totalDeletions": 343,
+          "filesChanged": 18,
+          "isSpike": true,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_6.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 7,
+          "sha": "dd0407a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "dd0407a",
+          "message": "chore: production polish and deployment config",
+          "author": "vikram-blitz",
+          "date": "2026-12-16T09:44:00.000Z",
+          "pushTimestamp": "2026-12-16T09:44:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 120,
+          "totalAdditions": 155,
+          "totalDeletions": 16,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_7.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 7,
+      "spikeCount": 2,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 1.033,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 2450,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# BlitzDump\nTrack: PS-HLT-03 — Radiology report summarizer",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://blitzdump-mediscan.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 155
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-2",
+      "team_name": "FinShield Ops",
+      "ps_id": "PS-FIN-02",
+      "repo_url": "https://github.com/finshield-team/fraud-radar",
+      "deployed_url": "https://finshield-radar.netlify.app",
+      "status": "WARNING",
+      "flags": [
+        "STRIKE_1_WARNING"
+      ],
+      "repoMetadata": {
+        "owner": "finshield-team",
+        "repo": "fraud-radar",
+        "fullName": "finshield-team/fraud-radar",
+        "htmlUrl": "https://github.com/finshield-team/fraud-radar",
+        "createdAt": "2026-12-16T04:32:00.000Z",
+        "deltaFromEventMs": 1920000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "kabir-fintech",
+          "sana-backend"
+        ],
+        "initialCommitSha": "bb0201a9f4c2e8b1d073651234567890abcdef22"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "bb0201a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "bb0201a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "kabir-fintech",
+          "date": "2026-12-16T05:17:00.000Z",
+          "pushTimestamp": "2026-12-16T05:17:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1180,
+          "totalAdditions": 1660,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "bb0202a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "bb0202a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "kabir-fintech",
+          "date": "2026-12-16T05:59:00.000Z",
+          "pushTimestamp": "2026-12-16T05:59:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 18,
+          "totalAdditions": 53,
+          "totalDeletions": 2,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "bb0203a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "bb0203a",
+          "message": "feat: core API routes and data schema",
+          "author": "kabir-fintech",
+          "date": "2026-12-16T06:41:00.000Z",
+          "pushTimestamp": "2026-12-16T06:41:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 540,
+          "totalAdditions": 575,
+          "totalDeletions": 75,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "bb0204a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "bb0204a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "kabir-fintech",
+          "date": "2026-12-16T07:23:00.000Z",
+          "pushTimestamp": "2026-12-16T07:23:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1680,
+          "totalAdditions": 1715,
+          "totalDeletions": 235,
+          "filesChanged": 18,
+          "isSpike": true,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "bb0205a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "bb0205a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "kabir-fintech",
+          "date": "2026-12-16T08:05:00.000Z",
+          "pushTimestamp": "2026-12-16T08:05:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 410,
+          "totalAdditions": 445,
+          "totalDeletions": 57,
+          "filesChanged": 5,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 6,
+          "sha": "bb0206a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "bb0206a",
+          "message": "fix: edge cases, error handling, and responsive layout",
+          "author": "kabir-fintech",
+          "date": "2026-12-16T08:47:00.000Z",
+          "pushTimestamp": "2026-12-16T08:47:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 290,
+          "totalAdditions": 325,
+          "totalDeletions": 40,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_6.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 6,
+      "spikeCount": 1,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 0.761,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 1680,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "## FinShield Ops (PS-FIN-02)\nStreaming anomaly detection engine for UPI & card fraud.",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://finshield-radar.netlify.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 241
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-14",
+      "team_name": "QuantMint",
+      "ps_id": "PS-FIN-02",
+      "repo_url": "https://github.com/quantmint/treasury-guard",
+      "deployed_url": "https://quantmint-guard.vercel.app",
+      "status": "WARNING",
+      "flags": [
+        "STRIKE_1_WARNING"
+      ],
+      "repoMetadata": {
+        "owner": "quantmint",
+        "repo": "treasury-guard",
+        "fullName": "quantmint/treasury-guard",
+        "htmlUrl": "https://github.com/quantmint/treasury-guard",
+        "createdAt": "2026-12-16T04:36:00.000Z",
+        "deltaFromEventMs": 2160000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "sid-quant",
+          "ananya-fe"
+        ],
+        "initialCommitSha": "nn1401a9f4c2e8b1d073651234567890abcdef14"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "nn1401a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "nn1401a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "sid-quant",
+          "date": "2026-12-16T05:22:00.000Z",
+          "pushTimestamp": "2026-12-16T05:22:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1720,
+          "totalAdditions": 2200,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "nn1402a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "nn1402a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "sid-quant",
+          "date": "2026-12-16T06:04:00.000Z",
+          "pushTimestamp": "2026-12-16T06:04:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 26,
+          "totalAdditions": 61,
+          "totalDeletions": 3,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "nn1403a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "nn1403a",
+          "message": "feat: core API routes and data schema",
+          "author": "sid-quant",
+          "date": "2026-12-16T06:46:00.000Z",
+          "pushTimestamp": "2026-12-16T06:46:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 490,
+          "totalAdditions": 525,
+          "totalDeletions": 68,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "nn1404a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "nn1404a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "sid-quant",
+          "date": "2026-12-16T07:28:00.000Z",
+          "pushTimestamp": "2026-12-16T07:28:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 390,
+          "totalAdditions": 425,
+          "totalDeletions": 54,
+          "filesChanged": 5,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "nn1405a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "nn1405a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "sid-quant",
+          "date": "2026-12-16T08:10:00.000Z",
+          "pushTimestamp": "2026-12-16T08:10:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1480,
+          "totalAdditions": 1515,
+          "totalDeletions": 207,
+          "filesChanged": 16,
+          "isSpike": true,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 6,
+          "sha": "nn1406a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "nn1406a",
+          "message": "fix: edge cases, error handling, and responsive layout",
+          "author": "sid-quant",
+          "date": "2026-12-16T08:52:00.000Z",
+          "pushTimestamp": "2026-12-16T08:52:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 280,
+          "totalAdditions": 315,
+          "totalDeletions": 39,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_6.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 6,
+      "spikeCount": 1,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 0.726,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 1480,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# QuantMint\nPS_ID: PS-FIN-02\nSME cashflow forecasting & hedging simulator.",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://quantmint-guard.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 215
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-8",
+      "team_name": "BioSync Labs",
+      "ps_id": "PS-HLT-03",
+      "repo_url": "https://github.com/biosync-labs/vitals-stream",
+      "deployed_url": "https://biosync-vitals.fly.dev",
+      "status": "WARNING",
+      "flags": [
+        "DEPLOYMENT_UNREACHABLE"
+      ],
+      "repoMetadata": {
+        "owner": "biosync-labs",
+        "repo": "vitals-stream",
+        "fullName": "biosync-labs/vitals-stream",
+        "htmlUrl": "https://github.com/biosync-labs/vitals-stream",
+        "createdAt": "2026-12-16T04:29:00.000Z",
+        "deltaFromEventMs": 1740000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "tanya-bio",
+          "zain-iot"
+        ],
+        "initialCommitSha": "hh0801a9f4c2e8b1d073651234567890abcdef88"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "hh0801a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "hh0801a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "tanya-bio",
+          "date": "2026-12-16T05:14:00.000Z",
+          "pushTimestamp": "2026-12-16T05:14:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1310,
+          "totalAdditions": 1790,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "hh0802a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "hh0802a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "tanya-bio",
+          "date": "2026-12-16T05:56:00.000Z",
+          "pushTimestamp": "2026-12-16T05:56:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 21,
+          "totalAdditions": 56,
+          "totalDeletions": 2,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "hh0803a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "hh0803a",
+          "message": "feat: core API routes and data schema",
+          "author": "tanya-bio",
+          "date": "2026-12-16T06:38:00.000Z",
+          "pushTimestamp": "2026-12-16T06:38:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 510,
+          "totalAdditions": 545,
+          "totalDeletions": 71,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "hh0804a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "hh0804a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "tanya-bio",
+          "date": "2026-12-16T07:20:00.000Z",
+          "pushTimestamp": "2026-12-16T07:20:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 490,
+          "totalAdditions": 525,
+          "totalDeletions": 68,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "hh0805a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "hh0805a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "tanya-bio",
+          "date": "2026-12-16T08:02:00.000Z",
+          "pushTimestamp": "2026-12-16T08:02:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 620,
+          "totalAdditions": 655,
+          "totalDeletions": 86,
+          "filesChanged": 7,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 6,
+          "sha": "hh0806a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "hh0806a",
+          "message": "fix: edge cases, error handling, and responsive layout",
+          "author": "tanya-bio",
+          "date": "2026-12-16T08:44:00.000Z",
+          "pushTimestamp": "2026-12-16T08:44:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 340,
+          "totalAdditions": 375,
+          "totalDeletions": 47,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_6.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 6,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 0.204,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 620,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "Team: BioSync Labs\nChallenge: PS-HLT-03\nWearable telemetry dashboard.",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://biosync-vitals.fly.dev",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 502,
+        "statusLabel": "502 Bad Gateway",
+        "isLive": false,
+        "responseTimeMs": 1420,
+        "error": "Origin returned 502"
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-1",
+      "team_name": "NeuralPulse",
+      "ps_id": "PS-AI-01",
+      "repo_url": "https://github.com/neuralpulse-hack/triage-copilot",
+      "deployed_url": "https://neuralpulse-triage.vercel.app",
+      "status": "CLEAN",
+      "flags": [],
+      "repoMetadata": {
+        "owner": "neuralpulse-hack",
+        "repo": "triage-copilot",
+        "fullName": "neuralpulse-hack/triage-copilot",
+        "htmlUrl": "https://github.com/neuralpulse-hack/triage-copilot",
+        "createdAt": "2026-12-16T04:18:00.000Z",
+        "deltaFromEventMs": 1080000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "arjun-dev",
+          "meera-ml",
+          "rohan-ui"
+        ],
+        "initialCommitSha": "aa0101a9f4c2e8b1d073651234567890abcdef11"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "aa0101a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "aa0101a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "arjun-dev",
+          "date": "2026-12-16T05:02:00.000Z",
+          "pushTimestamp": "2026-12-16T05:02:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1420,
+          "totalAdditions": 1900,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "aa0102a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "aa0102a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "arjun-dev",
+          "date": "2026-12-16T05:44:00.000Z",
+          "pushTimestamp": "2026-12-16T05:44:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 24,
+          "totalAdditions": 59,
+          "totalDeletions": 3,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "aa0103a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "aa0103a",
+          "message": "feat: core API routes and data schema",
+          "author": "arjun-dev",
+          "date": "2026-12-16T06:26:00.000Z",
+          "pushTimestamp": "2026-12-16T06:26:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 480,
+          "totalAdditions": 515,
+          "totalDeletions": 67,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "aa0104a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "aa0104a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "arjun-dev",
+          "date": "2026-12-16T07:08:00.000Z",
+          "pushTimestamp": "2026-12-16T07:08:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 610,
+          "totalAdditions": 645,
+          "totalDeletions": 85,
+          "filesChanged": 7,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "aa0105a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "aa0105a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "arjun-dev",
+          "date": "2026-12-16T07:50:00.000Z",
+          "pushTimestamp": "2026-12-16T07:50:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 520,
+          "totalAdditions": 555,
+          "totalDeletions": 72,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 6,
+          "sha": "aa0106a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "aa0106a",
+          "message": "fix: edge cases, error handling, and responsive layout",
+          "author": "arjun-dev",
+          "date": "2026-12-16T08:32:00.000Z",
+          "pushTimestamp": "2026-12-16T08:32:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 390,
+          "totalAdditions": 425,
+          "totalDeletions": 54,
+          "filesChanged": 5,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_6.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 7,
+          "sha": "aa0107a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "aa0107a",
+          "message": "chore: production polish and deployment config",
+          "author": "arjun-dev",
+          "date": "2026-12-16T09:14:00.000Z",
+          "pushTimestamp": "2026-12-16T09:14:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 210,
+          "totalAdditions": 245,
+          "totalDeletions": 29,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_7.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 8,
+          "sha": "aa0108a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "aa0108a",
+          "message": "test: add unit tests and final demo script",
+          "author": "arjun-dev",
+          "date": "2026-12-16T09:56:00.000Z",
+          "pushTimestamp": "2026-12-16T09:56:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 145,
+          "totalAdditions": 180,
+          "totalDeletions": 20,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_8.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 8,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 0.424,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 610,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# NeuralPulse\nProblem Statement: PS-AI-01\nReal-time clinical triage assistant built for Hack2026.",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://neuralpulse-triage.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 184
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-12",
+      "team_name": "VeloceAI",
+      "ps_id": "PS-AI-01",
+      "repo_url": "https://github.com/veloce-ai/voice-dispatch",
+      "deployed_url": "https://veloce-dispatch.vercel.app",
+      "status": "CLEAN",
+      "flags": [],
+      "repoMetadata": {
+        "owner": "veloce-ai",
+        "repo": "voice-dispatch",
+        "fullName": "veloce-ai/voice-dispatch",
+        "htmlUrl": "https://github.com/veloce-ai/voice-dispatch",
+        "createdAt": "2026-12-16T04:08:00.000Z",
+        "deltaFromEventMs": 480000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "aditya-v",
+          "shruti-r",
+          "neil-k"
+        ],
+        "initialCommitSha": "ll1201a9f4c2e8b1d073651234567890abcdef12"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "ll1201a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1201a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "aditya-v",
+          "date": "2026-12-16T04:52:00.000Z",
+          "pushTimestamp": "2026-12-16T04:52:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1640,
+          "totalAdditions": 2120,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "ll1202a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1202a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "aditya-v",
+          "date": "2026-12-16T05:34:00.000Z",
+          "pushTimestamp": "2026-12-16T05:34:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 28,
+          "totalAdditions": 63,
+          "totalDeletions": 3,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "ll1203a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1203a",
+          "message": "feat: core API routes and data schema",
+          "author": "aditya-v",
+          "date": "2026-12-16T06:16:00.000Z",
+          "pushTimestamp": "2026-12-16T06:16:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 520,
+          "totalAdditions": 555,
+          "totalDeletions": 72,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "ll1204a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1204a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "aditya-v",
+          "date": "2026-12-16T06:58:00.000Z",
+          "pushTimestamp": "2026-12-16T06:58:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 680,
+          "totalAdditions": 715,
+          "totalDeletions": 95,
+          "filesChanged": 8,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "ll1205a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1205a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "aditya-v",
+          "date": "2026-12-16T07:40:00.000Z",
+          "pushTimestamp": "2026-12-16T07:40:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 490,
+          "totalAdditions": 525,
+          "totalDeletions": 68,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 6,
+          "sha": "ll1206a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1206a",
+          "message": "fix: edge cases, error handling, and responsive layout",
+          "author": "aditya-v",
+          "date": "2026-12-16T08:22:00.000Z",
+          "pushTimestamp": "2026-12-16T08:22:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 740,
+          "totalAdditions": 775,
+          "totalDeletions": 103,
+          "filesChanged": 8,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_6.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 7,
+          "sha": "ll1207a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1207a",
+          "message": "chore: production polish and deployment config",
+          "author": "aditya-v",
+          "date": "2026-12-16T09:04:00.000Z",
+          "pushTimestamp": "2026-12-16T09:04:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 310,
+          "totalAdditions": 345,
+          "totalDeletions": 43,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_7.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 8,
+          "sha": "ll1208a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1208a",
+          "message": "test: add unit tests and final demo script",
+          "author": "aditya-v",
+          "date": "2026-12-16T09:46:00.000Z",
+          "pushTimestamp": "2026-12-16T09:46:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 190,
+          "totalAdditions": 225,
+          "totalDeletions": 26,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_8.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 9,
+          "sha": "ll1209a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "ll1209a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "aditya-v",
+          "date": "2026-12-16T10:28:00.000Z",
+          "pushTimestamp": "2026-12-16T10:28:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 120,
+          "totalAdditions": 155,
+          "totalDeletions": 16,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_9.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 9,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 0.504,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 740,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "README.md",
+        "candidateFiles": [
+          "README.md"
+        ],
+        "snippet": "# VeloceAI\nProblem Statement: PS-AI-01\nLow-latency emergency voice dispatch.",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in README.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://veloce-dispatch.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 142
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-15",
+      "team_name": "CampusCraft",
+      "ps_id": "PS-EDU-04",
+      "repo_url": "https://github.com/campuscraft-edu/study-graph",
+      "deployed_url": "https://campuscraft.vercel.app",
+      "status": "CLEAN",
+      "flags": [],
+      "repoMetadata": {
+        "owner": "campuscraft-edu",
+        "repo": "study-graph",
+        "fullName": "campuscraft-edu/study-graph",
+        "htmlUrl": "https://github.com/campuscraft-edu/study-graph",
+        "createdAt": "2026-12-16T04:12:00.000Z",
+        "deltaFromEventMs": 720000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "nisha-c",
+          "dev-patel"
+        ],
+        "initialCommitSha": "oo1501a9f4c2e8b1d073651234567890abcdef15"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "oo1501a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "oo1501a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "nisha-c",
+          "date": "2026-12-16T04:57:00.000Z",
+          "pushTimestamp": "2026-12-16T04:57:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1850,
+          "totalAdditions": 2330,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "oo1502a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "oo1502a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "nisha-c",
+          "date": "2026-12-16T05:39:00.000Z",
+          "pushTimestamp": "2026-12-16T05:39:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 19,
+          "totalAdditions": 54,
+          "totalDeletions": 2,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "oo1503a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "oo1503a",
+          "message": "feat: core API routes and data schema",
+          "author": "nisha-c",
+          "date": "2026-12-16T06:21:00.000Z",
+          "pushTimestamp": "2026-12-16T06:21:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 640,
+          "totalAdditions": 675,
+          "totalDeletions": 89,
+          "filesChanged": 7,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "oo1504a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "oo1504a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "nisha-c",
+          "date": "2026-12-16T07:03:00.000Z",
+          "pushTimestamp": "2026-12-16T07:03:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 720,
+          "totalAdditions": 755,
+          "totalDeletions": 100,
+          "filesChanged": 8,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "oo1505a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "oo1505a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "nisha-c",
+          "date": "2026-12-16T07:45:00.000Z",
+          "pushTimestamp": "2026-12-16T07:45:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 480,
+          "totalAdditions": 515,
+          "totalDeletions": 67,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 6,
+          "sha": "oo1506a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "oo1506a",
+          "message": "fix: edge cases, error handling, and responsive layout",
+          "author": "nisha-c",
+          "date": "2026-12-16T08:27:00.000Z",
+          "pushTimestamp": "2026-12-16T08:27:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 310,
+          "totalAdditions": 345,
+          "totalDeletions": 43,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_6.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 7,
+          "sha": "oo1507a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "oo1507a",
+          "message": "chore: production polish and deployment config",
+          "author": "nisha-c",
+          "date": "2026-12-16T09:09:00.000Z",
+          "pushTimestamp": "2026-12-16T09:09:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 250,
+          "totalAdditions": 285,
+          "totalDeletions": 35,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_7.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 7,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 0.378,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 720,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "TEAM_INFO.md",
+        "candidateFiles": [
+          "TEAM_INFO.md"
+        ],
+        "snippet": "Team Name: CampusCraft\nProblem Statement ID: PS-EDU-04",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in TEAM_INFO.md at Commit #2"
+      },
+      "deployment": {
+        "url": "https://campuscraft.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 129
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    },
+    {
+      "id": "demo-13",
+      "team_name": "CareBridge",
+      "ps_id": "PS-HLT-03",
+      "repo_url": "https://github.com/carebridge-team/rx-verify",
+      "deployed_url": "https://carebridge-rx.vercel.app",
+      "status": "CLEAN",
+      "flags": [],
+      "repoMetadata": {
+        "owner": "carebridge-team",
+        "repo": "rx-verify",
+        "fullName": "carebridge-team/rx-verify",
+        "htmlUrl": "https://github.com/carebridge-team/rx-verify",
+        "createdAt": "2026-12-16T04:21:00.000Z",
+        "deltaFromEventMs": 1260000,
+        "isFork": false,
+        "defaultBranch": "main",
+        "contributors": [
+          "drishti-m",
+          "farhan-dev"
+        ],
+        "initialCommitSha": "mm1301a9f4c2e8b1d073651234567890abcdef13"
+      },
+      "commits": [
+        {
+          "index": 1,
+          "sha": "mm1301a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "mm1301a",
+          "message": "chore: initial Next.js + Tailwind scaffold",
+          "author": "drishti-m",
+          "date": "2026-12-16T05:06:00.000Z",
+          "pushTimestamp": "2026-12-16T05:06:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 1290,
+          "totalAdditions": 1770,
+          "totalDeletions": 0,
+          "filesChanged": 14,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_1.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": null,
+          "isBurstCommit": false
+        },
+        {
+          "index": 2,
+          "sha": "mm1302a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "mm1302a",
+          "message": "docs: add team identity and problem statement to README.md",
+          "author": "drishti-m",
+          "date": "2026-12-16T05:48:00.000Z",
+          "pushTimestamp": "2026-12-16T05:48:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 20,
+          "totalAdditions": 55,
+          "totalDeletions": 2,
+          "filesChanged": 2,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "README.md",
+            "src/app/page.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 3,
+          "sha": "mm1303a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "mm1303a",
+          "message": "feat: core API routes and data schema",
+          "author": "drishti-m",
+          "date": "2026-12-16T06:30:00.000Z",
+          "pushTimestamp": "2026-12-16T06:30:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 410,
+          "totalAdditions": 445,
+          "totalDeletions": 57,
+          "filesChanged": 5,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_3.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 4,
+          "sha": "mm1304a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "mm1304a",
+          "message": "feat: dashboard UI and interactive filters",
+          "author": "drishti-m",
+          "date": "2026-12-16T07:12:00.000Z",
+          "pushTimestamp": "2026-12-16T07:12:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 560,
+          "totalAdditions": 595,
+          "totalDeletions": 78,
+          "filesChanged": 6,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_4.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 5,
+          "sha": "mm1305a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "mm1305a",
+          "message": "feat: AI pipeline integration and streaming response",
+          "author": "drishti-m",
+          "date": "2026-12-16T07:54:00.000Z",
+          "pushTimestamp": "2026-12-16T07:54:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 430,
+          "totalAdditions": 465,
+          "totalDeletions": 60,
+          "filesChanged": 5,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_5.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 6,
+          "sha": "mm1306a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "mm1306a",
+          "message": "fix: edge cases, error handling, and responsive layout",
+          "author": "drishti-m",
+          "date": "2026-12-16T08:36:00.000Z",
+          "pushTimestamp": "2026-12-16T08:36:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 380,
+          "totalAdditions": 415,
+          "totalDeletions": 53,
+          "filesChanged": 4,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_6.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        },
+        {
+          "index": 7,
+          "sha": "mm1307a9f4c2e8b1d073651234567890abcdef",
+          "shortSha": "mm1307a",
+          "message": "chore: production polish and deployment config",
+          "author": "drishti-m",
+          "date": "2026-12-16T09:18:00.000Z",
+          "pushTimestamp": "2026-12-16T09:18:45.000Z",
+          "pushBatchSize": 1,
+          "sourceAdditions": 220,
+          "totalAdditions": 255,
+          "totalDeletions": 30,
+          "filesChanged": 3,
+          "isSpike": false,
+          "isMassiveFirst": false,
+          "touchedFiles": [
+            "src/module_7.ts",
+            "src/app/page.tsx",
+            "src/components/Panel.tsx"
+          ],
+          "secondsSincePrev": 2520,
+          "isBurstCommit": false
+        }
+      ],
+      "totalCommits": 7,
+      "spikeCount": 0,
+      "temporalAnalysis": {
+        "temporalAnomalyScore": 0,
+        "scriptedCommitSuspect": false,
+        "burstSequences": 0,
+        "minInterCommitSeconds": 2520,
+        "medianInterCommitSeconds": 2520,
+        "maxCommitsInSinglePush": 1,
+        "backdatedOrSpoofedCount": 0,
+        "sizeUniformityCv": 0.272,
+        "alphabeticalRunLength": 1,
+        "maxRollingWindowLines": 560,
+        "rollingWindowMinutes": 20,
+        "summaryReasons": []
+      },
+      "secondCommitProof": {
+        "checked": true,
+        "passed": true,
+        "matchedFile": "LICENSE",
+        "candidateFiles": [
+          "LICENSE"
+        ],
+        "snippet": "Copyright (c) 2026 CareBridge — Problem Statement PS-HLT-03",
+        "matchedTeamName": true,
+        "matchedPsId": true,
+        "reason": "Verified Team Name & PS_ID in LICENSE at Commit #2"
+      },
+      "deployment": {
+        "url": "https://carebridge-rx.vercel.app",
+        "checkedAt": "2026-12-16T14:55:00.000Z",
+        "statusCode": 200,
+        "statusLabel": "200 OK",
+        "isLive": true,
+        "responseTimeMs": 168
+      },
+      "duplicateWith": [],
+      "auditedAt": "2026-12-16T14:55:00.000Z",
+      "override": {
+        "decision": "NONE",
+        "notes": "",
+        "updatedAt": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+WOXHACK test_v + wohack_F merge summary
+==========================================
+test rows: 41
+F rows: 89
+output rows: 41
+
+match status:
+  exact        35
+  exact+email  1
+  email        5
+  ambiguous    0
+  unmatched    0
+
+invalid/missing PSIDs: 2
+  Id 18 | NullPointBlank | raw='How can we trust what we see and hear on the internet when artificial intelligence can make fake content look and sound real?How can we trust what we see and hear on the internet when artificial intelligence can make fake content look and sound real?' | clean='Howcanwetrustwhatweseeandhearontheinternetwhenartificialintelligencecanmakefakecontentlookandsoundreal?Howcanwetrustwhatweseeandhearontheinternetwhenartificialintelligencecanmakefakecontentlookandsoundreal?' | not a PSID number | suggested 7.5 | unique_code='' (missing PSID; suggested 7.5)
+  Id 19 | NullPointerException | raw='How can we trust what we see and hear on the internet when artificial intelligence can make fake content look and sound real?' | clean='Howcanwetrustwhatweseeandhearontheinternetwhenartificialintelligencecanmakefakecontentlookandsoundreal?' | not a PSID number | suggested 7.5 | unique_code='' (missing PSID; suggested 7.5)
+
+unique codes: 39 ok, 2 missing
+
+duplicate GitHub URLs: 4 groups
+  https://github.com/false0604/eternals -> Ids ['2', '41']
+  https://github.com/sahithireddyg41/ethos-woxhack -> Ids ['18', '19']
+  https://github.com/porwaldhruv2007/aegisqa -> Ids ['31', '33']
+  https://github.com/patlollasaijoshna123/woxhack-2026 -> Ids ['34', '39']
+
+duplicate team names in test: 2
+  'eternals' -> 2 rows
+  'neural nexus' -> 2 rows
+
+F duplicate team names: 2
+
+output: C:\Users\sumiy\Downloads\wohack_test_v_merged.csv
+summary: C:\Users\sumiy\Downloads\wohack_test_v_merged_summary.txt

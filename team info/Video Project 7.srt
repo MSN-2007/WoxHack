@@ -1,0 +1,179 @@
+1
+00:00:00,239 --> 00:00:02,719
+a world where AI, automation,
+
+2
+00:00:02,719 --> 00:00:05,399
+robotics and emerging technologies are
+
+3
+00:00:05,399 --> 00:00:08,239
+rapidly changing. How we work and
+
+4
+00:00:08,239 --> 00:00:10,639
+solve problems. According to the World
+
+5
+00:00:10,639 --> 00:00:13,289
+Forum. 39% of
+
+6
+00:00:13,289 --> 00:00:15,449
+work core skills are expected to be
+
+7
+00:00:15,449 --> 00:00:18,129
+changed by 2030, while
+
+8
+00:00:18,104 --> 00:00:20,944
+are we learning how to apply
+
+9
+00:00:20,944 --> 00:00:23,904
+what we know?Access to information
+
+10
+00:00:23,904 --> 00:00:26,024
+is no longer the only challenge. The
+
+11
+00:00:26,024 --> 00:00:28,784
+greatest challenge is knowing how to use
+
+12
+00:00:28,784 --> 00:00:31,704
+information, connect concepts, and
+
+13
+00:00:31,704 --> 00:00:33,384
+get effective solutions.
+
+14
+00:00:33,944 --> 00:00:35,624
+Introducing DoIT.
+
+15
+00:00:35,985 --> 00:00:38,505
+myself Mohammad Sufyan Nawit from AIML
+
+16
+00:00:38,505 --> 00:00:41,105
+Rhinos presenting DoIT. DoIT is an AI
+
+17
+00:00:41,105 --> 00:00:43,505
+assistant problem first learning platform
+
+18
+00:00:43,665 --> 00:00:46,385
+that turns real world challenges into
+
+19
+00:00:46,385 --> 00:00:47,985
+learning opportunities.
+
+20
+00:00:48,682 --> 00:00:51,442
+of DoIT?The users select real
+
+21
+00:00:51,442 --> 00:00:53,992
+world problem or concept. Think
+
+22
+00:00:53,992 --> 00:00:56,472
+independently, explain what did they
+
+23
+00:00:56,552 --> 00:00:57,440
+understand, attempt
+
+24
+00:00:58,512 --> 00:01:01,392
+Connect concepts. Our AI chatbot will
+
+25
+00:01:01,392 --> 00:01:03,632
+identify relevant concepts, common
+
+26
+00:01:03,632 --> 00:01:06,112
+factors, and underlying principles. Build
+
+27
+00:01:06,112 --> 00:01:08,752
+and test. Users apply this understanding
+
+28
+00:01:08,752 --> 00:01:10,912
+through experiment, simulation, coding,
+
+29
+00:01:10,912 --> 00:01:13,152
+or practical learning. Evaluate and
+
+30
+00:01:13,152 --> 00:01:15,832
+improve. Our chatbot will understand
+
+31
+00:01:15,832 --> 00:01:18,512
+what worked, what failed, what
+
+32
+00:01:18,512 --> 00:01:21,192
+assumptions made, and what might be the
+
+33
+00:01:21,192 --> 00:01:21,512
+solution.
+
+34
+00:01:23,034 --> 00:01:25,754
+The main feature is it does not simply
+
+35
+00:01:25,754 --> 00:01:27,794
+gives answer. It questions your
+
+36
+00:01:27,794 --> 00:01:29,994
+reasoning, challenges, assumption and
+
+37
+00:01:29,994 --> 00:01:32,954
+identifies gaps in understanding. Our
+
+38
+00:01:32,954 --> 00:01:35,274
+vision is to make problem
+
+39
+00:01:35,274 --> 00:01:37,914
+solution in natural part of
+
+40
+00:01:37,914 --> 00:01:40,794
+learning accessible to anyone regardless
+
+41
+00:01:40,794 --> 00:01:41,999
+of their background and
+
+42
+00:01:42,454 --> 00:01:44,614
+is not just about what
+
+43
+00:01:45,334 --> 00:01:48,294
+it is about what you can do with what
+
+44
+00:01:49,139 --> 00:01:51,539
+in Voxen University and get feedbacks.
+
+45
+00:01:51,859 --> 00:01:52,339
+Thank you.

@@ -1,0 +1,58 @@
+2026-12-17 05:35:44	START		remaining=3 limit=3 done=243
+2026-12-17 05:35:56	FAILED	sufiyan.mohd_2029@woxsen.edu.in	no add button url=https://outlook.cloud.microsoft/groups/0/?deeplink=mail%2F0%2F%3Fnlp%3D0
+2026-12-17 05:36:06	FAILED	samhitha.sandi_2028@woxsen.edu.in	no add button url=https://outlook.cloud.microsoft/groups/0/home?deeplink=mail%2F0%2F%3Fnlp%3D0
+2026-12-17 05:36:17	FAILED	vidhathreya.gande_2029@woxsen.edu.in	no add button url=https://outlook.cloud.microsoft/groups/0/home?deeplink=mail%2F0%2F%3Fnlp%3D0
+2026-12-17 05:36:28	DONE		success=0 skipped=0 failed=3 total=3
+2026-12-17 05:37:42	START		remaining=3 limit=3 done=243
+2026-12-17 05:39:07	START		remaining=3 limit=3 done=243
+2026-12-17 05:39:46	START		remaining=3 limit=3 done=243
+2026-12-17 05:41:46	FAILED	sufiyan.mohd_2029@woxsen.edu.in	cdp error: Connection timed out
+2026-12-17 05:45:26	START		remaining=3 limit=3 done=243
+2026-12-17 05:45:57	FAILED	sufiyan.mohd_2029@woxsen.edu.in	cdp error: Connection timed out
+2026-12-17 05:46:28	FAILED	samhitha.sandi_2028@woxsen.edu.in	cdp error: Connection timed out
+2026-12-17 05:46:59	FAILED	vidhathreya.gande_2029@woxsen.edu.in	cdp error: Connection timed out
+2026-12-17 05:47:00	DONE		success=0 skipped=0 failed=3 total=3
+2026-12-17 05:48:16	START		remaining=3 limit=3 done=243
+2026-12-17 05:48:25	SUCCESS	sufiyan.mohd_2029@woxsen.edu.in	added
+2026-12-17 05:48:38	SUCCESS	samhitha.sandi_2028@woxsen.edu.in	added
+2026-12-17 05:49:09	FAILED	vidhathreya.gande_2029@woxsen.edu.in	cdp error: Connection timed out
+2026-12-17 05:49:10	DONE		success=2 skipped=0 failed=1 total=3
+2026-12-17 05:50:05	START		remaining=34 limit=0 done=245
+2026-12-17 05:51:42	FAILED	vidhathreya.gande_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 05:53:19	FAILED	maydhaansh.nanda_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 05:54:56	FAILED	vennela.linga_2028@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 05:56:33	FAILED	kushal.ksaireddy_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 05:58:11	FAILED	sathvik.m_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 05:59:48	FAILED	krishna.nallamilli_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:01:25	FAILED	puneeth.sailesh_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:03:02	FAILED	vaishnavi.reddy_2028@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:04:39	FAILED	jashwanth.sappidi_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:06:16	FAILED	shailesh.charan_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:07:53	FAILED	sairam.reddy_2028@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:09:30	FAILED	rishit.sogani_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:11:08	FAILED	akshaya.m_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:12:45	FAILED	vishnu.mirapa_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:14:22	FAILED	hariprasad.reddy_2028@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:15:59	FAILED	vishvapal.baddam_2028@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:17:36	FAILED	kasi.reddy_2028@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:19:13	FAILED	kashvi.sahoo_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:20:51	FAILED	hanish.puvvada_2028@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:22:28	FAILED	siddhesh.jaiswal_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:24:05	FAILED	rithvikesh.tata_2027@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:25:42	FAILED	prajvesh.k_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:27:19	FAILED	jeshwanth.reddy_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:28:56	FAILED	thohitha.b_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:30:34	FAILED	sruti.sirigiri_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:32:11	FAILED	rahul.a_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:33:48	FAILED	suhas_2028@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:35:25	FAILED	siriraaga.p_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:37:03	FAILED	shivaganesh.k_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:38:40	FAILED	nabiha.fatima_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:40:17	FAILED	ramkoushik.g_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:41:54	FAILED	saatvik.l_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:43:32	FAILED	siddeshwar.k_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:45:09	FAILED	rohit.j_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:45:10	DONE		success=0 skipped=0 failed=34 total=34
+2026-12-17 06:48:40	START		remaining=3 limit=3 done=245
+2026-12-17 06:50:21	FAILED	vidhathreya.gande_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out
+2026-12-17 06:51:59	FAILED	maydhaansh.nanda_2029@woxsen.edu.in	attempt 3 cdp error: Connection timed out

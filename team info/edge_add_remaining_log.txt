@@ -1,0 +1,271 @@
+2026-12-17 03:37:54	START		remaining=3 limit=3 done=160
+2026-12-17 03:38:21	SUCCESS	bodapudi.hema_2028@woxsen.edu.in	added
+2026-12-17 03:38:48	FAILED	sharanya.m_2029@woxsen.edu.in	no success message
+2026-12-17 03:39:36	FAILED	mithesh.k_2029@woxsen.edu.in	no suggestion (options=1)
+2026-12-17 03:39:37	DONE		success=1 failed=2 total=3
+2026-12-17 03:40:14	START		remaining=3 limit=3 done=161
+2026-12-17 03:40:50	FAILED	sharanya.m_2029@woxsen.edu.in	no suggestion (options=1)
+2026-12-17 03:41:35	FAILED	mithesh.k_2029@woxsen.edu.in	no suggestion (options=1)
+2026-12-17 03:42:26	FAILED	shivam.mishra_2029@woxsen.edu.in	no suggestion (options=1)
+2026-12-17 03:42:39	DONE		success=0 failed=3 total=3
+2026-12-17 03:44:22	START		remaining=3 limit=3 done=161
+2026-12-17 03:44:31	SKIP	sharanya.m_2029@woxsen.edu.in	guest/unresolved
+2026-12-17 03:44:39	SUCCESS	mithesh.k_2029@woxsen.edu.in	added
+2026-12-17 03:44:46	SUCCESS	shivam.mishra_2029@woxsen.edu.in	added
+2026-12-17 03:44:47	DONE		success=2 skipped=1 failed=0 total=3
+2026-12-17 03:45:06	START		remaining=115 limit=0 done=164
+2026-12-17 03:45:19	SUCCESS	mohak.gupta_2029@woxsen.edu.in	added
+2026-12-17 03:45:26	SUCCESS	mrithunjagan.s_2029@woxsen.edu.in	added
+2026-12-17 03:45:30	SKIP	samyuktha.g@woxsen.edu.in	guest/unresolved
+2026-12-17 03:45:37	SUCCESS	daiwik.g_2029@woxsen.edu.in	added
+2026-12-17 03:45:44	SUCCESS	varun.g_2029@woxsen.edu.in	added
+2026-12-17 03:45:52	SUCCESS	aaryan.kumar_2028@woxsen.edu.in	added
+2026-12-17 03:45:59	SUCCESS	shriansh.singh_2029@woxsen.edu.in	added
+2026-12-17 03:46:06	SUCCESS	shreyash.singh_2029@woxsen.edu.in	added
+2026-12-17 03:46:13	SUCCESS	mohammed.saifuddin_2028@woxsen.edu.in	added
+2026-12-17 03:46:20	SUCCESS	yash.raj_2029@woxsen.edu.in	added
+2026-12-17 03:46:27	SUCCESS	yasheswar.k_2029@woxsen.edu.in	added
+2026-12-17 03:46:34	SUCCESS	sampriti.pal_2029@woxsen.edu.in	added
+2026-12-17 03:46:41	SUCCESS	gautamprasad.vattikutti_2028@woxsen.edu.in	added
+2026-12-17 03:46:48	SUCCESS	piyush.jain_2029@woxsen.edu.in	added
+2026-12-17 03:46:55	SUCCESS	aishwaryambica.gaikwad_2029@woxsen.edu.in	added
+2026-12-17 03:47:02	SUCCESS	rayan.shaik_2029@woxsen.edu.in	added
+2026-12-17 03:47:09	SUCCESS	manogna.abba_2028@woxsen.edu.in	added
+2026-12-17 03:47:16	SUCCESS	sreevenkata.macha_2029@woxsen.edu.in	added
+2026-12-17 03:47:23	SUCCESS	sharry.goyal_2030@woxsen.edu.in	added
+2026-12-17 03:47:31	SUCCESS	varunreddy.g_2029@woxsen.edu.in	added
+2026-12-17 03:47:38	SUCCESS	saisamhith.a_2029@woxsen.edu.in	added
+2026-12-17 03:47:45	SUCCESS	mithi.jaiswal_2029@woxsen.edu.in	added
+2026-12-17 03:47:52	SUCCESS	saranya.kasinadhuni_2028@woxsen.edu.in	added
+2026-12-17 03:47:59	SUCCESS	stephen.p_2029@woxsen.edu.in	added
+2026-12-17 03:48:06	SUCCESS	rohith.b_2029@woxsen.edu.in	added
+2026-12-17 03:48:13	SUCCESS	parnika.p_2029@woxsen.edu.in	added
+2026-12-17 03:48:20	SUCCESS	rupa.betha_2029@woxsen.edu.in	added
+2026-12-17 03:48:27	SUCCESS	saisri.chinthakindi_2028@woxsen.edu.in	added
+2026-12-17 03:48:34	SUCCESS	tejaswi.gunda_2029@woxsen.edu.in	added
+2026-12-17 03:48:41	SUCCESS	sahaja.sakhunala_2029@woxsen.edu.in	added
+2026-12-17 03:48:48	SUCCESS	vikas.madas_2028@woxsen.edu.in	added
+2026-12-17 03:48:55	SUCCESS	nayanbharat.patil_2029@woxsen.edu.in	added
+2026-12-17 03:49:02	SUCCESS	likitha.puvvala_2029@woxsen.edu.in	added
+2026-12-17 03:49:09	SUCCESS	ananey.sharma_2029@woxsen.edu.in	added
+2026-12-17 03:49:17	SUCCESS	ishanth.reddy_2029@woxsen.edu.in	added
+2026-12-17 03:49:24	SUCCESS	sai.tarun_2028@woxsen.edu.in	added
+2026-12-17 03:49:31	SUCCESS	kartheek.koka_2028@woxsen.edu.in	added
+2026-12-17 03:49:38	SUCCESS	sanam.reddy_2028@woxsen.edu.in	added
+2026-12-17 03:49:45	SUCCESS	sahithi.g_2029@woxsen.edu.in	added
+2026-12-17 03:49:52	SUCCESS	sreevar.ch_2028@woxsen.edu.in	added
+2026-12-17 03:49:59	SUCCESS	alex.d_2029@woxsen.edu.in	added
+2026-12-17 03:50:06	SUCCESS	nihanth.p_2029@woxsen.edu.in	added
+2026-12-17 03:50:14	SUCCESS	akthar.mohammad_2027@woxsen.edu.in	added
+2026-12-17 03:50:21	SUCCESS	joy.peswani_2029@woxsen.edu.in	added
+2026-12-17 03:50:28	SUCCESS	suparno.maity_2029@woxsen.edu.in	added
+2026-12-17 03:50:35	SUCCESS	akaanksh.srikumar_2028@woxsen.edu.in	added
+2026-12-17 03:50:43	SUCCESS	sansita.m_2029@woxsen.edu.in	added
+2026-12-17 03:51:15	SUCCESS	vishruth.m_2029@woxsen.edu.in	added
+2026-12-17 03:51:33	SUCCESS	ishmeet.nahar_2029@woxsen.edu.in	added
+2026-12-17 03:51:50	SUCCESS	josevibin.j_2028@woxsen.edu.in	added
+2026-12-17 03:52:07	SUCCESS	himesh.s_2029@woxsen.edu.in	added
+2026-12-17 03:52:30	SUCCESS	maanasa.kv_2028@woxsen.edu.in	added
+2026-12-17 03:52:49	SUCCESS	lohitsithart.o_2029@woxsen.edu.in	added
+2026-12-17 03:53:08	SUCCESS	abhinai.s_2029@woxsen.edu.in	added
+2026-12-17 03:53:26	SUCCESS	ayitha.chowdary_2029@woxsen.edu.in	added
+2026-12-17 03:53:45	SUCCESS	ramcharan.thota_2029@woxsen.edu.in	added
+2026-12-17 03:54:20	FAILED	tanmay.singh_2029@woxsen.edu.in	no success message
+2026-12-17 03:54:43	FAILED	karthikeya.thota_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:55:09	FAILED	madhurima.marri_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:55:31	FAILED	sahasra.devunuri_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:56:09	ERROR		could not open dialog: Locator.click: Timeout 3000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Add members", exact=True).first
+    - locator resolved to <button id="10510" type="button" location="Ribbon" label="Add members" iconcolor="#6BA02B" aria-label="Add members" iconset="[object Object]" data-unique-id="Ribbon-10510" dataautomationtype="RibbonButton" data-automation-type="RibbonButton" class="fui-Button r1f29ykk ms-Button ms-ButtonNext ___rko0r00 fqrbt79 fepn2xe f1jkagg5 f1osuteh fi2ljxd f62i5r0 figsok6 f1p3nwhy f11589ue f1q5o8ev f1pdflbu f1s2uweq fr80ssc f1ukrpxl fecsdlb f8gmj8i f1ap8nzx f1igan7k fjag8bx f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1r9en…>…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+
+2026-12-17 03:56:09	FAILED	rushikesh.m_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:56:43	FAILED	saathvik.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:57:13	ERROR		could not open dialog: Locator.click: Timeout 3000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Add members", exact=True).first
+    - locator resolved to <button id="10510" type="button" location="Ribbon" label="Add members" iconcolor="#6BA02B" aria-label="Add members" iconset="[object Object]" data-unique-id="Ribbon-10510" dataautomationtype="RibbonButton" data-automation-type="RibbonButton" class="fui-Button r1f29ykk ms-Button ms-ButtonNext ___rko0r00 fqrbt79 fepn2xe f1jkagg5 f1osuteh fi2ljxd f62i5r0 figsok6 f1p3nwhy f11589ue f1q5o8ev f1pdflbu f1s2uweq fr80ssc f1ukrpxl fecsdlb f8gmj8i f1ap8nzx f1igan7k fjag8bx f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1r9en…>…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+
+2026-12-17 03:57:13	FAILED	nishith.reddy_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:57:41	FAILED	vishnuvivek.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:58:07	FAILED	diya.b_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:58:35	FAILED	dikshita.p_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:59:32	ERROR		could not open dialog: Locator.click: Timeout 3000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Add members", exact=True).first
+    - locator resolved to <button id="10510" type="button" location="Ribbon" label="Add members" iconcolor="#6BA02B" aria-label="Add members" iconset="[object Object]" data-unique-id="Ribbon-10510" dataautomationtype="RibbonButton" data-automation-type="RibbonButton" class="fui-Button r1f29ykk ms-Button ms-ButtonNext ___rko0r00 fqrbt79 fepn2xe f1jkagg5 f1osuteh fi2ljxd f62i5r0 figsok6 f1p3nwhy f11589ue f1q5o8ev f1pdflbu f1s2uweq fr80ssc f1ukrpxl fecsdlb f8gmj8i f1ap8nzx f1igan7k fjag8bx f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1r9en…>…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+
+2026-12-17 03:59:32	FAILED	jaydeep.g_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:00:02	ERROR		could not open dialog: Locator.click: Timeout 3000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Add members", exact=True).first
+    - locator resolved to <button id="10510" type="button" location="Ribbon" label="Add members" iconcolor="#6BA02B" aria-label="Add members" iconset="[object Object]" data-unique-id="Ribbon-10510" dataautomationtype="RibbonButton" data-automation-type="RibbonButton" class="fui-Button r1f29ykk ms-Button ms-ButtonNext ___rko0r00 fqrbt79 fepn2xe f1jkagg5 f1osuteh fi2ljxd f62i5r0 figsok6 f1p3nwhy f11589ue f1q5o8ev f1pdflbu f1s2uweq fr80ssc f1ukrpxl fecsdlb f8gmj8i f1ap8nzx f1igan7k fjag8bx f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1r9en…>…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+
+2026-12-17 04:00:02	FAILED	soumya.purohit_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:00:23	FAILED	rohan.jain_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:00:44	FAILED	jack.manuel_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:03:09	START		remaining=3 limit=3 done=220
+2026-12-17 04:13:13	START		remaining=59 limit=0 done=220
+2026-12-17 04:13:21	FAILED	tanmay.singh_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:13:44	FAILED	karthikeya.thota_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:14:14	FAILED	madhurima.marri_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:14:48	FAILED	sahasra.devunuri_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:15:18	FAILED	rushikesh.m_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:15:46	FAILED	saathvik.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:16:19	FAILED	nishith.reddy_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:17:02	FAILED	vishnuvivek.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:17:28	FAILED	diya.b_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:17:57	FAILED	dikshita.p_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:18:21	FAILED	jaydeep.g_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:18:48	FAILED	soumya.purohit_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:19:14	FAILED	rohan.jain_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:19:50	FAILED	jack.manuel_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:20:24	FAILED	vishwaksena.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:20:54	FAILED	jayachandrasekhar.reddy_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:21:32	FAILED	hansika.g_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:22:01	FAILED	avanish.lonare_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:22:32	FAILED	abdul.raheem_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:22:59	FAILED	sudeshna.rama_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:23:30	FAILED	devesh.wattamwar_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:23:56	FAILED	hema.lanka_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:24:28	FAILED	narahari.jaisohan_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:25:07	FAILED	sufiyan.mohd_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:25:50	FAILED	samhitha.sandi_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:26:32	FAILED	vidhathreya.gande_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:27:05	FAILED	maydhaansh.nanda_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:27:35	FAILED	vennela.linga_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:28:09	FAILED	kushal.ksaireddy_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:28:38	FAILED	sathvik.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:29:03	FAILED	krishna.nallamilli_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:29:46	FAILED	puneeth.sailesh_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:30:12	FAILED	vaishnavi.reddy_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:30:44	FAILED	jashwanth.sappidi_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:31:14	FAILED	shailesh.charan_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:31:45	FAILED	sairam.reddy_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:32:15	FAILED	rishit.sogani_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:32:41	FAILED	akshaya.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:33:15	FAILED	vishnu.mirapa_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:33:54	FAILED	hariprasad.reddy_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:34:27	FAILED	vishvapal.baddam_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:35:00	FAILED	kasi.reddy_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:35:28	FAILED	kashvi.sahoo_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:36:01	FAILED	hanish.puvvada_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:36:33	FAILED	siddhesh.jaiswal_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:36:59	FAILED	rithvikesh.tata_2027@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:37:26	FAILED	prajvesh.k_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:37:52	FAILED	jeshwanth.reddy_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:38:23	FAILED	thohitha.b_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:39:05	FAILED	sruti.sirigiri_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:39:32	FAILED	rahul.a_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:40:00	FAILED	suhas_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:40:25	FAILED	siriraaga.p_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:40:49	FAILED	shivaganesh.k_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:41:20	FAILED	nabiha.fatima_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:41:56	FAILED	ramkoushik.g_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:42:32	FAILED	saatvik.l_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:42:58	FAILED	siddeshwar.k_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:43:28	FAILED	rohit.j_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:43:39	DONE		success=0 skipped=0 failed=59 total=59
+2026-12-17 04:49:08	START		remaining=3 limit=3 done=220
+2026-12-17 04:54:44	START		remaining=3 limit=3 done=220
+2026-12-17 04:54:52	FAILED	tanmay.singh_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:55:23	FAILED	karthikeya.thota_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:56:05	FAILED	madhurima.marri_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 04:56:21	DONE		success=0 skipped=0 failed=3 total=3
+2026-12-17 04:57:41	START		remaining=3 limit=3 done=220
+2026-12-17 04:58:14	SUCCESS	tanmay.singh_2029@woxsen.edu.in	added
+2026-12-17 04:58:35	SUCCESS	karthikeya.thota_2028@woxsen.edu.in	added
+2026-12-17 04:58:55	SUCCESS	madhurima.marri_2028@woxsen.edu.in	added
+2026-12-17 04:58:56	DONE		success=3 skipped=0 failed=0 total=3
+2026-12-17 04:59:06	START		remaining=56 limit=0 done=223
+2026-12-17 04:59:32	SUCCESS	sahasra.devunuri_2029@woxsen.edu.in	added
+2026-12-17 04:59:54	SUCCESS	rushikesh.m_2028@woxsen.edu.in	added
+2026-12-17 05:00:06	SKIP	saathvik.m_2029@woxsen.edu.in	guest/unresolved
+2026-12-17 05:00:28	SUCCESS	nishith.reddy_2029@woxsen.edu.in	added
+2026-12-17 05:00:51	SUCCESS	vishnuvivek.m_2029@woxsen.edu.in	added
+2026-12-17 05:01:09	SUCCESS	diya.b_2029@woxsen.edu.in	added
+2026-12-17 05:01:27	SUCCESS	dikshita.p_2029@woxsen.edu.in	added
+2026-12-17 05:01:45	SUCCESS	jaydeep.g_2029@woxsen.edu.in	added
+2026-12-17 05:02:03	SUCCESS	soumya.purohit_2029@woxsen.edu.in	added
+2026-12-17 05:02:24	SUCCESS	rohan.jain_2029@woxsen.edu.in	added
+2026-12-17 05:02:42	SUCCESS	jack.manuel_2029@woxsen.edu.in	added
+2026-12-17 05:03:00	SUCCESS	vishwaksena.m_2029@woxsen.edu.in	added
+2026-12-17 05:03:17	SUCCESS	jayachandrasekhar.reddy_2029@woxsen.edu.in	added
+2026-12-17 05:03:34	SUCCESS	hansika.g_2029@woxsen.edu.in	added
+2026-12-17 05:03:59	SUCCESS	avanish.lonare_2028@woxsen.edu.in	added
+2026-12-17 05:04:26	SUCCESS	abdul.raheem_2029@woxsen.edu.in	added
+2026-12-17 05:04:44	SUCCESS	sudeshna.rama_2029@woxsen.edu.in	added
+2026-12-17 05:05:04	SUCCESS	devesh.wattamwar_2029@woxsen.edu.in	added
+2026-12-17 05:05:23	SUCCESS	hema.lanka_2028@woxsen.edu.in	added
+2026-12-17 05:05:41	SUCCESS	narahari.jaisohan_2029@woxsen.edu.in	added
+2026-12-17 05:06:20	FAILED	sufiyan.mohd_2029@woxsen.edu.in	option click failed: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("option").nth(1)
+    - locator resolved to <button id="sug-1" type="button" role="option" aria-selected="false" data-is-focusable="true" class="ms-Button ms-Button--action ms-Button--command ms-Suggestions-itemButton itemButton-264">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+  - element was detached from the DOM, retrying
+
+2026-12-17 05:06:55	FAILED	samhitha.sandi_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:07:21	FAILED	vidhathreya.gande_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:07:50	FAILED	maydhaansh.nanda_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:08:17	FAILED	vennela.linga_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:08:42	FAILED	kushal.ksaireddy_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:09:04	FAILED	sathvik.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:09:30	FAILED	krishna.nallamilli_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:09:49	FAILED	puneeth.sailesh_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:10:15	FAILED	vaishnavi.reddy_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:10:37	FAILED	jashwanth.sappidi_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:11:01	FAILED	shailesh.charan_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:11:31	FAILED	sairam.reddy_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:11:56	FAILED	rishit.sogani_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:12:18	FAILED	akshaya.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:12:40	FAILED	vishnu.mirapa_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:13:05	FAILED	hariprasad.reddy_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:13:32	FAILED	vishvapal.baddam_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:13:59	FAILED	kasi.reddy_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:14:20	FAILED	kashvi.sahoo_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:14:49	FAILED	hanish.puvvada_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:15:19	FAILED	siddhesh.jaiswal_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:15:44	FAILED	rithvikesh.tata_2027@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:16:09	FAILED	prajvesh.k_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:16:30	FAILED	jeshwanth.reddy_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:16:54	FAILED	thohitha.b_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:17:20	FAILED	sruti.sirigiri_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:17:46	FAILED	rahul.a_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:18:28	FAILED	suhas_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:19:08	FAILED	siriraaga.p_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:19:31	FAILED	shivaganesh.k_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:20:17	FAILED	nabiha.fatima_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:21:04	FAILED	ramkoushik.g_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:21:49	FAILED	saatvik.l_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:22:16	FAILED	siddeshwar.k_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:22:40	FAILED	rohit.j_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 05:23:04	DONE		success=19 skipped=1 failed=36 total=56
+2026-12-17 05:26:16	START		remaining=5 limit=5 done=243
+2026-12-17 06:56:35	START		remaining=3 limit=3 done=243
+2026-12-17 06:58:49	ERROR		no input after opening dialog url=https://outlook.cloud.microsoft/groups/0/woxsen.edu.in/woxhack_26/members options=0
+2026-12-17 06:58:49	FAILED	sufiyan.mohd_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 06:59:34	ERROR		no input after opening dialog url=https://outlook.cloud.microsoft/groups/0/woxsen.edu.in/woxhack_26/members options=0
+2026-12-17 06:59:34	FAILED	samhitha.sandi_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 07:00:34	ERROR		no input after opening dialog url=https://outlook.cloud.microsoft/groups/0/woxsen.edu.in/woxhack_26/members options=0
+2026-12-17 07:00:34	FAILED	vidhathreya.gande_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 07:01:04	DONE		success=0 skipped=0 failed=3 total=3

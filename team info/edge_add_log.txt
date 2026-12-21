@@ -1,0 +1,195 @@
+2026-12-17 02:55:04	START		remaining=3 start=0 limit=3
+2026-12-17 02:55:16	SUCCESS	aaryan.s_2029@woxsen.edu.in	added
+2026-12-17 02:55:23	SUCCESS	thrinath.maragani_2028@woxsen.edu.in	added
+2026-12-17 02:55:30	SUCCESS	anvi.sharma_2029@woxsen.edu.in	added
+2026-12-17 02:55:31	DONE		success=3 failed=0 total=3
+2026-12-17 02:55:49	START		remaining=25 start=3 limit=25
+2026-12-17 02:56:01	SUCCESS	pranav.yeddula_2029@woxsen.edu.in	added
+2026-12-17 02:56:08	SUCCESS	dhruv.porwal_2029@woxsen.edu.in	added
+2026-12-17 02:56:15	SUCCESS	soubhik.ghosh_2029@woxsen.edu.in	added
+2026-12-17 02:56:22	SUCCESS	chandana.netha_2028@woxsen.edu.in	added
+2026-12-17 02:56:28	SUCCESS	rohit.r_2029@woxsen.edu.in	added
+2026-12-17 02:56:35	SUCCESS	vardankumar.d_2029@woxsen.edu.in	added
+2026-12-17 02:56:42	SUCCESS	mohammed.ali_2029@woxsen.edu.in	added
+2026-12-17 02:56:48	SUCCESS	ananyareddy.g_2028@woxsen.edu.in	added
+2026-12-17 02:56:55	SUCCESS	varshith.reddy_2029@woxsen.edu.in	added
+2026-12-17 02:57:02	SUCCESS	tirth.zalavadia_2030@woxsen.edu.in	added
+2026-12-17 02:57:08	SUCCESS	venkatasatyasai.jaddu_2028@woxsen.edu.in	added
+2026-12-17 02:57:15	SUCCESS	vindhya.e_2029@woxsen.edu.in	added
+2026-12-17 02:57:22	SUCCESS	rohit.p_2029@woxsen.edu.in	added
+2026-12-17 02:57:29	SUCCESS	sathvik.e_2029@woxsen.edu.in	added
+2026-12-17 02:57:41	SUCCESS	shaikh.imaduddin_2029@woxsen.edu.in	added
+2026-12-17 02:57:48	SUCCESS	nirmal.choyal_2028@woxsen.edu.in	added
+2026-12-17 02:57:54	SUCCESS	nitin.p_2029@woxsen.edu.in	added
+2026-12-17 02:58:01	SUCCESS	smaran.reddy_2029@woxsen.edu.in	added
+2026-12-17 02:58:08	SUCCESS	rishi.n_2029@woxsen.edu.in	added
+2026-12-17 02:58:15	SUCCESS	joshitha.chintakrinda_2029@woxsen.edu.in	added
+2026-12-17 02:58:21	SUCCESS	ramtej.a_2029@woxsen.edu.in	added
+2026-12-17 02:58:28	SUCCESS	saijoshna.p_2028@woxsen.edu.in	added
+2026-12-17 02:58:35	SUCCESS	abhinav.g_2029@woxsen.edu.in	added
+2026-12-17 02:58:42	SUCCESS	sanjyit.sureshkumar_2029@woxsen.edu.in	added
+2026-12-17 02:58:48	SUCCESS	rithvik.konduri_2028@woxsen.edu.in	added
+2026-12-17 02:58:49	DONE		success=25 failed=0 total=25
+2026-12-17 02:59:18	START		remaining=50 start=28 limit=50
+2026-12-17 02:59:32	SUCCESS	parth.bajaj_2029@woxsen.edu.in	added
+2026-12-17 02:59:39	SUCCESS	keerthana.vankadaru_2029@woxsen.edu.in	added
+2026-12-17 02:59:45	SUCCESS	baseerah.mansoor_2029@woxsen.edu.in	added
+2026-12-17 02:59:52	SUCCESS	prachi.singhania_2029@woxsen.edu.in	added
+2026-12-17 02:59:59	SUCCESS	adarsh.t_2029@woxsen.edu.in	added
+2026-12-17 03:00:06	SUCCESS	prasanna.kollu_2029@woxsen.edu.in	added
+2026-12-17 03:00:13	SUCCESS	praveena.kiran_2028@woxsen.edu.in	added
+2026-12-17 03:00:19	SUCCESS	sathwikvarma.earla_2028@woxsen.edu.in	added
+2026-12-17 03:00:26	SUCCESS	charani.b_2029@woxsen.edu.in	added
+2026-12-17 03:00:33	SUCCESS	abhishek.tiwari_2028@woxsen.edu.in	added
+2026-12-17 03:00:40	SUCCESS	abhiram.polemoni_2028@woxsen.edu.in	added
+2026-12-17 03:00:46	SUCCESS	ashwinkumar.r_2029@woxsen.edu.in	added
+2026-12-17 03:00:53	SUCCESS	shruthi.m_2029@woxsen.edu.in	added
+2026-12-17 03:01:00	SUCCESS	vipul.adithya_2027@woxsen.edu.in	added
+2026-12-17 03:01:07	SUCCESS	farhan.ansari_2029@woxsen.edu.in	added
+2026-12-17 03:01:13	SUCCESS	krishna.pagoti_2028@woxsen.edu.in	added
+2026-12-17 03:01:20	SUCCESS	amaankhan.mohammed_2029@woxsen.edu.in	added
+2026-12-17 03:01:27	SUCCESS	vedha.thota_2028@woxsen.edu.in	added
+2026-12-17 03:01:34	SUCCESS	ayushmaan.p_2029@woxsen.edu.in	added
+2026-12-17 03:01:41	SUCCESS	divakshi.kumar_2027@woxsen.edu.in	added
+2026-12-17 03:01:47	SUCCESS	sashrika.a_2029@woxsen.edu.in	added
+2026-12-17 03:01:54	SUCCESS	arun.kuriti_2028@woxsen.edu.in	added
+2026-12-17 03:02:01	SUCCESS	revanth.reddy_2029@woxsen.edu.in	added
+2026-12-17 03:02:08	SUCCESS	sainihal.n_2029@woxsen.edu.in	added
+2026-12-17 03:02:15	SUCCESS	arjun.pal_2028@woxsen.edu.in	added
+2026-12-17 03:02:21	SUCCESS	vineelrao.routhu_2028@woxsen.edu.in	added
+2026-12-17 03:02:28	SUCCESS	abiraami.v_2029@woxsen.edu.in	added
+2026-12-17 03:02:35	SUCCESS	nishant.prakash_2029@woxsen.edu.in	added
+2026-12-17 03:02:42	SUCCESS	suryavaibhav.p_2029@woxsen.edu.in	added
+2026-12-17 03:02:49	SUCCESS	zahramansoor.sewak_2028@woxsen.edu.in	added
+2026-12-17 03:02:56	SUCCESS	sainischal.d_2029@woxsen.edu.in	added
+2026-12-17 03:03:03	SUCCESS	kairav.gm_2029@woxsen.edu.in	added
+2026-12-17 03:03:10	SUCCESS	tanush.v_2029@woxsen.edu.in	added
+2026-12-17 03:03:17	SUCCESS	sukriti.gupta_2029@woxsen.edu.in	added
+2026-12-17 03:03:24	SUCCESS	thanushree.pola_2029@woxsen.edu.in	added
+2026-12-17 03:03:30	SUCCESS	sufiyan.yusuf_2029@woxsen.edu.in	added
+2026-12-17 03:03:37	SUCCESS	sam.lanka_2028@woxsen.edu.in	added
+2026-12-17 03:03:44	SUCCESS	venkateswar.reddy_2028@woxsen.edu.in	added
+2026-12-17 03:03:51	SUCCESS	riddhi.agarwal_2029@woxsen.edu.in	added
+2026-12-17 03:03:58	SUCCESS	prashlesh.singh_2028@woxsen.edu.in	added
+2026-12-17 03:04:05	SUCCESS	purva.d_2029@woxsen.edu.in	added
+2026-12-17 03:04:12	SUCCESS	hansith.k_2029@woxsen.edu.in	added
+2026-12-17 03:04:19	SUCCESS	sharjeel.mohammed_2029@woxsen.edu.in	added
+2026-12-17 03:04:26	SUCCESS	masira.sayyed_2029@woxsen.edu.in	added
+2026-12-17 03:04:33	SUCCESS	prateek.goud_2029@woxsen.edu.in	added
+2026-12-17 03:04:40	SUCCESS	atharva.kanojia_2029@woxsen.edu.in	added
+2026-12-17 03:04:47	SUCCESS	sushil.pal_2029@woxsen.edu.in	added
+2026-12-17 03:04:54	SUCCESS	sai.ganesha_2028@woxsen.edu.in	added
+2026-12-17 03:05:01	SUCCESS	pranavarjun.n_2029@woxsen.edu.in	added
+2026-12-17 03:05:08	SUCCESS	nikish.bishnoi_2029@woxsen.edu.in	added
+2026-12-17 03:05:09	DONE		success=50 failed=0 total=50
+2026-12-17 03:05:11	START		remaining=50 start=78 limit=50
+2026-12-17 03:05:24	SUCCESS	ragavarshin.b_2029@woxsen.edu.in	added
+2026-12-17 03:05:31	SUCCESS	aryan.b_2029@woxsen.edu.in	added
+2026-12-17 03:05:38	SUCCESS	andrew.d_2029@woxsen.edu.in	added
+2026-12-17 03:05:45	SUCCESS	rushmitha.reddy_2029@woxsen.edu.in	added
+2026-12-17 03:05:52	SUCCESS	tanuja.r_2029@woxsen.edu.in	added
+2026-12-17 03:05:58	SUCCESS	pushkarraj.gattani_2028@woxsen.edu.in	added
+2026-12-17 03:06:05	SUCCESS	muneeb.siddiqui_2029@woxsen.edu.in	added
+2026-12-17 03:06:12	SUCCESS	shivam.singh_2029@woxsen.edu.in	added
+2026-12-17 03:06:19	SUCCESS	anshulabhiramreddy.g_2028@woxsen.edu.in	added
+2026-12-17 03:06:27	SUCCESS	gourav.saha_2029@woxsen.edu.in	added
+2026-12-17 03:06:34	SUCCESS	sarthak.borse_2029@woxsen.edu.in	added
+2026-12-17 03:06:40	SUCCESS	sayan.b_2029@woxsen.edu.in	added
+2026-12-17 03:06:47	SUCCESS	srivatsava.pinnelli_2028@woxsen.edu.in	added
+2026-12-17 03:06:54	SUCCESS	bharath.p_2029@woxsen.edu.in	added
+2026-12-17 03:07:01	SUCCESS	angel.jain_2029@woxsen.edu.in	added
+2026-12-17 03:07:09	SUCCESS	zeeshan.mohammad_2029@woxsen.edu.in	added
+2026-12-17 03:07:16	SUCCESS	akshitha.reddy_2028@woxsen.edu.in	added
+2026-12-17 03:07:23	SUCCESS	saidattu.s_2029@woxsen.edu.in	added
+2026-12-17 03:07:30	SUCCESS	nena.shah_2030@woxsen.edu.in	added
+2026-12-17 03:07:37	SUCCESS	nithya.erolla_2029@woxsen.edu.in	added
+2026-12-17 03:07:44	SUCCESS	vujji.likhith_2029@woxsen.edu.in	added
+2026-12-17 03:07:50	SUCCESS	likhith.ram_2029@woxsen.edu.in	added
+2026-12-17 03:07:58	SUCCESS	rimika.jain_2029@woxsen.edu.in	added
+2026-12-17 03:08:05	SUCCESS	aditya.mahendru_2028@woxsen.edu.in	added
+2026-12-17 03:08:11	SUCCESS	nidheesh.kopparathi_2029@woxsen.edu.in	added
+2026-12-17 03:08:37	FAILED	cinnigolla.srinish_2029@woxsen.edu.in	no success message
+2026-12-17 03:08:40	FAILED	pavantej.reddy_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:41	FAILED	souri.keerthana_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:42	FAILED	sainihal.chanda_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:43	FAILED	anushka.ganta_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:44	FAILED	snigdha.d_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:45	FAILED	arsh.ali_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:46	FAILED	tejeswarreddy.gudibandi_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:47	FAILED	nand.patel_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:48	FAILED	hansika.nune_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:49	FAILED	veekshitha.tottala_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:50	FAILED	rudra.kumar_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:51	FAILED	akhil.uppula_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:52	FAILED	mitul.s_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:53	FAILED	sakshi.singh_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:54	FAILED	abhinav.maragundla_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:55	FAILED	sangi.harshith_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:56	FAILED	akhila.d_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:57	FAILED	johan.gerold_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:58	FAILED	ketan.duggi_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:08:59	FAILED	chandan.j_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:09:00	FAILED	abhinavreddy.m_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:09:02	FAILED	shreyas.guggilla_2027@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:09:03	FAILED	rish.varma_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:09:04	FAILED	bhargav.k_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:09:05	DONE		success=25 failed=25 total=50
+2026-12-17 03:24:29	START		remaining=5 start=103 limit=5
+2026-12-17 03:24:41	SUCCESS	pavantej.reddy_2029@woxsen.edu.in	added
+2026-12-17 03:24:48	SUCCESS	souri.keerthana_2029@woxsen.edu.in	added
+2026-12-17 03:24:56	SUCCESS	sainihal.chanda_2029@woxsen.edu.in	added
+2026-12-17 03:25:03	SUCCESS	anushka.ganta_2028@woxsen.edu.in	added
+2026-12-17 03:25:10	SUCCESS	snigdha.d_2029@woxsen.edu.in	added
+2026-12-17 03:25:11	DONE		success=5 failed=0 total=5
+2026-12-17 03:25:26	START		remaining=50 start=108 limit=50
+2026-12-17 03:25:38	SUCCESS	arsh.ali_2029@woxsen.edu.in	added
+2026-12-17 03:25:45	SUCCESS	tejeswarreddy.gudibandi_2028@woxsen.edu.in	added
+2026-12-17 03:25:52	SUCCESS	nand.patel_2029@woxsen.edu.in	added
+2026-12-17 03:25:59	SUCCESS	hansika.nune_2029@woxsen.edu.in	added
+2026-12-17 03:26:06	SUCCESS	veekshitha.tottala_2029@woxsen.edu.in	added
+2026-12-17 03:26:13	SUCCESS	rudra.kumar_2029@woxsen.edu.in	added
+2026-12-17 03:26:21	SUCCESS	akhil.uppula_2029@woxsen.edu.in	added
+2026-12-17 03:26:28	SUCCESS	mitul.s_2029@woxsen.edu.in	added
+2026-12-17 03:26:34	SUCCESS	sakshi.singh_2028@woxsen.edu.in	added
+2026-12-17 03:26:42	SUCCESS	abhinav.maragundla_2028@woxsen.edu.in	added
+2026-12-17 03:26:49	SUCCESS	sangi.harshith_2028@woxsen.edu.in	added
+2026-12-17 03:26:56	SUCCESS	akhila.d_2029@woxsen.edu.in	added
+2026-12-17 03:27:03	SUCCESS	johan.gerold_2028@woxsen.edu.in	added
+2026-12-17 03:27:09	SUCCESS	ketan.duggi_2028@woxsen.edu.in	added
+2026-12-17 03:27:16	SUCCESS	chandan.j_2029@woxsen.edu.in	added
+2026-12-17 03:27:23	SUCCESS	abhinavreddy.m_2029@woxsen.edu.in	added
+2026-12-17 03:27:30	SUCCESS	shreyas.guggilla_2027@woxsen.edu.in	added
+2026-12-17 03:27:37	SUCCESS	rish.varma_2029@woxsen.edu.in	added
+2026-12-17 03:27:44	SUCCESS	bhargav.k_2028@woxsen.edu.in	added
+2026-12-17 03:27:52	SUCCESS	alam.arslan_2029@woxsen.edu.in	added
+2026-12-17 03:27:59	SUCCESS	aarush.reddy_2028@woxsen.edu.in	added
+2026-12-17 03:28:24	FAILED	aaryan.simlai_2029@woxsen.edu.in	no success message
+2026-12-17 03:28:27	FAILED	bodapudi.hema_2028@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:28:34	SUCCESS	sahitya.k_2029@woxsen.edu.in	added
+2026-12-17 03:28:41	SUCCESS	author.abhikhyath_2028@woxsen.edu.in	added
+2026-12-17 03:28:48	SUCCESS	dheeraj.t_2029@woxsen.edu.in	added
+2026-12-17 03:28:55	SUCCESS	shivakarthik.u_2029@woxsen.edu.in	added
+2026-12-17 03:29:01	SUCCESS	varun.gupta_2029@woxsen.edu.in	added
+2026-12-17 03:29:08	SUCCESS	aravindkumar.b_2028@woxsen.edu.in	added
+2026-12-17 03:29:15	SUCCESS	sherni.m_2029@woxsen.edu.in	added
+2026-12-17 03:29:23	SUCCESS	arnav.jain_2029@woxsen.edu.in	added
+2026-12-17 03:29:30	SUCCESS	srinidhi.y_2029@woxsen.edu.in	added
+2026-12-17 03:29:37	SUCCESS	dhavale.tanaji_2028@woxsen.edu.in	added
+2026-12-17 03:29:44	SUCCESS	rithesh.d_2029@woxsen.edu.in	added
+2026-12-17 03:29:51	SUCCESS	rathneshvaran.i_2029@woxsen.edu.in	added
+2026-12-17 03:29:58	SUCCESS	sriram.b_2029@woxsen.edu.in	added
+2026-12-17 03:30:05	SUCCESS	hrishika.birru_2029@woxsen.edu.in	added
+2026-12-17 03:30:12	SUCCESS	aditya.survase_2029@woxsen.edu.in	added
+2026-12-17 03:30:20	SUCCESS	zaid.mohammed_2029@woxsen.edu.in	added
+2026-12-17 03:30:27	SUCCESS	kohith.pappala_2028@woxsen.edu.in	added
+2026-12-17 03:30:34	SUCCESS	voraka.dinnesh_2028@woxsen.edu.in	added
+2026-12-17 03:30:41	SUCCESS	naman.s_2029@woxsen.edu.in	added
+2026-12-17 03:30:48	SUCCESS	adarshjagannath.a_2028@woxsen.edu.in	added
+2026-12-17 03:31:13	FAILED	sharanya.m_2029@woxsen.edu.in	no success message
+2026-12-17 03:31:16	FAILED	mithesh.k_2029@woxsen.edu.in	dialog could not be opened
+2026-12-17 03:31:23	SUCCESS	varshith.nukala_2029@woxsen.edu.in	added
+2026-12-17 03:31:31	SUCCESS	levin.kadasi_2029@woxsen.edu.in	added
+2026-12-17 03:31:41	SUCCESS	sandeep.t_2029@woxsen.edu.in	added
+2026-12-17 03:31:53	SUCCESS	nitesh.balla_2029@woxsen.edu.in	added
+2026-12-17 03:32:02	SUCCESS	rudransh_2028@woxsen.edu.in	added
+2026-12-17 03:32:03	DONE		success=46 failed=4 total=50

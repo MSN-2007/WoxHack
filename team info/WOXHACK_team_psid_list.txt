@@ -1,0 +1,87 @@
+01 | Kanyarasi | 1.1 | 01-1.1
+02 | KeyBashers | 1.2 | 02-1.2
+03 | MAVERICK | 1.3 | 03-1.3
+04 | TVA | 1.4 | 04-1.4
+05 | Ballers | 1.5 | 05-1.5
+06 | Butter | 1.6 | 06-1.6
+07 | NxtScreen Builders | 1.7 | 07-1.7
+08 | CipherStorm | 2.1 | 08-2.1
+09 | TEAM MACALLAM | 2.2 | 09-2.2
+10 | Phoenix Rise | 2.3 | 10-2.3
+11 | Team Gunners | 2.4 | 11-2.4
+12 | For( I = 1): Try | 3.1 | 12-3.1
+13 | Kala | 3.2 | 13-3.2
+14 | TheRenegadez | 3.3 | 14-3.3
+15 | Quick Neurons | 3.4 | 15-3.4
+16 | Token Titans | 3.5 | 16-3.5
+17 | Git-Push-Pray | 4.1 | 17-4.1
+18 | Beauty's Build | 4.2 | 18-4.2
+19 | CipherX | 4.3 | 19-4.3
+20 | Tech Titans | 4.4 | 20-4.4
+21 | warden | 4.5 | 21-4.5
+22 | Paradox | 4.6 | 22-4.6
+23 | Kapler | 4.7 | 23-4.7
+24 | Rift | 4.8 | 24-4.8
+25 | Stack Overflowers | 4.9 | 25-4.9
+26 | Thelast4braincells | 4.10 | 26-4.10
+27 | Nexus | 5.1 | 27-5.1
+28 | Obsidian | 5.2 | 28-5.2
+29 | Neural Nexus | 5.3 | 29-5.3
+30 | Zero Latency | 5.4 | 30-5.4
+31 | Jason and Lucia | 5.5 | 31-5.5
+32 | Dreams Hack | 5.6 | 32-5.6
+33 | Innov8 crew | 5.7 | 33-5.7
+34 | Team Nexus | 5.8 | 34-5.8
+35 | Uncoded | 5.9 | 35-5.9
+36 | Code coven | 5.10 | 36-5.10
+37 | HackWarts | 6.1 | 37-6.1
+38 | A Square | 6.2 | 38-6.2
+39 | Bounty Coders | 6.3 | 39-6.3
+40 | Biryani & Bugs | 6.4 | 40-6.4
+41 | Hackfinity | 6.5 | 41-6.5
+42 | Runtime rebelss | 6.6 | 42-6.6
+43 | NullPointerException | 6.7 | 43-6.7
+44 | Code Blooded | 6.8 | 44-6.8
+45 | Pheonix | 6.9 | 45-6.9
+46 | Sarkaru Vaari Code | 6.10 | 46-6.10
+47 | Riqueza | 7.1 | 47-7.1
+48 | SAV | 7.2 | 48-7.2
+49 | Team Synapse | 7.3 | 49-7.3
+50 | Alchemists | 7.4 | 50-7.4
+51 | Code Rebel | 7.5 | 51-7.5
+52 | Muñano | 8.1 | 52-8.1
+53 | Ace | 8.2 | 53-8.2
+54 | Team yukti | 8.3 | 54-8.3
+55 | NOCTRA | 8.4 | 55-8.4
+56 | K Author Abhikhyath | 8.5 | 56-8.5
+57 | Runtime Terror | 9.1 | 57-9.1
+58 | HackOne | 9.2 | 58-9.2
+59 | Asterion | 9.3 | 59-9.3
+60 | Kanyarasi | 9.4 | 60-9.4
+61 | HACKWARTS | 9.5 | 61-9.5
+62 | HackMates | 9.6 | 62-9.6
+63 | GOW2 | 9.7 | 63-9.7
+64 | InnovativeX | 9.8 | 64-9.8
+65 | CODECRAFT | 9.9 | 65-9.9
+66 | L4C | 9.10 | 66-9.10
+67 | Zero_Theory | 9.11 | 67-9.11
+68 | Team SAT | 9.12 | 68-9.12
+69 | Tech Sparks | 9.13 | 69-9.13
+70 | Nueralflux | 9.14 | 70-9.14
+71 | runtime terrors | 9.15 | 71-9.15
+72 | Coders712 | 1.1 | 72-1.1
+73 | SCORPIO | 1.2 | 73-1.2
+74 | Sorry Not in Scope | 1.3 | 74-1.3
+75 | Imposter | 1.4 | 75-1.4
+76 | Techx | 1.5 | 76-1.5
+77 | Team Overdue | 1.6 | 77-1.6
+78 | Blue Arceus | 1.7 | 78-1.7
+79 | Arasto Dynamics | 2.1 | 79-2.1
+80 | Techrest | 2.2 | 80-2.2
+81 | Baiters | 2.3 | 81-2.3
+82 | git smashers | 2.4 | 82-2.4
+83 | Nova | 3.1 | 83-3.1
+84 | FMC Engine | 3.2 | 84-3.2
+85 | Vision X | 3.3 | 85-3.3
+86 | Team 015 | 3.4 | 86-3.4
+87 | Dr.Doom | 3.5 | 87-3.5

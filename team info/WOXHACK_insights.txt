@@ -1,0 +1,86 @@
+WOXHACK 2026 - TEAM REGISTRATION ANALYSIS
+Source: WOXHACK TEAM REGISTRATION FORM(Sheet1).csv (60 data rows, IDs 3-65)
+Prepared from the CSV; the duplicate "(1)" file is byte-identical.
+
+HEADLINE
+- Registrations / submissions: 60
+- Unique team names: 59 (Kanyarasi appears twice, with different members)
+- Member slots filled: 195
+- Unique roll numbers (unique students): 193
+- Declared member slots (sum of "Number of Team members"): 194
+- Average team size: 3.23 declared / 3.25 actual
+
+TEAM SIZE (as submitted vs. as filled)
+Size       Declared teams   Actual filled teams
+4          30               31
+3          14               14
+2          16               14
+1          0                1
+Total      60               60
+
+Note: row 27 "Kapler" declared 2 but filled 4; row 22 "Beauty's Build" declared 2 but filled 1.
+
+SECTIONS (member level, 195 records)
+Raw section text has 56 spellings; they collapse to 12 actual sections.
+AIML PANTHERS    29
+AIML RHINOS      25
+AIML WHALES      21
+AIML TIGERS      19
+CSE RHINOS       19
+AIML LEOPARDS    19
+CSE PANTHERS     17
+CSE TIGERS       15
+BIC TIGERS       10
+AIML WOLVES      10
+DS TIGERS        10
+BCA TIGERS        1
+
+Branch mix: AIML 123 (63%), CSE 51 (26%), BIC 10 (5%), DS 10 (5%), BCA 1 (0.5%).
+Example aliases: "Aiml Rhinos", "CSE RHION", "CSE RHINOES", "CSE core - Rhinos" all map to the two RHINOS sections.
+
+ACADEMIC YEAR (member level)
+2nd year   129 (66%)
+3rd year    58 (30%)
+4th year     5 (3%)
+1st year     3 (2%)
+
+SUBMISSIONS BY DAY
+Dec 10: 4
+Dec 11: 6
+Dec 12: 1
+Dec 13: 2
+Dec 14: 9
+Dec 15: 29  (peak, 48% of all registrations)
+Dec 16: 9
+
+FILL TIME
+Median 8 min, mean 29.7 min, range 1-699 min.
+Under 10 min: 35   10-30 min: 20   30-60 min: 1   over 60 min: 4
+The four long ones are rows 62-65 (77, 119, 391 and 699 min) - likely idle/tab left open or time-entry errors.
+
+DATA QUALITY / DUPLICATES
+1. Row 22 "Beauty's Build": declared 2, only 1 member filled (incomplete).
+2. Row 27 "Kapler": declared 2, 4 members filled (over-filled).
+3. Kanyarasi (rows 3 and 65): same team name, different people (Karthika/Tanuja vs Vineel/Aravind).
+4. Aaryan Simlai appears twice: TVA (leader) and Ace (M2), same roll 25WU0102002.
+5. Konduri Rithvik Reddy appears twice: Dreams Hack (leader, full name) and Runtime rebelss (leader, "Rithvik"),
+   same roll 24WU0104088T, same email, same phone 9094048086.
+6. 6 member emails are not @woxsen.edu.in: 5 gmail addresses and one malformed
+   "vujji.likhith_2029@woxsen.edu in" (space before "in").
+7. Non-standard roll numbers: 24WU0104095T (row 15), 24WU0104088T (37), 24WU0104089T (47),
+   2WU0102017 (42), 25WU0102001T (51), 25WU0801004 (64), and 24WUO104046 / 24WUO102180 (row 65,
+   letter O instead of zero).
+8. 18 rows have no secondary/other contact number.
+9. Phones stored inconsistently: some with +91 prefix, one 11-digit starting with 0 (row 22),
+   one with a space (row 57).
+10. Row 57 "Muñano" starts at 00:00 and its leader section "Core Panthers" is ambiguous
+    (mapped to AIML PANTHERS; could be CSE).
+
+POSSIBLE TEAM-NAME ALIASES (verify manually)
+- Nexus (row 31) vs Team Nexus (row 39) - different members, likely separate teams.
+- Pheonix (row 50) vs Phoenix Rise (row 13) - different members, likely separate teams.
+- Runtime rebelss (row 47) vs Runtime Terror (row 62) - different members, likely separate teams.
+
+FILES
+- WOXHACK_registration_analysis.csv : one row per registration (60), cleaned member fields + flags.
+- WOXHACK_team_summary.csv : one row per team name (59), roster, sections, years, flags.
